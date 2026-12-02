@@ -97,6 +97,58 @@
     .excel-preview-table tr:nth-child(even) td {
       background: #11151C;
     }
+
+    /* GPU 가속 카드/리스트 호버 및 선택 하이라이트 + 대량 렌더링 최적화 */
+    .file-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 190px;
+      border: 1px solid #1F2430;
+      border-top: 2px solid var(--cat-color, #64748B);
+      background-color: #13171F;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.14s ease,
+                  border-color 0.14s ease,
+                  box-shadow 0.14s ease;
+    }
+    .file-card:hover {
+      transform: translateY(-2px);
+      background-color: #1A2230;
+      border-color: var(--cat-color, #38BDF8);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.75),
+                  0 0 0 1px var(--cat-color, #38BDF8),
+                  0 0 18px var(--cat-glow, rgba(56, 189, 248, 0.22));
+    }
+    .file-card:hover .file-card-title {
+      color: #BAE6FD;
+    }
+    .file-card:hover .card-open-btn {
+      border-color: rgba(148, 163, 184, 0.45);
+      background-color: #151B24;
+    }
+    .file-card.is-selected {
+      background-color: #1B2434;
+      border-color: var(--cat-color, #38BDF8);
+      box-shadow: 0 0 0 1.5px var(--cat-color, #38BDF8),
+                  0 0 20px var(--cat-glow, rgba(56, 189, 248, 0.28));
+    }
+
+    .file-row {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 42px;
+      border-left: 3px solid transparent;
+      transition: background-color 0.12s ease, border-left-color 0.12s ease;
+    }
+    .file-row:hover {
+      background-color: #1A2230;
+      border-left-color: var(--cat-color, #38BDF8);
+    }
+    .file-row:hover .file-row-title {
+      color: #BAE6FD;
+    }
+    .file-row.is-selected {
+      background-color: #1D2738;
+      border-left-color: var(--cat-color, #38BDF8);
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col">
@@ -106,7 +158,7 @@
     <div class="flex items-center gap-2.5 shrink-0">
       <span class="w-2.5 h-2.5 rounded-[2px] bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.65)]"></span>
       <span class="font-extrabold tracking-tight text-white text-[15px]">문서 관리 허브</span>
-      <span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#161B24] border border-zal-borderLight text-sky-400 tracking-wider">V1.3</span>
+      <span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#161B24] border border-zal-borderLight text-sky-400 tracking-wider">V1.4</span>
     </div>
 
     <div id="quickTabsBar" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar px-2"></div>
@@ -213,16 +265,19 @@
         </div>
 
         <h2 id="pvTitle" class="font-bold text-white text-[14px] leading-snug break-all">-</h2>
-        <div id="pvPath" class="font-mono text-[10.5px] text-zal-muted bg-[#0B0D10] border border-zal-border rounded px-2.5 py-1.5 break-all">-</div>
+        <div id="pvPath" title="클릭하여 탐색기에서 폴더 위치 열기" class="font-mono text-[10.5px] text-zal-muted hover:text-sky-300 bg-[#0B0D10] border border-zal-border hover:border-sky-500/50 rounded px-2.5 py-1.5 break-all cursor-pointer transition">-</div>
 
-        <!-- 액션 버튼 그룹: 기본 앱 실행 / 경로 복사 / 핀 고정 / 2단계 휴지통 삭제 -->
+        <!-- 액션 버튼 그룹: 기본 앱 실행 / 폴더 열기 / 경로 복사 / 핀 고정 / 2단계 휴지통 삭제 -->
         <div class="flex items-center gap-1.5 pt-0.5">
-          <button id="btnPvOpenNative" class="flex-1 h-8 px-2.5 rounded bg-white hover:bg-slate-200 text-[#0B0D10] font-bold text-[11.5px] flex items-center justify-center gap-1 transition truncate">
-            <span>OPEN IN DEFAULT APP</span>
+          <button id="btnPvOpenNative" class="flex-1 h-8 px-2.5 rounded bg-white hover:bg-slate-200 text-[#0B0D10] font-bold text-[11px] flex items-center justify-center gap-1 transition truncate">
+            <span>OPEN APP</span>
             <span class="text-[11px]">↗</span>
           </button>
-          <button id="btnPvCopyPath" class="h-8 px-2.5 rounded bg-zal-card border border-zal-borderLight hover:border-slate-500 text-zal-text text-[11px] font-semibold transition shrink-0">
-            경로 복사
+          <button id="btnPvRevealFolder" title="탐색기에서 파일 위치 열기" class="h-8 px-2.5 rounded bg-zal-card border border-zal-borderLight hover:border-sky-500/60 hover:text-sky-300 text-zal-text text-[11px] font-semibold flex items-center gap-1 transition shrink-0">
+            <span>📂</span><span>폴더 열기</span>
+          </button>
+          <button id="btnPvCopyPath" title="전체 경로 복사" class="h-8 px-2.5 rounded bg-zal-card border border-zal-borderLight hover:border-slate-500 text-zal-text text-[11px] font-semibold transition shrink-0">
+            복사
           </button>
           <button id="btnPvStar" class="h-8 w-8 rounded bg-zal-card border border-zal-borderLight hover:border-amber-500/60 text-zal-muted flex items-center justify-center text-sm transition shrink-0" title="핀 고정 (고정 시 삭제 잠금)">
             ★
@@ -458,6 +513,12 @@
           if (usePostMessage) return await sendRelay("ZALNET_HUB_OPEN_PATH", { path }, 15000);
           throw new Error("Tauri 런처 연결 없음");
         },
+        // [신규] 탐색기에서 해당 파일이 선택된 상태로 폴더 열기
+        async revealInFolder(path) {
+          if (directInvoke) return await directInvoke("hub_reveal_in_folder", { path });
+          if (usePostMessage) return await sendRelay("ZALNET_HUB_REVEAL_FOLDER", { path }, 15000);
+          throw new Error("Tauri 런처 연결 없음");
+        },
         // [신규] 선택 파일을 OS 휴지통으로 안전 이동
         async deleteFile(path) {
           if (directInvoke) return await directInvoke("hub_delete_file", { path });
@@ -586,8 +647,15 @@
       // 2단계 인라인 삭제 확인용 상태
       deleteArmedFileId: null,
       deleteArmTimer: null,
-      isDeleting: false
+      isDeleting: false,
+      // 점진적 렌더링 및 비동기 미리보기 취소 제어
+      currentFilteredList: [],
+      renderedCount: 0,
+      previewLoadSeq: 0,
+      searchDebounceTimer: null
     };
+
+    const RENDER_BATCH_SIZE = 60;
 
     // =========================================================================
     // 4. 유틸리티
@@ -665,7 +733,17 @@
     }
 
     function reclassifyAllFiles() {
-      state.allFiles.forEach(f => { f.category = getCategory(f.ext); });
+      state.allFiles.forEach(f => {
+        f.category = getCategory(f.ext);
+        buildSearchIndex(f);
+      });
+    }
+
+    // 고속 검색을 위한 사전 소문자 인덱스 생성
+    function buildSearchIndex(file) {
+      const tags = (state.tagsMap[file.path] || []).join(" ");
+      file._searchIndex = `${file.name} ${file.folderName} ${file.ext} ${tags}`.toLowerCase();
+      return file;
     }
 
     function formatBytes(bytes) {
@@ -834,7 +912,7 @@
       renderModalFolderList();
 
       if (!hubBridge.isTauri && state.folders.length === 0 && state.isDemoMode) {
-        state.allFiles = createDemoFiles();
+        state.allFiles = createDemoFiles().map(buildSearchIndex);
         updateCounts();
         renderQuickTagBar();
         renderFiles();
@@ -852,7 +930,7 @@
             entries.forEach(item => {
               const ext = getExt(item.name);
               if (isSystemOrJunkFile(item.name, ext)) return;
-              collected.push({
+              collected.push(buildSearchIndex({
                 id: item.path,
                 name: item.name,
                 path: item.path,
@@ -862,7 +940,7 @@
                 mtime: item.mtime || 0,
                 folderId: folder.id,
                 folderName: folder.name
-              });
+              }));
             });
           } else if (folder.handle) {
             await walkWebDir(folder.handle, folder.name, folder, 0, maxDepth, collected);
@@ -891,7 +969,7 @@
           const ext = getExt(name);
           if (isSystemOrJunkFile(name, ext)) continue;
           const fileObj = await handle.getFile();
-          outList.push({
+          outList.push(buildSearchIndex({
             id: fullRel,
             name,
             path: fullRel,
@@ -903,13 +981,13 @@
             folderName: rootFolder.name,
             handle,
             parentHandle: dirHandle
-          });
+          }));
         }
       }
     }
 
     // =========================================================================
-    // 6. OS 기본 앱 실행 & 바이너리 읽기
+    // 6. OS 기본 앱 실행, 폴더 위치 열기 & 바이너리 읽기
     // =========================================================================
     async function openNativeApp(file) {
       if (!file) return;
@@ -924,6 +1002,22 @@
         showToast(`실행 중: ${file.name}`);
       } catch (err) {
         showToast(`실행 오류: ${err.message}`, "warn");
+      }
+    }
+
+    async function revealFileLocation(file) {
+      if (!file) return;
+      if (file.isDemo || !hubBridge.isTauri) {
+        copyTextSafe(file.path);
+        showToast("브라우저 보안 제한으로 탐색기를 직접 열 수 없어 경로를 클립보드에 복사했습니다.", "warn");
+        return;
+      }
+
+      try {
+        await hubBridge.revealInFolder(file.path);
+        showToast(`폴더 위치 열기: ${file.folderName}`);
+      } catch (err) {
+        showToast(`폴더 열기 오류: ${err.message}`, "warn");
       }
     }
 
@@ -963,6 +1057,7 @@
         return;
       }
       state.tagsMap[file.path] = [...current, clean];
+      buildSearchIndex(file);
       saveState();
       renderPreviewTags(file);
       renderQuickTagBar();
@@ -975,6 +1070,7 @@
       const updated = getFileTags(file.path).filter(t => t !== tagToRemove);
       if (updated.length === 0) delete state.tagsMap[file.path];
       else state.tagsMap[file.path] = updated;
+      buildSearchIndex(file);
       saveState();
       renderPreviewTags(file);
       renderQuickTagBar();
@@ -1317,13 +1413,15 @@
     }
 
     function closeQuickPreview() {
+      state.previewLoadSeq++;
       resetDeleteArmState();
       revokeCurrentPreviewBlob();
+      const prevId = state.selectedFile ? state.selectedFile.id : null;
       state.selectedFile = null;
       document.getElementById("previewDrawer").classList.add("hidden");
       document.getElementById("previewDrawer").classList.remove("flex");
       renderQuickTabs();
-      renderFiles();
+      syncSelectedFileVisuals(prevId, null);
     }
 
     async function openQuickPreview(file) {
@@ -1336,9 +1434,13 @@
         state.deleteArmedFileId = null;
       }
 
+      const prevId = state.selectedFile ? state.selectedFile.id : null;
       state.selectedFile = file;
+      const loadSeq = ++state.previewLoadSeq;
+
+      // 전체 목록을 다시 그리지 않고 선택된 카드 1개만 즉시 하이라이트 전환
+      syncSelectedFileVisuals(prevId, file.id);
       addQuickTab(file);
-      renderFiles();
       revokeCurrentPreviewBlob();
 
       const drawer = document.getElementById("previewDrawer");
@@ -1362,6 +1464,10 @@
       const body = document.getElementById("pvBody");
       body.innerHTML = `<div class="m-auto font-mono text-xs text-zal-muted">LOADING PREVIEW...</div>`;
 
+      // UI 페인트가 먼저 완료된 직후 무거운 파일 파싱을 비동기 실행 (클릭 버벅임 방지)
+      await new Promise(resolve => setTimeout(resolve, 40));
+      if (state.previewLoadSeq !== loadSeq) return;
+
       if (file.isDemo) {
         if (file.ext === "xlsx" && file.demoSheets) {
           renderDemoExcelSheets(file.demoSheets, body);
@@ -1380,7 +1486,7 @@
       }
 
       if (file.size > 35 * 1024 * 1024) {
-        body.innerHTML = `<div class="m-auto text-center text-xs text-zal-muted">파일 크기가 35MB를 초과하여(${formatBytes(file.size)}) 미리보기를 생략했습니다.<br/>상단 [OPEN IN DEFAULT APP]을 이용하세요.</div>`;
+        body.innerHTML = `<div class="m-auto text-center text-xs text-zal-muted">파일 크기가 35MB를 초과하여(${formatBytes(file.size)}) 미리보기를 생략했습니다.<br/>상단 [OPEN APP]을 이용하세요.</div>`;
         return;
       }
 
@@ -1391,16 +1497,19 @@
       try {
         if (imgExts.includes(file.ext)) {
           const buf = await readBinaryData(file);
+          if (state.previewLoadSeq !== loadSeq) return;
           const blob = new Blob([buf]);
           state.currentBlobUrl = URL.createObjectURL(blob);
           body.innerHTML = `<img src="${state.currentBlobUrl}" alt="${escapeHtml(file.name)}" class="max-w-full max-h-full object-contain m-auto rounded border border-zal-border" />`;
         } else if (file.ext === "pdf") {
           const buf = await readBinaryData(file);
+          if (state.previewLoadSeq !== loadSeq) return;
           const blob = new Blob([buf], { type: "application/pdf" });
           state.currentBlobUrl = URL.createObjectURL(blob);
           body.innerHTML = `<iframe src="${state.currentBlobUrl}" class="w-full h-full rounded border border-zal-border bg-white"></iframe>`;
         } else if (excelExts.includes(file.ext) && window.XLSX) {
           const buf = await readBinaryData(file);
+          if (state.previewLoadSeq !== loadSeq) return;
           const wb = XLSX.read(buf, { type: "array" });
           const sheetsObj = {};
           wb.SheetNames.forEach(sName => {
@@ -1409,14 +1518,17 @@
           renderDemoExcelSheets(sheetsObj, body);
         } else if (file.ext === "json") {
           const buf = await readBinaryData(file);
+          if (state.previewLoadSeq !== loadSeq) return;
           const text = new TextDecoder("utf-8").decode(buf);
           renderJsonPreview(text, body);
         } else if (file.ext === "html" || file.ext === "htm") {
           const buf = await readBinaryData(file);
+          if (state.previewLoadSeq !== loadSeq) return;
           const text = new TextDecoder("utf-8").decode(buf);
           renderHtmlPreview(text, body);
         } else if (textExts.includes(file.ext)) {
           const buf = await readBinaryData(file);
+          if (state.previewLoadSeq !== loadSeq) return;
           const text = new TextDecoder("utf-8").decode(buf);
           body.innerHTML = `<div class="flex-1 overflow-auto bg-[#0E1116] border border-zal-border rounded p-3"><pre class="code-preview-pre">${escapeHtml(text.slice(0, 60000))}</pre></div>`;
         } else {
@@ -1437,6 +1549,7 @@
           `;
         }
       } catch (err) {
+        if (state.previewLoadSeq !== loadSeq) return;
         body.innerHTML = `<div class="m-auto text-center text-xs text-rose-400">미리보기 로드 실패: ${escapeHtml(err.message)}</div>`;
       }
     }
@@ -1584,14 +1697,12 @@
         })
         .filter(f => {
           if (!cleanQ) return true;
-          const fileTags = getFileTags(f.path).map(t => t.toLowerCase());
-          if (isTagOnlySearch) return fileTags.some(t => t.includes(cleanQ));
-          return (
-            f.name.toLowerCase().includes(cleanQ) ||
-            f.folderName.toLowerCase().includes(cleanQ) ||
-            f.ext.toLowerCase().includes(cleanQ) ||
-            fileTags.some(t => t.includes(cleanQ))
-          );
+          if (isTagOnlySearch) {
+            const fileTags = getFileTags(f.path);
+            return fileTags.some(t => t.toLowerCase().includes(cleanQ));
+          }
+          if (!f._searchIndex) buildSearchIndex(f);
+          return f._searchIndex.includes(cleanQ);
         })
         .sort((a, b) => {
           if (state.sortBy === "mtime-desc") return b.mtime - a.mtime;
@@ -1688,10 +1799,192 @@
       renderFilterBar();
     }
 
+    // 전체 목록 재렌더링 없이 선택 상태 클래스만 즉시 교체
+    function syncSelectedFileVisuals(prevId, nextId) {
+      const container = document.getElementById("filesContainer");
+      if (!container) return;
+      const items = container.querySelectorAll(".file-item-node");
+      for (let i = 0; i < items.length; i++) {
+        const el = items[i];
+        const fid = el.dataset.fileId;
+        if (prevId && fid === prevId) el.classList.remove("is-selected");
+        if (nextId && fid === nextId) el.classList.add("is-selected");
+      }
+    }
+
+    function createListRowElement(file) {
+      const isSelected = state.selectedFile && state.selectedFile.id === file.id;
+      const isPinned = state.pinned.has(file.path);
+      const fileTags = getFileTags(file.path);
+      const meta = getCategoryMeta(file.category);
+
+      const tr = document.createElement("tr");
+      tr.dataset.fileId = file.id;
+      tr.style.setProperty("--cat-color", meta.color);
+      tr.className = `file-item-node file-row cursor-pointer ${isSelected ? "is-selected" : ""}`;
+      tr.innerHTML = `
+        <td class="py-2.5 px-3 text-center">
+          <button class="pin-btn text-sm ${isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"}">★</button>
+        </td>
+        <td class="py-2.5 px-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border uppercase" style="background:${hexToRgba(meta.color, 0.16)}; color:${meta.color}; border-color:${hexToRgba(meta.color, 0.35)}">${escapeHtml(file.ext || "FILE")}</span>
+            <span class="file-row-title font-semibold text-white transition-colors">${escapeHtml(file.name)}</span>
+            ${fileTags.map(t => `<span class="px-1.5 py-0.2 rounded bg-sky-500/10 border border-sky-500/25 text-sky-300 font-mono text-[10px]">#${escapeHtml(t)}</span>`).join("")}
+          </div>
+        </td>
+        <td class="py-2.5 px-3">
+          <button class="row-folder-btn font-mono text-[11px] text-zal-muted hover:text-sky-300 hover:underline truncate max-w-[130px] text-left" title="클릭하여 폴더 위치 열기">📁 ${escapeHtml(file.folderName)}</button>
+        </td>
+        <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted">${formatBytes(file.size)}</td>
+        <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted">${formatDate(file.mtime)}</td>
+        <td class="py-2.5 px-3 text-right">
+          <button class="open-native-btn px-2.5 py-1 rounded bg-white text-[#0B0D10] font-bold text-[10.5px] hover:bg-slate-200">OPEN</button>
+        </td>
+      `;
+      tr.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
+      tr.querySelector(".row-folder-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
+      tr.querySelector(".open-native-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
+      tr.onclick = () => openQuickPreview(file);
+      tr.ondblclick = () => openNativeApp(file);
+      return tr;
+    }
+
+    function createGridCardElement(file) {
+      const isCompact5 = state.gridCols === 5;
+      const isMedium4 = state.gridCols === 4;
+      const isSelected = state.selectedFile && state.selectedFile.id === file.id;
+      const isPinned = state.pinned.has(file.path);
+      const isDup = isDuplicatePattern(file.name);
+      const fileTags = getFileTags(file.path);
+      const meta = getCategoryMeta(file.category);
+
+      const cardPadClass = isCompact5 ? "p-3 gap-2.5" : isMedium4 ? "p-3.5 gap-3" : "p-4 gap-3.5";
+      const iconSizeClass = isCompact5 ? "w-9 h-9 text-[10px]" : isMedium4 ? "w-10 h-10 text-[10.5px]" : "w-11 h-11 text-[11px]";
+      const titleSizeClass = isCompact5 ? "text-[12.5px]" : isMedium4 ? "text-[13px]" : "text-[14px]";
+      const actionBtnClass = isCompact5 ? "h-7 text-[10.5px]" : "h-8 text-[11px]";
+      const previewBtnClass = isCompact5 ? "h-7 w-7 text-[11px]" : "h-8 w-8 text-xs";
+
+      const card = document.createElement("div");
+      card.dataset.fileId = file.id;
+      card.style.setProperty("--cat-color", meta.color);
+      card.style.setProperty("--cat-glow", hexToRgba(meta.color, 0.24));
+      card.className = `file-item-node file-card rounded-md ${cardPadClass} flex flex-col justify-between cursor-pointer ${isSelected ? "is-selected" : ""}`;
+
+      const tagsHtml = fileTags.length > 0
+        ? `<div class="flex items-center gap-1 flex-wrap mt-1">
+            ${fileTags.map(t => `<span data-card-tag="${escapeHtml(t)}" class="px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/25 text-sky-300 hover:bg-sky-500/25 font-mono text-[10px]">#${escapeHtml(t)}</span>`).join("")}
+          </div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-3"}">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-mono text-[10px] font-bold text-zal-muted uppercase shrink-0">${escapeHtml(file.ext || "FILE")}</span>
+              <span class="text-zal-dim">·</span>
+              <button class="card-folder-btn font-mono text-[10px] text-zal-muted hover:text-sky-300 hover:underline truncate text-left" title="클릭하여 탐색기에서 폴더 위치 열기">📁 ${escapeHtml(file.folderName)}</button>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${isDup ? `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-400">중복 의심</span>` : ""}
+              <button class="pin-btn h-6 w-6 rounded bg-[#0E1116] border border-zal-border hover:border-amber-500/50 flex items-center justify-center text-xs ${
+                isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"
+              }" title="핀 고정">★</button>
+            </div>
+          </div>
+
+          <div class="flex items-start ${isCompact5 ? "gap-2.5" : "gap-3"}">
+            <div class="${iconSizeClass} rounded-lg flex items-center justify-center font-mono font-extrabold text-white shrink-0 shadow-md" style="background: linear-gradient(135deg, ${meta.color}, ${hexToRgba(meta.color, 0.72)})">
+              ${escapeHtml((file.ext || meta.label).toUpperCase().slice(0, 4))}
+            </div>
+            <div class="min-w-0 flex-1">
+              <h3 class="file-card-title font-bold text-white ${titleSizeClass} leading-snug line-clamp-2 break-all transition-colors" title="${escapeHtml(file.name)}">
+                ${escapeHtml(file.name)}
+              </h3>
+              <div class="mt-1 flex items-center gap-1.5 font-mono text-[10px] text-zal-muted flex-wrap">
+                <span class="px-1.5 py-0.2 rounded bg-[#0E1116] border border-zal-border text-[9.5px] uppercase" style="color:${meta.color}">${escapeHtml(meta.label)}</span>
+                <span>${formatBytes(file.size)}</span>
+              </div>
+              ${tagsHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-2.5"} pt-1">
+          <div class="font-mono text-[10px] text-zal-muted leading-relaxed truncate">
+            <div>UPDATED: ${formatDate(file.mtime)}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button class="card-open-btn flex-1 ${actionBtnClass} rounded bg-[#0E1116] hover:bg-white text-white hover:text-[#0B0D10] border border-zal-borderLight font-mono font-bold tracking-wider transition">
+              OPEN
+            </button>
+            <button class="card-folder-icon-btn ${previewBtnClass} rounded bg-[#0E1116] hover:bg-zal-border text-zal-muted hover:text-sky-300 border border-zal-border flex items-center justify-center transition" title="폴더 위치 열기">
+              📂
+            </button>
+            <button class="card-preview-btn ${previewBtnClass} rounded bg-[#0E1116] hover:bg-zal-border text-zal-muted hover:text-white border border-zal-border flex items-center justify-center transition" title="우측 미리보기 열기">
+              👁
+            </button>
+          </div>
+        </div>
+      `;
+
+      card.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
+      card.querySelector(".card-folder-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
+      card.querySelector(".card-folder-icon-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
+      card.querySelector(".card-open-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
+      card.querySelector(".card-preview-btn").onclick = e => { e.stopPropagation(); openQuickPreview(file); };
+      card.querySelectorAll("[data-card-tag]").forEach(tagEl => {
+        tagEl.onclick = e => {
+          e.stopPropagation();
+          const searchInput = document.getElementById("searchInput");
+          const searchClear = document.getElementById("searchClear");
+          state.search = `#${tagEl.dataset.cardTag}`;
+          searchInput.value = state.search;
+          searchClear.classList.remove("hidden");
+          renderQuickTagBar();
+          renderFiles();
+        };
+      });
+      card.onclick = () => openQuickPreview(file);
+      card.ondblclick = () => openNativeApp(file);
+      return card;
+    }
+
+    // 점진적 청크 렌더링: 대량 파일도 60개씩 즉시 끊김 없이 출력
+    function appendNextFileBatch(batchSize = RENDER_BATCH_SIZE) {
+      const list = state.currentFilteredList;
+      if (state.renderedCount >= list.length) return;
+
+      const host = document.getElementById("filesRenderHost");
+      if (!host) return;
+
+      const end = Math.min(state.renderedCount + batchSize, list.length);
+      const frag = document.createDocumentFragment();
+
+      if (state.viewMode === "list") {
+        for (let i = state.renderedCount; i < end; i++) {
+          frag.appendChild(createListRowElement(list[i]));
+        }
+      } else {
+        for (let i = state.renderedCount; i < end; i++) {
+          frag.appendChild(createGridCardElement(list[i]));
+        }
+      }
+
+      host.appendChild(frag);
+      state.renderedCount = end;
+    }
+
     function renderFiles() {
       const baseCount = getVisibleBaseFiles().length;
       const files = getFilteredFiles();
+      state.currentFilteredList = files;
+      state.renderedCount = 0;
+
       const container = document.getElementById("filesContainer");
+      const scrollArea = document.getElementById("mainScrollArea");
+      if (scrollArea) scrollArea.scrollTop = 0;
+
       document.getElementById("fileCountSummary").textContent = `SHOWING ${files.length} / ${baseCount} DOCS`;
 
       if (state.selectedFile) {
@@ -1723,44 +2016,12 @@
                 <th class="py-2.5 px-3 w-24 text-right">ACTION</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-zal-border/70"></tbody>
+            <tbody id="filesRenderHost" class="divide-y divide-zal-border/70"></tbody>
           </table>
         `;
-        const tbody = wrap.querySelector("tbody");
-        files.forEach(file => {
-          const isSelected = state.selectedFile && state.selectedFile.id === file.id;
-          const isPinned = state.pinned.has(file.path);
-          const fileTags = getFileTags(file.path);
-          const meta = getCategoryMeta(file.category);
-
-          const tr = document.createElement("tr");
-          tr.className = `cursor-pointer transition ${isSelected ? "bg-[#1A2230]" : "hover:bg-zal-cardHover"}`;
-          tr.innerHTML = `
-            <td class="py-2.5 px-3 text-center">
-              <button class="pin-btn text-sm ${isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"}">★</button>
-            </td>
-            <td class="py-2.5 px-3">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border uppercase" style="background:${hexToRgba(meta.color, 0.16)}; color:${meta.color}; border-color:${hexToRgba(meta.color, 0.35)}">${escapeHtml(file.ext || "FILE")}</span>
-                <span class="font-semibold text-white">${escapeHtml(file.name)}</span>
-                ${fileTags.map(t => `<span class="px-1.5 py-0.2 rounded bg-sky-500/10 border border-sky-500/25 text-sky-300 font-mono text-[10px]">#${escapeHtml(t)}</span>`).join("")}
-              </div>
-            </td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted truncate">${escapeHtml(file.folderName)}</td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted">${formatBytes(file.size)}</td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted">${formatDate(file.mtime)}</td>
-            <td class="py-2.5 px-3 text-right">
-              <button class="open-native-btn px-2.5 py-1 rounded bg-white text-[#0B0D10] font-bold text-[10.5px] hover:bg-slate-200">OPEN</button>
-            </td>
-          `;
-          tr.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
-          tr.querySelector(".open-native-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
-          tr.onclick = () => openQuickPreview(file);
-          tr.ondblclick = () => openNativeApp(file);
-          tbody.appendChild(tr);
-        });
         container.innerHTML = "";
         container.appendChild(wrap);
+        appendNextFileBatch(RENDER_BATCH_SIZE);
         return;
       }
 
@@ -1769,109 +2030,14 @@
         4: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3",
         5: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5"
       };
-      const isCompact5 = state.gridCols === 5;
-      const isMedium4 = state.gridCols === 4;
 
       const grid = document.createElement("div");
+      grid.id = "filesRenderHost";
       grid.className = gridColClasses[state.gridCols] || gridColClasses[3];
-
-      files.forEach(file => {
-        const isSelected = state.selectedFile && state.selectedFile.id === file.id;
-        const isPinned = state.pinned.has(file.path);
-        const isDup = isDuplicatePattern(file.name);
-        const fileTags = getFileTags(file.path);
-        const meta = getCategoryMeta(file.category);
-
-        const cardPadClass = isCompact5 ? "p-3 gap-2.5" : isMedium4 ? "p-3.5 gap-3" : "p-4 gap-3.5";
-        const iconSizeClass = isCompact5 ? "w-9 h-9 text-[10px]" : isMedium4 ? "w-10 h-10 text-[10.5px]" : "w-11 h-11 text-[11px]";
-        const titleSizeClass = isCompact5 ? "text-[12.5px]" : isMedium4 ? "text-[13px]" : "text-[14px]";
-        const actionBtnClass = isCompact5 ? "h-7 text-[10.5px]" : "h-8 text-[11px]";
-        const previewBtnClass = isCompact5 ? "h-7 w-7 text-[11px]" : "h-8 w-8 text-xs";
-
-        const card = document.createElement("div");
-        card.className = `bg-zal-card hover:bg-zal-cardHover border border-zal-border rounded-md ${cardPadClass} flex flex-col justify-between transition cursor-pointer`;
-        card.style.borderTop = `2px solid ${meta.color}`;
-        if (isSelected) {
-          card.style.borderColor = meta.color;
-          card.style.boxShadow = `0 0 0 1px ${hexToRgba(meta.color, 0.35)}`;
-        }
-
-        const tagsHtml = fileTags.length > 0
-          ? `<div class="flex items-center gap-1 flex-wrap mt-1">
-              ${fileTags.map(t => `<span data-card-tag="${escapeHtml(t)}" class="px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/25 text-sky-300 hover:bg-sky-500/25 font-mono text-[10px]">#${escapeHtml(t)}</span>`).join("")}
-            </div>`
-          : "";
-
-        card.innerHTML = `
-          <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-3"}">
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="font-mono text-[10px] font-bold text-zal-muted uppercase shrink-0">${escapeHtml(file.ext || "FILE")}</span>
-                <span class="text-zal-dim">·</span>
-                <span class="font-mono text-[10px] text-zal-muted truncate" title="${escapeHtml(file.path)}">📁 ${escapeHtml(file.folderName)}</span>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                ${isDup ? `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-400">중복 의심</span>` : ""}
-                <button class="pin-btn h-6 w-6 rounded bg-[#0E1116] border border-zal-border hover:border-amber-500/50 flex items-center justify-center text-xs ${
-                  isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"
-                }" title="핀 고정">★</button>
-              </div>
-            </div>
-
-            <div class="flex items-start ${isCompact5 ? "gap-2.5" : "gap-3"}">
-              <div class="${iconSizeClass} rounded-lg flex items-center justify-center font-mono font-extrabold text-white shrink-0 shadow-md" style="background: linear-gradient(135deg, ${meta.color}, ${hexToRgba(meta.color, 0.72)})">
-                ${escapeHtml((file.ext || meta.label).toUpperCase().slice(0, 4))}
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 class="font-bold text-white ${titleSizeClass} leading-snug line-clamp-2 break-all" title="${escapeHtml(file.name)}">
-                  ${escapeHtml(file.name)}
-                </h3>
-                <div class="mt-1 flex items-center gap-1.5 font-mono text-[10px] text-zal-muted flex-wrap">
-                  <span class="px-1.5 py-0.2 rounded bg-[#0E1116] border border-zal-border text-[9.5px] uppercase" style="color:${meta.color}">${escapeHtml(meta.label)}</span>
-                  <span>${formatBytes(file.size)}</span>
-                </div>
-                ${tagsHtml}
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-2.5"} pt-1">
-            <div class="font-mono text-[10px] text-zal-muted leading-relaxed truncate">
-              <div>UPDATED: ${formatDate(file.mtime)}</div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button class="card-open-btn flex-1 ${actionBtnClass} rounded bg-[#0E1116] hover:bg-white text-white hover:text-[#0B0D10] border border-zal-borderLight font-mono font-bold tracking-wider transition">
-                OPEN
-              </button>
-              <button class="card-preview-btn ${previewBtnClass} rounded bg-[#0E1116] hover:bg-zal-border text-zal-muted hover:text-white border border-zal-border flex items-center justify-center transition" title="우측 미리보기 열기">
-                👁
-              </button>
-            </div>
-          </div>
-        `;
-
-        card.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
-        card.querySelector(".card-open-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
-        card.querySelector(".card-preview-btn").onclick = e => { e.stopPropagation(); openQuickPreview(file); };
-        card.querySelectorAll("[data-card-tag]").forEach(tagEl => {
-          tagEl.onclick = e => {
-            e.stopPropagation();
-            const searchInput = document.getElementById("searchInput");
-            const searchClear = document.getElementById("searchClear");
-            state.search = `#${tagEl.dataset.cardTag}`;
-            searchInput.value = state.search;
-            searchClear.classList.remove("hidden");
-            renderQuickTagBar();
-            renderFiles();
-          };
-        });
-        card.onclick = () => openQuickPreview(file);
-        card.ondblclick = () => openNativeApp(file);
-        grid.appendChild(card);
-      });
 
       container.innerHTML = "";
       container.appendChild(grid);
+      appendNextFileBatch(RENDER_BATCH_SIZE);
     }
 
     // =========================================================================
@@ -2170,10 +2336,14 @@
       searchInput.oninput = e => {
         state.search = e.target.value;
         searchClear.classList.toggle("hidden", !state.search);
-        renderQuickTagBar();
-        renderFiles();
+        if (state.searchDebounceTimer) clearTimeout(state.searchDebounceTimer);
+        state.searchDebounceTimer = setTimeout(() => {
+          renderQuickTagBar();
+          renderFiles();
+        }, 120);
       };
       searchClear.onclick = () => {
+        if (state.searchDebounceTimer) clearTimeout(state.searchDebounceTimer);
         searchInput.value = "";
         state.search = "";
         searchClear.classList.add("hidden");
@@ -2181,18 +2351,27 @@
         renderFiles();
       };
 
+      // 스크롤 하단 도달 시 다음 카드 묶음 자동 로드
+      const mainScrollArea = document.getElementById("mainScrollArea");
+      mainScrollArea.addEventListener("scroll", () => {
+        if (state.renderedCount >= state.currentFilteredList.length) return;
+        const nearBottom = mainScrollArea.scrollTop + mainScrollArea.clientHeight >= mainScrollArea.scrollHeight - 450;
+        if (nearBottom) {
+          appendNextFileBatch(RENDER_BATCH_SIZE);
+        }
+      }, { passive: true });
+
       const btnGrid = document.getElementById("btnViewGrid");
       const btnList = document.getElementById("btnViewList");
       btnGrid.onclick = () => {
-        if (state.viewMode === "list") {
-          state.viewMode = "grid";
-        } else {
+        if (state.viewMode === "grid") {
           state.gridCols = state.gridCols === 3 ? 4 : state.gridCols === 4 ? 5 : 3;
+        } else {
+          state.viewMode = "grid";
         }
         saveState();
         updateViewToggleButtons();
         renderFiles();
-        showToast(`카드 그리드 보기: ${state.gridCols}열 배치`);
       };
       btnList.onclick = () => {
         state.viewMode = "list";
@@ -2207,6 +2386,8 @@
       document.getElementById("btnPvStar").onclick = () => { if (state.selectedFile) togglePin(state.selectedFile); };
       document.getElementById("btnPvDelete").onclick = handlePreviewDeleteClick;
       document.getElementById("btnPvOpenNative").onclick = () => { if (state.selectedFile) openNativeApp(state.selectedFile); };
+      document.getElementById("btnPvRevealFolder").onclick = () => { if (state.selectedFile) revealFileLocation(state.selectedFile); };
+      document.getElementById("pvPath").onclick = () => { if (state.selectedFile) revealFileLocation(state.selectedFile); };
       document.getElementById("btnPvCopyPath").onclick = () => {
         if (!state.selectedFile) return;
         copyTextSafe(state.selectedFile.path);
@@ -2282,11 +2463,45 @@
      fn hub_delete_file(path: String) -> Result<(), String> {
          trash::delete(&path).map_err(|e| format!("휴지통 이동 실패: {}", e))
      }
-     // .invoke_handler(tauri::generate_handler![..., hub_delete_file]) 에 추가
+
+     #[tauri::command]
+     fn hub_reveal_in_folder(path: String) -> Result<(), String> {
+         #[cfg(target_os = "windows")]
+         {
+             std::process::Command::new("explorer")
+                 .args(["/select,", &path])
+                 .spawn()
+                 .map_err(|e| format!("탐색기 실행 실패: {}", e))?;
+         }
+         #[cfg(target_os = "macos")]
+         {
+             std::process::Command::new("open")
+                 .args(["-R", &path])
+                 .spawn()
+                 .map_err(|e| format!("Finder 실행 실패: {}", e))?;
+         }
+         #[cfg(target_os = "linux")]
+         {
+             let parent = std::path::Path::new(&path)
+                 .parent()
+                 .map(|p| p.to_string_lossy().to_string())
+                 .unwrap_or(path);
+             std::process::Command::new("xdg-open")
+                 .arg(&parent)
+                 .spawn()
+                 .map_err(|e| format!("파일 관리자 실행 실패: {}", e))?;
+         }
+         Ok(())
+     }
+     // .invoke_handler(tauri::generate_handler![..., hub_delete_file, hub_reveal_in_folder]) 에 추가
 
   3) ZALNET 런처 메인 페이지(iframe 호스트)의 postMessage 수신 리스너에 분기 추가:
      } else if (msg.type === "ZALNET_HUB_DELETE_FILE") {
        window.__TAURI__.core.invoke("hub_delete_file", { path: msg.path })
+         .then(data => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: true, data }, "*"))
+         .catch(err => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: false, error: String(err) }, "*"));
+     } else if (msg.type === "ZALNET_HUB_REVEAL_FOLDER") {
+       window.__TAURI__.core.invoke("hub_reveal_in_folder", { path: msg.path })
          .then(data => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: true, data }, "*"))
          .catch(err => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: false, error: String(err) }, "*"));
      }
