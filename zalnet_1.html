@@ -50,7 +50,6 @@
       user-select: none;
     }
 
-    /* 다크 스크롤바 커스텀 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0B0D10; }
     ::-webkit-scrollbar-thumb { background: #262D3B; border-radius: 3px; }
@@ -59,7 +58,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 코드 & JSON 미리보기 스타일 */
     .code-preview-pre {
       font-family: 'JetBrains Mono', Consolas, monospace;
       font-size: 11.5px;
@@ -69,7 +67,6 @@
       word-break: break-all;
     }
 
-    /* 엑셀 시트 미리보기 다크 테이블 */
     .excel-preview-table {
       width: 100%;
       border-collapse: collapse;
@@ -104,19 +101,16 @@
 </head>
 <body class="h-screen flex flex-col">
 
-  <!-- 1. 최상단 ZALNET SUITE 스타일 헤더 & 퀵 탭 바 -->
+  <!-- 1. 최상단 헤더 & 퀵 탭 바 -->
   <header class="h-[52px] bg-[#0E1116] border-b border-zal-border px-4 flex items-center justify-between gap-3 shrink-0">
-    <!-- 좌측 브랜드 로고 + 프로그램명 + 버전 배지 -->
     <div class="flex items-center gap-2.5 shrink-0">
       <span class="w-2.5 h-2.5 rounded-[2px] bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.65)]"></span>
       <span class="font-extrabold tracking-tight text-white text-[15px]">문서 관리 허브</span>
-      <span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#161B24] border border-zal-borderLight text-sky-400 tracking-wider">V1.0</span>
+      <span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#161B24] border border-zal-borderLight text-sky-400 tracking-wider">V1.1</span>
     </div>
 
-    <!-- 중앙 최근 열람/선택된 파일 퀵 탭 -->
     <div id="quickTabsBar" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar px-2"></div>
 
-    <!-- 우측 통합 설정 버튼 -->
     <div class="flex items-center gap-2 shrink-0">
       <button id="btnCloseAllTabs" class="hidden h-7 px-2.5 rounded bg-[#261418] border border-rose-900/70 text-rose-400 hover:bg-rose-950 text-[11px] font-semibold items-center gap-1 transition">
         <span>✕ 탭 닫기</span>
@@ -129,13 +123,11 @@
     </div>
   </header>
 
-  <!-- 2. 필터 필(Pill) & 검색/정렬 툴바 -->
+  <!-- 2. 필터 필 & 검색/정렬 툴바 -->
   <section class="bg-[#0B0D10] border-b border-zal-border px-4 py-2.5 flex flex-col gap-2 shrink-0">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <!-- 좌측 다중 조합 카테고리 & 스마트 필터 버튼 그룹 (동적 렌더링) -->
       <div class="flex items-center gap-1.5 flex-wrap" id="categoryFilterGroup"></div>
 
-      <!-- 우측 기간, 정렬, 검색창, 뷰 전환 -->
       <div class="flex items-center gap-2 flex-wrap">
         <select id="dateFilter" class="h-8 px-2.5 rounded bg-zal-card border border-zal-border text-zal-text text-[11.5px] outline-none focus:border-zal-borderLight">
           <option value="all">전체 기간</option>
@@ -164,7 +156,6 @@
           <button id="searchClear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zal-muted hover:text-white text-xs">✕</button>
         </div>
 
-        <!-- 그리드 / 리스트 뷰 토글 -->
         <div class="flex items-center rounded border border-zal-border overflow-hidden">
           <button id="btnViewGrid" title="카드 그리드 보기" class="h-8 w-8 bg-white text-[#0B0D10] flex items-center justify-center text-xs font-bold transition">⊞</button>
           <button id="btnViewList" title="리스트 테이블 보기" class="h-8 w-8 bg-zal-card text-zal-muted hover:text-white flex items-center justify-center text-xs transition">☰</button>
@@ -172,21 +163,20 @@
       </div>
     </div>
 
-    <!-- 빠른 해시태그(#TAG) 필터 바 -->
     <div id="quickTagBar" class="hidden items-center gap-1.5 flex-wrap pt-1 border-t border-zal-border/60"></div>
   </section>
 
-  <!-- 3. 서브 상태 표시줄 (모노스페이스) -->
+  <!-- 3. 서브 상태 표시줄 -->
   <div class="bg-[#0B0D10] border-b border-zal-border/80 px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-zal-muted shrink-0">
     <div class="flex items-center gap-2">
-      <span id="envStatusLabel" class="text-sky-400 font-semibold">SOURCE: LOCAL PREVIEW (SAMPLE DATA)</span>
+      <span id="envStatusLabel" class="text-sky-400 font-semibold">SOURCE: DETECTING...</span>
       <span class="text-zal-dim">|</span>
       <span id="fileCountSummary">SHOWING 0 / 0 FILES</span>
     </div>
 
     <div class="flex items-center gap-2 max-w-full">
       <span class="text-zal-dim hidden md:inline">LINKED DIRS:</span>
-      <span id="linkedDirsSummary" class="text-zal-text truncate max-w-[260px] sm:max-w-[420px]">샘플 워크스페이스 (다운로드 · 업무보고 · 계약 및 정산)</span>
+      <span id="linkedDirsSummary" class="text-zal-text truncate max-w-[260px] sm:max-w-[420px]">연동된 로컬 폴더 없음</span>
       <button id="btnChangeDirInline" class="px-2 py-0.5 rounded bg-zal-card border border-zal-borderLight hover:border-sky-500/60 text-zal-text text-[10px] font-sans font-semibold transition">
         경로 관리
       </button>
@@ -196,16 +186,14 @@
     </div>
   </div>
 
-  <!-- 4. 메인 워크스페이스 (좌측 카드 그리드/리스트 + 우측 퀵 뷰 패널) -->
+  <!-- 4. 메인 워크스페이스 -->
   <div class="flex-1 flex overflow-hidden">
-    <!-- 좌측 메인 콘텐츠 영역 -->
     <main id="mainScrollArea" class="flex-1 overflow-y-auto p-4">
       <div id="filesContainer"></div>
     </main>
 
-    <!-- 우측 퀵 뷰(Quick Look) 드로어 패널 -->
+    <!-- 우측 퀵 뷰 드로어 -->
     <aside id="previewDrawer" class="hidden w-[440px] max-w-[50vw] bg-[#0F1218] border-l border-zal-border flex-col shrink-0">
-      <!-- 미리보기 헤더 -->
       <div class="p-3.5 border-b border-zal-border bg-[#13171F] flex flex-col gap-2.5 shrink-0">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
@@ -218,7 +206,6 @@
         <h2 id="pvTitle" class="font-bold text-white text-[14px] leading-snug break-all">-</h2>
         <div id="pvPath" class="font-mono text-[10.5px] text-zal-muted bg-[#0B0D10] border border-zal-border rounded px-2.5 py-1.5 break-all">-</div>
 
-        <!-- 액션 버튼 그룹 -->
         <div class="flex items-center gap-2 pt-0.5">
           <button id="btnPvOpenNative" class="flex-1 h-8 px-3 rounded bg-white hover:bg-slate-200 text-[#0B0D10] font-bold text-[12px] flex items-center justify-center gap-1.5 transition">
             <span>OPEN IN DEFAULT APP</span>
@@ -232,7 +219,6 @@
           </button>
         </div>
 
-        <!-- 파일별 해시태그(#TAG) 등록 및 관리 영역 -->
         <div class="pt-2 border-t border-zal-border/80 flex flex-col gap-1.5">
           <div class="flex items-center justify-between">
             <span class="font-mono text-[10px] text-zal-muted">HASHTAGS (검색용 태그)</span>
@@ -249,20 +235,17 @@
               + 추가
             </button>
           </div>
-          <!-- 기존 사용 태그 원클릭 추천 -->
           <div id="pvSuggestedTags" class="hidden items-center gap-1 flex-wrap pt-0.5"></div>
         </div>
       </div>
 
-      <!-- 미리보기 본문 -->
       <div id="pvBody" class="flex-1 overflow-auto p-3.5 flex flex-col bg-[#0B0D10]"></div>
     </aside>
   </div>
 
-  <!-- 5. 통합 설정 모달 (연동 폴더 관리 + 카테고리 및 확장자 관리) -->
+  <!-- 5. 통합 설정 모달 -->
   <div id="settingsModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-50 items-center justify-center p-4">
     <div class="bg-[#13171F] border border-zal-borderLight rounded-lg w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-      <!-- 모달 헤더 & 탭 전환 -->
       <div class="px-4 pt-3 border-b border-zal-border bg-[#161B24] flex flex-col gap-2.5 shrink-0">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -282,7 +265,6 @@
         </div>
       </div>
 
-      <!-- 탭 1: 연동 폴더 관리 -->
       <div id="tabPanelFolders" class="p-4 flex flex-col gap-4 overflow-y-auto">
         <div>
           <label class="block font-mono text-[11px] text-zal-muted mb-1.5">ADD DIRECTORY (폴더 선택 또는 탐색기 경로 붙여넣기)</label>
@@ -309,9 +291,7 @@
         </div>
       </div>
 
-      <!-- 탭 2: 카테고리 및 확장자 관리 -->
       <div id="tabPanelCategories" class="hidden p-4 flex-col gap-4 overflow-y-auto">
-        <!-- 새 카테고리 추가 폼 -->
         <div class="bg-[#0B0D10] border border-zal-border rounded-md p-3 flex flex-col gap-2.5">
           <div class="flex items-center justify-between flex-wrap gap-1">
             <span class="font-mono text-[11px] text-zal-muted">NEW CATEGORY (새 문서 형식 필터 추가)</span>
@@ -332,14 +312,12 @@
             </button>
           </div>
 
-          <!-- 포인트 컬러 선택 팔레트 -->
           <div class="flex items-center gap-2">
             <span class="font-mono text-[10.5px] text-zal-muted">ACCENT COLOR:</span>
             <div id="colorSwatchPicker" class="flex items-center gap-1.5"></div>
           </div>
         </div>
 
-        <!-- 등록된 카테고리 목록 -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-mono text-[11px] text-zal-muted">REGISTERED CATEGORIES (상단 필터 바 노출 순서)</span>
@@ -351,7 +329,6 @@
         </div>
       </div>
 
-      <!-- 모달 푸터 -->
       <div class="px-4 py-3 border-t border-zal-border bg-[#161B24] flex items-center justify-between shrink-0">
         <span id="modalEnvHint" class="font-mono text-[10.5px] text-zal-muted">다중 필터 조합 지원: 여러 버튼을 동시에 켜서 교차 검색 가능</span>
         <button id="btnDoneSettingsModal" class="h-8 px-4 rounded bg-white text-[#0B0D10] font-bold text-[12px]">
@@ -361,27 +338,108 @@
     </div>
   </div>
 
-  <!-- 토스트 알림 컨테이너 -->
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
     // =========================================================================
-    // 1. Tauri 런처 / 브라우저 하이브리드 환경 감지 (Cross-Origin iframe 안전 처리)
+    // 1. ZALNET Tauri 런처 브릿지 (Direct invoke + Cross-Origin iframe postMessage 자동 감지)
     // =========================================================================
-    function detectTauri() {
-      try {
-        if (window.__TAURI__) return window.__TAURI__;
-      } catch (_) {}
-      try {
-        if (window.parent && window.parent !== window && window.parent.__TAURI__) {
-          return window.parent.__TAURI__;
-        }
-      } catch (_) {}
-      return null;
-    }
+    const hubBridge = (() => {
+      let directInvoke = null;
+      let usePostMessage = false;
+      const pending = new Map();
+      let seq = 1;
 
-    const tauriObj = detectTauri();
-    const isTauri = Boolean(tauriObj && tauriObj.fs);
+      function findDirectInvoke() {
+        try {
+          if (window.__TAURI__?.core?.invoke) return window.__TAURI__.core.invoke;
+        } catch (_) {}
+        try {
+          if (window.parent && window.parent !== window && window.parent.__TAURI__?.core?.invoke) {
+            return window.parent.__TAURI__.core.invoke;
+          }
+        } catch (_) {}
+        try {
+          if (window.top && window.top !== window && window.top.__TAURI__?.core?.invoke) {
+            return window.top.__TAURI__.core.invoke;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      window.addEventListener("message", (event) => {
+        const msg = event.data;
+        if (!msg || typeof msg !== "object" || !msg.requestId) return;
+        const entry = pending.get(msg.requestId);
+        if (!entry) return;
+
+        if (msg.type === "ZALNET_HUB_PONG") {
+          pending.delete(msg.requestId);
+          clearTimeout(entry.timer);
+          entry.resolve(true);
+        } else if (msg.type === "ZALNET_HUB_RESPONSE") {
+          pending.delete(msg.requestId);
+          clearTimeout(entry.timer);
+          if (msg.ok) entry.resolve(msg.data);
+          else entry.reject(new Error(msg.error || "런처 호출 실패"));
+        }
+      });
+
+      function sendRelay(type, payload = {}, timeoutMs = 60000) {
+        return new Promise((resolve, reject) => {
+          const requestId = "hub_" + Date.now() + "_" + (seq++);
+          const timer = setTimeout(() => {
+            pending.delete(requestId);
+            reject(new Error("런처 응답 시간 초과"));
+          }, timeoutMs);
+          pending.set(requestId, { resolve, reject, timer });
+          window.parent.postMessage({ type, requestId, ...payload }, "*");
+        });
+      }
+
+      return {
+        isTauri: false,
+        async init() {
+          directInvoke = findDirectInvoke();
+          if (directInvoke) {
+            this.isTauri = true;
+            return true;
+          }
+          if (window.parent && window.parent !== window) {
+            try {
+              const ok = await sendRelay("ZALNET_HUB_PING", {}, 400);
+              if (ok) {
+                usePostMessage = true;
+                this.isTauri = true;
+                return true;
+              }
+            } catch (_) {}
+          }
+          this.isTauri = false;
+          return false;
+        },
+        async pickFolders() {
+          if (directInvoke) return await directInvoke("hub_pick_folders");
+          if (usePostMessage) return await sendRelay("ZALNET_HUB_PICK_FOLDERS", {}, 300000);
+          throw new Error("Tauri 런처 연결 없음");
+        },
+        async scanFolder(path, recursive, maxDepth = 3) {
+          if (directInvoke) return await directInvoke("hub_scan_folder", { path, recursive, maxDepth });
+          if (usePostMessage) return await sendRelay("ZALNET_HUB_SCAN_FOLDER", { path, recursive, maxDepth }, 60000);
+          throw new Error("Tauri 런처 연결 없음");
+        },
+        async readFileBase64(path) {
+          if (directInvoke) return await directInvoke("hub_read_file_base64", { path });
+          if (usePostMessage) return await sendRelay("ZALNET_HUB_READ_FILE", { path }, 60000);
+          throw new Error("Tauri 런처 연결 없음");
+        },
+        async openPath(path) {
+          if (directInvoke) return await directInvoke("hub_open_path", { path });
+          if (usePostMessage) return await sendRelay("ZALNET_HUB_OPEN_PATH", { path }, 15000);
+          throw new Error("Tauri 런처 연결 없음");
+        }
+      };
+    })();
 
     const STORAGE_KEY_FOLDERS = "zalnet_dochub_folders_v1";
     const STORAGE_KEY_STARS   = "zalnet_dochub_stars_v1";
@@ -389,14 +447,8 @@
     const STORAGE_KEY_CATS    = "zalnet_dochub_categories_v1";
 
     const COLOR_SWATCHES = [
-      "#10B981", // Emerald
-      "#F59E0B", // Amber
-      "#F43F5E", // Rose
-      "#38BDF8", // Sky
-      "#A855F7", // Violet
-      "#F97316", // Orange
-      "#14B8A6", // Teal
-      "#EAB308"  // Yellow
+      "#10B981", "#F59E0B", "#F43F5E", "#38BDF8",
+      "#A855F7", "#F97316", "#14B8A6", "#EAB308"
     ];
 
     const DEFAULT_CATEGORIES = [
@@ -407,11 +459,10 @@
     ];
 
     const OTHER_CATEGORY_META = { id: "other", label: "FILE", color: "#64748B" };
-
     const IGNORED_DIRS = new Set(["node_modules", ".git", "$RECYCLE.BIN", "System Volume Information", "__pycache__"]);
 
     // =========================================================================
-    // 2. 샘플 데모 데이터 (브라우저 캔버스 미리보기용 - JSON/HTML 샘플 포함)
+    // 2. 샘플 데모 데이터 (일반 브라우저 미리보기용)
     // =========================================================================
     function createDemoFiles() {
       const now = Date.now();
@@ -432,14 +483,7 @@
             "발주 요약": [
               ["발주번호", "물류센터", "품목코드", "상품명", "발주수량", "입고예정일", "정산예정액"],
               ["PO-261202-01", "인천4센터", "ZAL-B102", "보일러 스마트 온도조절기 Pro", "320", "2026-12-05", "14,400,000"],
-              ["PO-261202-02", "동탄1센터", "ZAL-B205", "고효율 순환펌프 밸브 키트", "150", "2026-12-06", "8,250,000"],
-              ["PO-261202-03", "대구2센터", "ZAL-S088", "N배송 전용 단열 보온커버", "500", "2026-12-07", "6,500,000"],
-              ["PO-261202-04", "김해1센터", "ZAL-B102", "보일러 스마트 온도조절기 Pro", "210", "2026-12-08", "9,450,000"]
-            ],
-            "반품 및 차감": [
-              ["접수일", "센터명", "사유코드", "수량", "차감금액", "비고"],
-              ["2026-12-01", "인천4센터", "박스파손", "3", "-135,000", "재입고 검수 완료"],
-              ["2026-12-02", "동탄1센터", "단순변심", "1", "-55,000", "정상 양품"]
+              ["PO-261202-02", "동탄1센터", "ZAL-B205", "고효율 순환펌프 밸브 키트", "150", "2026-12-06", "8,250,000"]
             ]
           }
         },
@@ -454,7 +498,7 @@
           folderId: "demo_dir_doc",
           folderName: "업무보고",
           isDemo: true,
-          demoDesc: "쿠팡 매출 최적화 및 브랜드 검색광고 ROAS 420% 달성 분석 프레젠테이션 (총 24슬라이드)"
+          demoDesc: "쿠팡 매출 최적화 및 브랜드 검색광고 ROAS 420% 달성 분석 프레젠테이션"
         },
         {
           id: "demo_3",
@@ -467,123 +511,37 @@
           folderId: "demo_dir_con",
           folderName: "계약 및 정산",
           isDemo: true,
-          demoDesc: "2026~2027년도 주요 부품 공급 단가 합의서 및 물류 납품 조건 확약서 (12페이지)"
-        },
-        {
-          id: "demo_4",
-          name: "겨울시즌_보일러_상세페이지_메인배너.png",
-          path: "C:\\Users\\USER\\Downloads\\겨울시즌_보일러_상세페이지_메인배너.png",
-          ext: "png",
-          category: getCategory("png"),
-          size: 942100,
-          mtime: now - hr * 48,
-          folderId: "demo_dir_dl",
-          folderName: "다운로드",
-          isDemo: true,
-          demoDesc: "1200x628px 프로모션 키비주얼 이미지"
-        },
-        {
-          id: "demo_5",
-          name: "거래처별_월간매출_집계표 (1).xlsx",
-          path: "C:\\Users\\USER\\Downloads\\거래처별_월간매출_집계표 (1).xlsx",
-          ext: "xlsx",
-          category: getCategory("xlsx"),
-          size: 315000,
-          mtime: now - hr * 72,
-          folderId: "demo_dir_dl",
-          folderName: "다운로드",
-          isDemo: true,
-          demoSheets: {
-            "채널별 매출": [
-              ["판매채널", "주문건수", "총매출액", "광고비", "순이익률"],
-              ["쿠팡 로켓배송", "1,842", "92,100,000", "8,400,000", "24.5%"],
-              ["네이버 스마트스토어", "1,120", "54,800,000", "4,100,000", "28.1%"],
-              ["자사몰 B2B", "340", "41,200,000", "950,000", "33.4%"]
-            ]
-          }
-        },
-        {
-          id: "demo_6",
-          name: "zalnet_api_endpoints_config.json",
-          path: "C:\\Users\\USER\\Documents\\업무보고\\zalnet_api_endpoints_config.json",
-          ext: "json",
-          category: getCategory("json"),
-          size: 18420,
-          mtime: now - hr * 90,
-          folderId: "demo_dir_doc",
-          folderName: "업무보고",
-          isDemo: true,
-          demoText: JSON.stringify({
-            suite: "ZALNET WORK APP SUITE",
-            version: "1.0.0",
-            syncIntervalSec: 300,
-            channels: [
-              { id: "coupang_rocket", enabled: true, warehouse: ["인천4센터", "동탄1센터"] },
-              { id: "naver_ndelivery", enabled: true, warehouse: ["용인허브"] }
-            ]
-          }, null, 2)
-        },
-        {
-          id: "demo_7",
-          name: "쿠팡_기획전_이벤트_랜딩페이지.html",
-          path: "C:\\Users\\USER\\Downloads\\쿠팡_기획전_이벤트_랜딩페이지.html",
-          ext: "html",
-          category: getCategory("html"),
-          size: 42150,
-          mtime: now - hr * 110,
-          folderId: "demo_dir_dl",
-          folderName: "다운로드",
-          isDemo: true,
-          demoText: `<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <style>
-    body { margin: 0; font-family: sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; max-width: 340px; text-align: center; }
-    .badge { display: inline-block; background: #0284c7; color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 99px; margin-bottom: 10px; }
-    h2 { margin: 0 0 8px; font-size: 18px; }
-    p { margin: 0; font-size: 13px; color: #94a3b8; line-height: 1.5; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <span class="badge">ZALNET SPECIAL EVENT</span>
-    <h2>겨울 한파 대비 스마트 보일러 기획전</h2>
-    <p>로켓배송 익일 도착 보장 &amp; 설치 키트 무상 증정 프로모션 안내 페이지입니다.</p>
-  </div>
-</body>
-</html>`
+          demoDesc: "주요 부품 공급 단가 합의서 및 물류 납품 조건 확약서"
         }
       ];
     }
 
     // =========================================================================
-    // 3. 애플리케이션 상태 (방식 B: 다중 조합 필터 Set 구조)
+    // 3. 상태 관리
     // =========================================================================
     const state = {
-      folders: [],                 // [{ id, path, name, enabled, handle? }]
-      categories: [],              // [{ id, label, exts, color, enabled }]
-      allFiles: [],                // 통합 파일 리스트
-      pinned: new Set(),           // 즐겨찾기(핀 고정) 파일 경로 Set
-      tagsMap: {},                 // { [filePath]: ["발주서", "로켓배송"] }
-      openTabs: [],                // 상단 퀵 탭에 열린 파일 객체 배열
-      selectedFile: null,          // 현재 미리보기 중인 파일
-      activeCategories: new Set(), // 방식 B: 다중 선택된 카테고리 ID Set (비어있으면 전체)
-      activeSmarts: new Set(),     // 방식 B: 다중 선택된 스마트 필터 Set ('pinned', 'dup')
+      folders: [],
+      categories: [],
+      allFiles: [],
+      pinned: new Set(),
+      tagsMap: {},
+      openTabs: [],
+      selectedFile: null,
+      activeCategories: new Set(),
+      activeSmarts: new Set(),
       dateRange: "all",
       sortBy: "mtime-desc",
       search: "",
       viewMode: "grid",
       recursive: true,
-      isDemoMode: !isTauri,
+      isDemoMode: false,
       currentBlobUrl: null,
       selectedSwatchColor: COLOR_SWATCHES[4],
       activeSettingsTab: "folders"
     };
 
     // =========================================================================
-    // 4. 유틸리티 및 토스트 알림
+    // 4. 유틸리티
     // =========================================================================
     function showToast(msg, type = "info") {
       const box = document.getElementById("toastBox");
@@ -613,10 +571,18 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-      } catch (_) {}
+      try { document.execCommand("copy"); } catch (_) {}
       document.body.removeChild(ta);
+    }
+
+    function base64ToArrayBuffer(b64) {
+      const binStr = atob(b64);
+      const len = binStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binStr.charCodeAt(i);
+      }
+      return bytes.buffer;
     }
 
     function getExt(filename) {
@@ -633,9 +599,7 @@
     }
 
     function getCategoryMeta(catId) {
-      const found = state.categories.find(c => c.id === catId);
-      if (found) return found;
-      return OTHER_CATEGORY_META;
+      return state.categories.find(c => c.id === catId) || OTHER_CATEGORY_META;
     }
 
     function hexToRgba(hex, alpha) {
@@ -648,9 +612,7 @@
     }
 
     function reclassifyAllFiles() {
-      state.allFiles.forEach(f => {
-        f.category = getCategory(f.ext);
-      });
+      state.allFiles.forEach(f => { f.category = getCategory(f.ext); });
     }
 
     function formatBytes(bytes) {
@@ -668,11 +630,6 @@
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
-    function joinPath(base, name) {
-      const sep = base.includes("\\") ? "\\" : "/";
-      return base.endsWith(sep) ? base + name : base + sep + name;
-    }
-
     function baseName(fullPath) {
       return fullPath.replace(/[\\/]+$/, "").split(/[\\/]/).pop() || fullPath;
     }
@@ -682,11 +639,11 @@
     }
 
     // =========================================================================
-    // 5. 상태 저장/로드 및 폴더 스캔 로직 (동일 폴더 중복 추가 방지 포함)
+    // 5. 상태 저장/로드 및 폴더 선택/스캔
     // =========================================================================
     function saveState() {
       try {
-        if (isTauri) {
+        if (hubBridge.isTauri) {
           const serializable = state.folders.map(({ id, path, name, enabled }) => ({ id, path, name, enabled }));
           localStorage.setItem(STORAGE_KEY_FOLDERS, JSON.stringify(serializable));
         }
@@ -703,34 +660,21 @@
         const stars = JSON.parse(localStorage.getItem(STORAGE_KEY_STARS) || "[]");
         state.pinned = new Set(stars);
         const savedTags = JSON.parse(localStorage.getItem(STORAGE_KEY_TAGS) || "{}");
-        if (savedTags && typeof savedTags === "object") {
-          state.tagsMap = savedTags;
-        }
+        if (savedTags && typeof savedTags === "object") state.tagsMap = savedTags;
         const savedCats = JSON.parse(localStorage.getItem(STORAGE_KEY_CATS) || "null");
-        if (Array.isArray(savedCats) && savedCats.length > 0) {
-          state.categories = savedCats;
-        } else {
-          state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-        }
-        if (isTauri) {
+        state.categories = (Array.isArray(savedCats) && savedCats.length > 0)
+          ? savedCats
+          : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+
+        if (hubBridge.isTauri) {
           const savedFolders = JSON.parse(localStorage.getItem(STORAGE_KEY_FOLDERS) || "[]");
-          state.folders = savedFolders;
+          state.folders = Array.isArray(savedFolders) ? savedFolders : [];
         }
       } catch (e) {
         console.warn("설정 로드 오류:", e);
         state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
       }
-
-      // 초기 실행 시 기본 샘플 태그 세팅
-      if (Object.keys(state.tagsMap).length === 0) {
-        state.tagsMap = {
-          "C:\\Users\\USER\\Downloads\\2026_12월_쿠팡_로켓배송_발주정산서.xlsx": ["로켓배송", "정산서"],
-          "C:\\Users\\USER\\Documents\\업무보고\\4분기_광고캠페인_ROAS_성과보고.pptx": ["광고성과", "ROAS"],
-          "D:\\계약 및 정산\\공급처_단가계약서_최종날인본.pdf": ["단가표", "최종본"],
-          "C:\\Users\\USER\\Documents\\업무보고\\zalnet_api_endpoints_config.json": ["API설정"],
-          "C:\\Users\\USER\\Downloads\\쿠팡_기획전_이벤트_랜딩페이지.html": ["기획전", "랜딩"]
-        };
-      }
+      state.isDemoMode = !hubBridge.isTauri;
     }
 
     function normalizePath(p) {
@@ -755,11 +699,10 @@
     }
 
     async function pickSystemFolder() {
-      if (isTauri && tauriObj.dialog && tauriObj.dialog.open) {
+      if (hubBridge.isTauri) {
         try {
-          const selected = await tauriObj.dialog.open({ directory: true, multiple: true, title: "통합 관리할 폴더 선택" });
-          if (!selected) return;
-          const paths = Array.isArray(selected) ? selected : [selected];
+          const paths = await hubBridge.pickFolders();
+          if (!paths || paths.length === 0) return;
           let addedCount = 0;
           paths.forEach(p => {
             if (registerTauriPath(p)) addedCount++;
@@ -768,14 +711,12 @@
           renderModalFolderList();
           updateHeaderFolderStatus();
           if (addedCount > 0) showToast(`${addedCount}개 폴더가 목록에 추가되었습니다.`);
-          return;
         } catch (err) {
-          showToast("폴더 선택 대화상자를 열 수 없어 경로 입력을 이용해 주세요.", "warn");
+          showToast(`폴더 선택 오류: ${err.message}`, "warn");
         }
-      } else if (!isTauri && window.showDirectoryPicker) {
+      } else if (window.showDirectoryPicker) {
         try {
           const handle = await window.showDirectoryPicker();
-          // 브라우저 핸들 동일성(isSameEntry)으로 중복 등록 차단
           for (const existing of state.folders) {
             if (existing.handle && typeof existing.handle.isSameEntry === "function") {
               if (await existing.handle.isSameEntry(handle)) {
@@ -798,9 +739,13 @@
           renderModalFolderList();
           updateHeaderFolderStatus();
           showToast(`'${handle.name}' 폴더가 연결되었습니다.`);
-        } catch (_) {}
+        } catch (err) {
+          if (err?.name !== "AbortError") {
+            showToast("브라우저 보안 제한으로 폴더를 열 수 없습니다. ZALNET 런처(.exe)에서 실행해 주세요.", "warn");
+          }
+        }
       } else {
-        showToast("Tauri 런처 환경에서 경로를 직접 입력해 추가해 주세요.", "warn");
+        showToast("ZALNET 런처(.exe) 환경에서 실행해 주세요.", "warn");
       }
     }
 
@@ -808,7 +753,7 @@
       updateHeaderFolderStatus();
       renderModalFolderList();
 
-      if (!isTauri && state.folders.length === 0 && state.isDemoMode) {
+      if (!hubBridge.isTauri && state.folders.length === 0 && state.isDemoMode) {
         state.allFiles = createDemoFiles();
         updateCounts();
         renderQuickTagBar();
@@ -822,8 +767,22 @@
 
       for (const folder of activeFolders) {
         try {
-          if (isTauri) {
-            await walkTauriDir(folder.path, folder, 0, maxDepth, collected);
+          if (hubBridge.isTauri) {
+            const entries = await hubBridge.scanFolder(folder.path, state.recursive, maxDepth);
+            entries.forEach(item => {
+              const ext = getExt(item.name);
+              collected.push({
+                id: item.path,
+                name: item.name,
+                path: item.path,
+                ext,
+                category: getCategory(ext),
+                size: item.size || 0,
+                mtime: item.mtime || 0,
+                folderId: folder.id,
+                folderName: folder.name
+              });
+            });
           } else if (folder.handle) {
             await walkWebDir(folder.handle, folder.name, folder, 0, maxDepth, collected);
           }
@@ -837,53 +796,6 @@
       updateCounts();
       renderQuickTagBar();
       renderFiles();
-    }
-
-    async function walkTauriDir(currentPath, rootFolder, depth, maxDepth, outList) {
-      const entries = await tauriObj.fs.readDir(currentPath);
-      const fileEntries = [];
-
-      for (const entry of entries) {
-        if (!entry.name || entry.name.startsWith("~$") || entry.name.startsWith(".")) continue;
-        const fullPath = joinPath(currentPath, entry.name);
-        const isDir = entry.isDirectory === true || Array.isArray(entry.children);
-        if (isDir) {
-          if (depth < maxDepth && !IGNORED_DIRS.has(entry.name)) {
-            await walkTauriDir(fullPath, rootFolder, depth + 1, maxDepth, outList);
-          }
-        } else {
-          fileEntries.push({ name: entry.name, path: fullPath });
-        }
-      }
-
-      const CHUNK = 40;
-      for (let i = 0; i < fileEntries.length; i += CHUNK) {
-        const slice = fileEntries.slice(i, i + CHUNK);
-        const results = await Promise.all(slice.map(async f => {
-          let size = 0;
-          let mtime = 0;
-          if (tauriObj.fs.stat) {
-            try {
-              const st = await tauriObj.fs.stat(f.path);
-              size = st.size || 0;
-              mtime = st.mtime ? new Date(st.mtime).getTime() : 0;
-            } catch (_) {}
-          }
-          const ext = getExt(f.name);
-          return {
-            id: f.path,
-            name: f.name,
-            path: f.path,
-            ext,
-            category: getCategory(ext),
-            size,
-            mtime,
-            folderId: rootFolder.id,
-            folderName: rootFolder.name
-          };
-        }));
-        outList.push(...results);
-      }
     }
 
     async function walkWebDir(dirHandle, relPath, rootFolder, depth, maxDepth, outList) {
@@ -914,49 +826,37 @@
     }
 
     // =========================================================================
-    // 6. OS 기본 프로그램(Excel, PPT 등) 직접 실행
+    // 6. OS 기본 앱 실행 & 바이너리 읽기
     // =========================================================================
     async function openNativeApp(file) {
       if (!file) return;
-      if (file.isDemo || !isTauri) {
+      if (file.isDemo || !hubBridge.isTauri) {
         openQuickPreview(file);
-        showToast("Tauri 런처(.exe)에 연결하면 PC의 기본 앱으로 즉시 실행됩니다.");
+        showToast("ZALNET 런처(.exe)에서 실행하면 PC의 기본 앱으로 즉시 열립니다.");
         return;
       }
 
       try {
-        if (tauriObj.opener && tauriObj.opener.openPath) {
-          await tauriObj.opener.openPath(file.path);
-          showToast(`실행 중: ${file.name}`);
-        } else if (tauriObj.shell && tauriObj.shell.open) {
-          await tauriObj.shell.open(file.path);
-          showToast(`실행 중: ${file.name}`);
-        } else {
-          showToast("런처 권한(opener:allow-open-path) 설정을 확인해 주세요.", "warn");
-        }
+        await hubBridge.openPath(file.path);
+        showToast(`실행 중: ${file.name}`);
       } catch (err) {
-        showToast(`실행 오류: ${err}`, "warn");
+        showToast(`실행 오류: ${err.message}`, "warn");
       }
     }
 
     async function readBinaryData(file) {
-      if (isTauri) {
-        if (tauriObj.fs.readFile) {
-          const uint8 = await tauriObj.fs.readFile(file.path);
-          return uint8.buffer.slice(uint8.byteOffset, uint8.byteOffset + uint8.byteLength);
-        } else if (tauriObj.fs.readBinaryFile) {
-          const arr = await tauriObj.fs.readBinaryFile(file.path);
-          return new Uint8Array(arr).buffer;
-        }
+      if (hubBridge.isTauri) {
+        const b64 = await hubBridge.readFileBase64(file.path);
+        return base64ToArrayBuffer(b64);
       } else if (file.handle) {
         const f = await file.handle.getFile();
         return await f.arrayBuffer();
       }
-      throw new Error("바이너리 읽기 API를 찾을 수 없습니다.");
+      throw new Error("파일 읽기 API를 찾을 수 없습니다.");
     }
 
     // =========================================================================
-    // 7. 파일 해시태그(#TAG) 관리 및 추천 로직
+    // 7. 파일 해시태그 관리
     // =========================================================================
     function getFileTags(filePath) {
       return state.tagsMap[filePath] || [];
@@ -989,13 +889,9 @@
 
     function removeTagFromFile(file, tagToRemove) {
       if (!file) return;
-      const current = getFileTags(file.path);
-      const updated = current.filter(t => t !== tagToRemove);
-      if (updated.length === 0) {
-        delete state.tagsMap[file.path];
-      } else {
-        state.tagsMap[file.path] = updated;
-      }
+      const updated = getFileTags(file.path).filter(t => t !== tagToRemove);
+      if (updated.length === 0) delete state.tagsMap[file.path];
+      else state.tagsMap[file.path] = updated;
       saveState();
       renderPreviewTags(file);
       renderQuickTagBar();
@@ -1016,13 +912,11 @@
             <button data-del-tag="${escapeHtml(tag)}" class="hover:text-rose-400 text-[10px] ml-0.5">✕</button>
           </span>
         `).join("");
-
         listEl.querySelectorAll("button[data-del-tag]").forEach(btn => {
           btn.onclick = () => removeTagFromFile(file, btn.dataset.delTag);
         });
       }
 
-      // 기존 사용 태그 중 현재 파일에 없는 태그 추천
       const allTags = getAllUniqueTags().filter(t => !tags.includes(t)).slice(0, 8);
       if (allTags.length === 0) {
         suggestEl.classList.add("hidden");
@@ -1035,7 +929,6 @@
             +${escapeHtml(t)}
           </button>
         `).join("");
-
         suggestEl.querySelectorAll("button[data-add-suggest]").forEach(btn => {
           btn.onclick = () => addTagToFile(file, btn.dataset.addSuggest);
         });
@@ -1089,7 +982,7 @@
     }
 
     // =========================================================================
-    // 8. 핀 고정, 퀵 탭 바 & 우측 미리보기(Quick Look) 패널
+    // 8. 핀 고정, 퀵 탭 바 & 우측 미리보기
     // =========================================================================
     function togglePin(file) {
       if (state.pinned.has(file.path)) state.pinned.delete(file.path);
@@ -1205,36 +1098,9 @@
       const body = document.getElementById("pvBody");
       body.innerHTML = `<div class="m-auto font-mono text-xs text-zal-muted">LOADING PREVIEW...</div>`;
 
-      // 샘플 데이터 전용 미리보기
       if (file.isDemo) {
         if (file.ext === "xlsx" && file.demoSheets) {
           renderDemoExcelSheets(file.demoSheets, body);
-        } else if (file.ext === "json" && file.demoText) {
-          renderJsonPreview(file.demoText, body);
-        } else if ((file.ext === "html" || file.ext === "htm") && file.demoText) {
-          renderHtmlPreview(file.demoText, body);
-        } else if (file.ext === "png") {
-          body.innerHTML = `
-            <div class="m-auto w-full flex flex-col items-center gap-3 p-4 bg-[#13171F] border border-zal-border rounded-lg">
-              <svg viewBox="0 0 400 210" class="w-full rounded border border-zal-borderLight bg-[#0E131B]">
-                <defs>
-                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#0284C7" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.25"/>
-                  </linearGradient>
-                </defs>
-                <rect width="400" height="210" fill="url(#g1)"/>
-                <circle cx="320" cy="55" r="36" fill="#38BDF8" fill-opacity="0.25"/>
-                <rect x="28" y="34" width="110" height="20" rx="4" fill="#38BDF8" fill-opacity="0.25"/>
-                <text x="38" y="48" fill="#7DD3FC" font-family="monospace" font-size="10" font-weight="bold">ZALNET BANNER</text>
-                <text x="28" y="92" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">겨울시즌 스마트 보일러 프로모션</text>
-                <text x="28" y="118" fill="#94A3B8" font-family="sans-serif" font-size="12">1200 × 628px · 고효율 난방 제어 솔루션</text>
-                <rect x="28" y="146" width="124" height="32" rx="6" fill="#38BDF8"/>
-                <text x="52" y="166" fill="#0B0D10" font-family="sans-serif" font-size="12" font-weight="bold">상세 스펙 보기</text>
-              </svg>
-              <div class="font-mono text-[11px] text-zal-muted">${escapeHtml(file.demoDesc || "")}</div>
-            </div>
-          `;
         } else {
           body.innerHTML = `
             <div class="m-auto max-w-sm w-full p-5 bg-[#13171F] border border-zal-border rounded-lg flex flex-col gap-3 text-center">
@@ -1243,19 +1109,14 @@
               </div>
               <div class="font-bold text-white text-sm">${escapeHtml(file.name)}</div>
               <p class="text-xs text-zal-muted leading-relaxed">${escapeHtml(file.demoDesc || "샘플 문서 항목입니다.")}</p>
-              <div class="pt-2 border-t border-zal-border flex justify-between font-mono text-[11px] text-zal-muted">
-                <span>SIZE: ${formatBytes(file.size)}</span>
-                <span>UPDATED: ${formatDate(file.mtime).split(" ")[0]}</span>
-              </div>
             </div>
           `;
         }
         return;
       }
 
-      // 실제 로컬 파일 미리보기
       if (file.size > 35 * 1024 * 1024) {
-        body.innerHTML = `<div class="m-auto text-center text-xs text-zal-muted">파일 크기가 35MB를 초과하여(${formatBytes(file.size)}) 미리보기를 생략했습니다.<br/>상단 [기본 프로그램으로 열기]를 이용하세요.</div>`;
+        body.innerHTML = `<div class="m-auto text-center text-xs text-zal-muted">파일 크기가 35MB를 초과하여(${formatBytes(file.size)}) 미리보기를 생략했습니다.<br/>상단 [OPEN IN DEFAULT APP]을 이용하세요.</div>`;
         return;
       }
 
@@ -1365,7 +1226,6 @@
         btn.onclick = () => renderSheet(name);
         tabsEl.appendChild(btn);
       });
-
       renderSheet(names[0]);
     }
 
@@ -1428,7 +1288,7 @@
     }
 
     // =========================================================================
-    // 9. 필터링(방식 B: 다중 조합), 정렬 및 카드 그리드 / 리스트 렌더링
+    // 9. 필터링, 정렬 및 렌더링
     // =========================================================================
     function getFilteredFiles() {
       const now = Date.now();
@@ -1439,17 +1299,9 @@
 
       return state.allFiles
         .filter(f => {
-          // 1) 다중 카테고리 필터 (OR 조건: 선택된 카테고리 중 하나라도 해당하면 통과)
-          if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) {
-            return false;
-          }
-          // 2) 다중 스마트 필터 (AND 조건: 선택된 스마트 조건들을 모두 만족해야 통과)
-          if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) {
-            return false;
-          }
-          if (state.activeSmarts.has("dup") && !isDuplicatePattern(f.name)) {
-            return false;
-          }
+          if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) return false;
+          if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) return false;
+          if (state.activeSmarts.has("dup") && !isDuplicatePattern(f.name)) return false;
           return true;
         })
         .filter(f => {
@@ -1461,9 +1313,7 @@
         .filter(f => {
           if (!cleanQ) return true;
           const fileTags = getFileTags(f.path).map(t => t.toLowerCase());
-          if (isTagOnlySearch) {
-            return fileTags.some(t => t.includes(cleanQ));
-          }
+          if (isTagOnlySearch) return fileTags.some(t => t.includes(cleanQ));
           return (
             f.name.toLowerCase().includes(cleanQ) ||
             f.folderName.toLowerCase().includes(cleanQ) ||
@@ -1483,7 +1333,6 @@
     function getCategoryCounts() {
       const counts = { all: state.allFiles.length, pinned: 0, dup: 0 };
       state.categories.forEach(c => { counts[c.id] = 0; });
-
       state.allFiles.forEach(f => {
         if (counts[f.category] !== undefined) counts[f.category]++;
         if (state.pinned.has(f.path)) counts.pinned++;
@@ -1496,10 +1345,8 @@
       const group = document.getElementById("categoryFilterGroup");
       const counts = getCategoryCounts();
       const isAllActive = state.activeCategories.size === 0 && state.activeSmarts.size === 0;
-
       group.innerHTML = "";
 
-      // 1) ALL FILES 버튼
       const allBtn = document.createElement("button");
       allBtn.className = isAllActive
         ? "h-8 px-3 rounded bg-white text-[#0B0D10] font-mono text-[11.5px] font-bold tracking-tight transition"
@@ -1513,7 +1360,6 @@
       };
       group.appendChild(allBtn);
 
-      // 2) 활성화된 사용자 카테고리 버튼들 (다중 토글 ON/OFF)
       state.categories.filter(c => c.enabled).forEach(cat => {
         const active = state.activeCategories.has(cat.id);
         const btn = document.createElement("button");
@@ -1533,7 +1379,6 @@
         group.appendChild(btn);
       });
 
-      // 3) 스마트 필터 버튼들 (★ PINNED, 중복 의심 - 다중 조합 토글 ON/OFF)
       const smartDefs = [
         { id: "pinned", label: `★ PINNED (${counts.pinned})`, hoverClass: "hover:text-amber-400" },
         { id: "dup",    label: `중복 의심 (${counts.dup})`,     hoverClass: "hover:text-rose-400" }
@@ -1555,7 +1400,6 @@
         group.appendChild(btn);
       });
 
-      // 4) 새로고침 버튼
       const refreshBtn = document.createElement("button");
       refreshBtn.title = "폴더 다시 스캔";
       refreshBtn.className = "h-8 w-8 rounded bg-zal-card border border-zal-border text-zal-muted hover:text-white flex items-center justify-center transition";
@@ -1631,26 +1475,17 @@
               <button class="open-native-btn px-2.5 py-1 rounded bg-white text-[#0B0D10] font-bold text-[10.5px] hover:bg-slate-200">OPEN</button>
             </td>
           `;
-
-          tr.querySelector(".pin-btn").onclick = e => {
-            e.stopPropagation();
-            togglePin(file);
-          };
-          tr.querySelector(".open-native-btn").onclick = e => {
-            e.stopPropagation();
-            openNativeApp(file);
-          };
+          tr.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
+          tr.querySelector(".open-native-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
           tr.onclick = () => openQuickPreview(file);
           tr.ondblclick = () => openNativeApp(file);
           tbody.appendChild(tr);
         });
-
         container.innerHTML = "";
         container.appendChild(wrap);
         return;
       }
 
-      // ZALNET 카드 그리드 뷰
       const grid = document.createElement("div");
       grid.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5";
 
@@ -1677,7 +1512,6 @@
 
         card.innerHTML = `
           <div class="flex flex-col gap-3">
-            <!-- 카드 최상단 메타 행 -->
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="font-mono text-[10.5px] font-bold text-zal-muted uppercase">${escapeHtml(file.ext || "FILE")}</span>
@@ -1692,17 +1526,14 @@
               </div>
             </div>
 
-            <!-- 중앙 아이콘 + 파일명 -->
             <div class="flex items-start gap-3">
               <div class="w-11 h-11 rounded-lg flex items-center justify-center font-mono font-extrabold text-[11px] text-white shrink-0 shadow-md" style="background: linear-gradient(135deg, ${meta.color}, ${hexToRgba(meta.color, 0.72)})">
                 ${escapeHtml((file.ext || meta.label).toUpperCase().slice(0, 4))}
               </div>
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                  <h3 class="font-bold text-white text-[14px] leading-snug line-clamp-2 break-all" title="${escapeHtml(file.name)}">
-                    ${escapeHtml(file.name)}
-                  </h3>
-                </div>
+                <h3 class="font-bold text-white text-[14px] leading-snug line-clamp-2 break-all" title="${escapeHtml(file.name)}">
+                  ${escapeHtml(file.name)}
+                </h3>
                 <div class="mt-1 flex items-center gap-2 font-mono text-[10.5px] text-zal-muted">
                   <span class="px-1.5 py-0.2 rounded bg-[#0E1116] border border-zal-border text-[9.5px] uppercase" style="color:${meta.color}">${escapeHtml(meta.label)}</span>
                   <span>${formatBytes(file.size)}</span>
@@ -1712,12 +1543,10 @@
             </div>
           </div>
 
-          <!-- 하단 모노스페이스 메타 + ZALNET OPEN 액션 바 -->
           <div class="flex flex-col gap-2.5 pt-1">
             <div class="font-mono text-[10.5px] text-zal-muted leading-relaxed">
               <div>UPDATED: ${formatDate(file.mtime)}</div>
             </div>
-
             <div class="flex items-center gap-1.5">
               <button class="card-open-btn flex-1 h-8 rounded bg-[#0E1116] hover:bg-white text-white hover:text-[#0B0D10] border border-zal-borderLight font-mono text-[11px] font-bold tracking-wider transition">
                 OPEN
@@ -1729,18 +1558,9 @@
           </div>
         `;
 
-        card.querySelector(".pin-btn").onclick = e => {
-          e.stopPropagation();
-          togglePin(file);
-        };
-        card.querySelector(".card-open-btn").onclick = e => {
-          e.stopPropagation();
-          openNativeApp(file);
-        };
-        card.querySelector(".card-preview-btn").onclick = e => {
-          e.stopPropagation();
-          openQuickPreview(file);
-        };
+        card.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
+        card.querySelector(".card-open-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
+        card.querySelector(".card-preview-btn").onclick = e => { e.stopPropagation(); openQuickPreview(file); };
         card.querySelectorAll("[data-card-tag]").forEach(tagEl => {
           tagEl.onclick = e => {
             e.stopPropagation();
@@ -1755,7 +1575,6 @@
         });
         card.onclick = () => openQuickPreview(file);
         card.ondblclick = () => openNativeApp(file);
-
         grid.appendChild(card);
       });
 
@@ -1764,7 +1583,7 @@
     }
 
     // =========================================================================
-    // 10. 통합 설정 모달 (연동 폴더 + 카테고리 관리) & 상태 표시줄 업데이트
+    // 10. 설정 모달 & 상태 표시줄
     // =========================================================================
     function updateHeaderFolderStatus() {
       const enabledFolders = state.folders.filter(f => f.enabled);
@@ -1774,7 +1593,7 @@
       const demoBtn = document.getElementById("btnLoadDemo");
       const dirSummary = document.getElementById("linkedDirsSummary");
 
-      if (isTauri) {
+      if (hubBridge.isTauri) {
         envLabel.textContent = "SOURCE: TAURI NATIVE (DIRECT APP LAUNCH READY)";
         envLabel.className = "text-emerald-400 font-semibold";
         demoBtn.classList.add("hidden");
@@ -1789,7 +1608,9 @@
       }
 
       if (enabledFolders.length === 0) {
-        dirSummary.textContent = state.isDemoMode ? "샘플 워크스페이스 (다운로드 · 업무보고 · 계약 및 정산)" : "연동된 로컬 폴더 없음";
+        dirSummary.textContent = state.isDemoMode
+          ? "샘플 워크스페이스 (다운로드 · 업무보고 · 계약 및 정산)"
+          : "연동된 로컬 폴더 없음 ([⚙ 설정]에서 폴더를 추가하세요)";
       } else {
         dirSummary.textContent = enabledFolders.map(f => f.path).join("  |  ");
       }
@@ -1835,23 +1656,16 @@
       const host = document.getElementById("colorSwatchPicker");
       host.innerHTML = COLOR_SWATCHES.map(hex => {
         const selected = state.selectedSwatchColor.toLowerCase() === hex.toLowerCase();
-        return `
-          <button type="button" data-swatch="${hex}" class="w-5 h-5 rounded-full transition ${selected ? "ring-2 ring-white scale-110" : "opacity-75 hover:opacity-100"}" style="background:${hex}"></button>
-        `;
+        return `<button type="button" data-swatch="${hex}" class="w-5 h-5 rounded-full transition ${selected ? "ring-2 ring-white scale-110" : "opacity-75 hover:opacity-100"}" style="background:${hex}"></button>`;
       }).join("");
-
       host.querySelectorAll("button[data-swatch]").forEach(btn => {
-        btn.onclick = () => {
-          state.selectedSwatchColor = btn.dataset.swatch;
-          renderColorSwatches();
-        };
+        btn.onclick = () => { state.selectedSwatchColor = btn.dataset.swatch; renderColorSwatches(); };
       });
     }
 
     function renderModalCategoryList() {
       const listEl = document.getElementById("modalCategoryList");
       listEl.innerHTML = "";
-
       state.categories.forEach((cat, idx) => {
         const row = document.createElement("div");
         row.className = "flex items-center justify-between gap-2 px-2.5 py-2 rounded bg-[#13171F] border border-zal-border";
@@ -1865,19 +1679,17 @@
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button class="cat-up px-1.5 py-0.5 rounded bg-[#0B0D10] border border-zal-border text-zal-muted hover:text-white text-[10px]" title="위로">▲</button>
-            <button class="cat-down px-1.5 py-0.5 rounded bg-[#0B0D10] border border-zal-border text-zal-muted hover:text-white text-[10px]" title="아래로">▼</button>
+            <button class="cat-up px-1.5 py-0.5 rounded bg-[#0B0D10] border border-zal-border text-zal-muted hover:text-white text-[10px]">▲</button>
+            <button class="cat-down px-1.5 py-0.5 rounded bg-[#0B0D10] border border-zal-border text-zal-muted hover:text-white text-[10px]">▼</button>
             <button class="cat-del px-2 py-0.5 rounded hover:bg-rose-950 text-zal-muted hover:text-rose-400 text-xs">삭제</button>
           </div>
         `;
-
         row.querySelector(".cat-enable").onchange = e => {
           cat.enabled = e.target.checked;
           if (!cat.enabled) state.activeCategories.delete(cat.id);
           saveState();
           renderFilterBar();
         };
-
         row.querySelector(".cat-up").onclick = () => {
           if (idx === 0) return;
           [state.categories[idx - 1], state.categories[idx]] = [state.categories[idx], state.categories[idx - 1]];
@@ -1885,7 +1697,6 @@
           renderModalCategoryList();
           renderFilterBar();
         };
-
         row.querySelector(".cat-down").onclick = () => {
           if (idx >= state.categories.length - 1) return;
           [state.categories[idx + 1], state.categories[idx]] = [state.categories[idx], state.categories[idx + 1]];
@@ -1893,7 +1704,6 @@
           renderModalCategoryList();
           renderFilterBar();
         };
-
         row.querySelector(".cat-del").onclick = () => {
           state.activeCategories.delete(cat.id);
           state.categories = state.categories.filter(c => c.id !== cat.id);
@@ -1904,7 +1714,6 @@
           renderFiles();
           showToast(`'${cat.label}' 카테고리가 삭제되었습니다.`);
         };
-
         listEl.appendChild(row);
       });
     }
@@ -1919,18 +1728,14 @@
       if (tabName === "folders") {
         btnFolders.className = "px-3 py-2 text-[12px] font-bold border-b-2 border-sky-400 text-white transition";
         btnCats.className = "px-3 py-2 text-[12px] font-semibold border-b-2 border-transparent text-zal-muted hover:text-white transition";
-        panelFolders.classList.remove("hidden");
-        panelFolders.classList.add("flex");
-        panelCats.classList.add("hidden");
-        panelCats.classList.remove("flex");
+        panelFolders.classList.remove("hidden"); panelFolders.classList.add("flex");
+        panelCats.classList.add("hidden"); panelCats.classList.remove("flex");
         renderModalFolderList();
       } else {
         btnCats.className = "px-3 py-2 text-[12px] font-bold border-b-2 border-sky-400 text-white transition";
         btnFolders.className = "px-3 py-2 text-[12px] font-semibold border-b-2 border-transparent text-zal-muted hover:text-white transition";
-        panelCats.classList.remove("hidden");
-        panelCats.classList.add("flex");
-        panelFolders.classList.add("hidden");
-        panelFolders.classList.remove("flex");
+        panelCats.classList.remove("hidden"); panelCats.classList.add("flex");
+        panelFolders.classList.add("hidden"); panelFolders.classList.remove("flex");
         renderColorSwatches();
         renderModalCategoryList();
       }
@@ -1950,12 +1755,12 @@
     }
 
     // =========================================================================
-    // 11. 이벤트 바인딩 & 초기화
+    // 11. 초기화
     // =========================================================================
-    function init() {
+    async function init() {
+      await hubBridge.init();
       loadState();
 
-      // 통합 설정 모달 & 탭 전환
       document.getElementById("btnOpenSettingsModal").onclick = () => openSettingsModal("folders");
       document.getElementById("btnChangeDirInline").onclick = () => openSettingsModal("folders");
       document.getElementById("btnCloseSettingsModal").onclick = closeSettingsModal;
@@ -1966,13 +1771,12 @@
       document.getElementById("tabBtnFolders").onclick = () => switchSettingsTab("folders");
       document.getElementById("tabBtnCategories").onclick = () => switchSettingsTab("categories");
 
-      // 폴더 관리 이벤트
       document.getElementById("btnPickSystemFolder").onclick = pickSystemFolder;
       document.getElementById("btnAddManualPath").onclick = () => {
         const input = document.getElementById("manualPathInput");
         if (!input.value.trim()) return;
-        if (!isTauri) {
-          showToast("경로 문자열 직접 입력은 Tauri 런처(.exe) 실행 환경에서 동작합니다.", "warn");
+        if (!hubBridge.isTauri) {
+          showToast("경로 문자열 직접 입력은 ZALNET 런처(.exe) 환경에서 동작합니다.", "warn");
           return;
         }
         if (registerTauriPath(input.value)) {
@@ -1986,12 +1790,8 @@
       document.getElementById("manualPathInput").onkeydown = e => {
         if (e.key === "Enter") document.getElementById("btnAddManualPath").click();
       };
+      document.getElementById("chkRecursive").onchange = e => { state.recursive = e.target.checked; };
 
-      document.getElementById("chkRecursive").onchange = e => {
-        state.recursive = e.target.checked;
-      };
-
-      // 카테고리 관리 이벤트 (프리셋, 추가, 초기화)
       document.querySelectorAll(".cat-preset-btn").forEach(btn => {
         btn.onclick = () => {
           document.getElementById("newCatName").value = btn.dataset.presetName;
@@ -2005,29 +1805,21 @@
         const nameInput = document.getElementById("newCatName");
         const extsInput = document.getElementById("newCatExts");
         const rawLabel = nameInput.value.trim();
-        const rawExts = extsInput.value
-          .split(",")
-          .map(s => s.trim().replace(/^\.+/, "").toLowerCase())
-          .filter(Boolean);
-
+        const rawExts = extsInput.value.split(",").map(s => s.trim().replace(/^\.+/, "").toLowerCase()).filter(Boolean);
         if (!rawLabel || rawExts.length === 0) {
           showToast("카테고리 이름과 확장자를 모두 입력해 주세요.", "warn");
           return;
         }
-
-        const uniqueExts = [...new Set(rawExts)];
         const newCat = {
           id: "cat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
           label: rawLabel.toUpperCase(),
-          exts: uniqueExts,
+          exts: [...new Set(rawExts)],
           color: state.selectedSwatchColor,
           enabled: true
         };
-
         state.categories.push(newCat);
         reclassifyAllFiles();
         saveState();
-
         nameInput.value = "";
         extsInput.value = "";
         renderModalCategoryList();
@@ -2047,7 +1839,6 @@
         showToast("기본 카테고리로 복원되었습니다.");
       };
 
-      // 샘플 복원 버튼
       document.getElementById("btnLoadDemo").onclick = async () => {
         state.folders = [];
         state.isDemoMode = true;
@@ -2055,17 +1846,9 @@
         showToast("샘플 워크스페이스 데이터를 복원했습니다.");
       };
 
-      // 기간, 정렬
-      document.getElementById("dateFilter").onchange = e => {
-        state.dateRange = e.target.value;
-        renderFiles();
-      };
-      document.getElementById("sortSelect").onchange = e => {
-        state.sortBy = e.target.value;
-        renderFiles();
-      };
+      document.getElementById("dateFilter").onchange = e => { state.dateRange = e.target.value; renderFiles(); };
+      document.getElementById("sortSelect").onchange = e => { state.sortBy = e.target.value; renderFiles(); };
 
-      // 검색 입력
       const searchInput = document.getElementById("searchInput");
       const searchClear = document.getElementById("searchClear");
       searchInput.oninput = e => {
@@ -2082,7 +1865,6 @@
         renderFiles();
       };
 
-      // 그리드 / 리스트 뷰 전환
       const btnGrid = document.getElementById("btnViewGrid");
       const btnList = document.getElementById("btnViewList");
       btnGrid.onclick = () => {
@@ -2098,14 +1880,9 @@
         renderFiles();
       };
 
-      // 우측 미리보기 패널 컨트롤 & 해시태그 추가
       document.getElementById("btnClosePreview").onclick = closeQuickPreview;
-      document.getElementById("btnPvStar").onclick = () => {
-        if (state.selectedFile) togglePin(state.selectedFile);
-      };
-      document.getElementById("btnPvOpenNative").onclick = () => {
-        if (state.selectedFile) openNativeApp(state.selectedFile);
-      };
+      document.getElementById("btnPvStar").onclick = () => { if (state.selectedFile) togglePin(state.selectedFile); };
+      document.getElementById("btnPvOpenNative").onclick = () => { if (state.selectedFile) openNativeApp(state.selectedFile); };
       document.getElementById("btnPvCopyPath").onclick = () => {
         if (!state.selectedFile) return;
         copyTextSafe(state.selectedFile.path);
@@ -2120,19 +1897,14 @@
         pvTagInput.focus();
       };
       pvTagInput.onkeydown = e => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          document.getElementById("btnPvAddTag").click();
-        }
+        if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnPvAddTag").click(); }
       };
 
-      // 상단 전체 탭 닫기
       document.getElementById("btnCloseAllTabs").onclick = () => {
         state.openTabs = [];
         closeQuickPreview();
       };
 
-      // 단축키 지원
       window.addEventListener("keydown", e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
           e.preventDefault();
@@ -2142,8 +1914,7 @@
         }
       });
 
-      // 초기 스캔 실행
-      scanAllFolders();
+      await scanAllFolders();
     }
 
     init();
