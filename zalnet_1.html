@@ -1047,22 +1047,6 @@
       }
     }
 
-    async function revealFileLocation(file) {
-      if (!file) return;
-      if (file.isDemo || !hubBridge.isTauri) {
-        copyTextSafe(file.path);
-        showToast("브라우저 보안 제한으로 탐색기를 직접 열 수 없어 경로를 클립보드에 복사했습니다.", "warn");
-        return;
-      }
-
-      try {
-        await hubBridge.revealInFolder(file.path);
-        showToast(`폴더 위치 열기: ${file.folderName}`);
-      } catch (err) {
-        showToast(`폴더 열기 오류: ${err.message}`, "warn");
-      }
-    }
-
     async function readBinaryData(file) {
       if (hubBridge.isTauri) {
         const b64 = await hubBridge.readFileBase64(file.path);
@@ -2438,6 +2422,12 @@
       };
 
       document.getElementById("btnLoadDemo").onclick = async () => {
+        state.folders = [];
+        state.isDemoMode = true;
+        await scanAllFolders();
+        showToast("샘플 워크스페이스 데이터를 복원했습니다.");
+      };
+
       document.getElementById("dateFilter").onchange = e => {
         state.dateRange = e.target.value;
         updateCounts();
