@@ -515,7 +515,7 @@
         },
         // [신규] 탐색기에서 해당 파일이 선택된 상태로 폴더 열기
         async revealInFolder(path) {
-          if (directInvoke) return await directInvoke("hub_open_folder", { path });
+          if (directInvoke) return await directInvoke("hub_reveal_in_folder", { path });
           if (usePostMessage) return await sendRelay("ZALNET_HUB_REVEAL_FOLDER", { path }, 15000);
           throw new Error("Tauri 런처 연결 없음");
         },
@@ -1021,7 +1021,6 @@
       }
     }
 
-
     async function revealFileLocation(file) {
       if (!file) return;
       if (file.isDemo || !hubBridge.isTauri) {
@@ -1036,6 +1035,7 @@
       } catch (err) {
         const reason = getErrorMessage(err);
         const parentDir = parentDirPath(file.path);
+        // hub_reveal_in_folder 커맨드 미등록/호스트 미중계 시 상위 폴더 직접 오픈으로 폴백
         if (parentDir) {
           try {
             await hubBridge.openPath(parentDir);
@@ -1047,6 +1047,21 @@
       }
     }
 
+    async function revealFileLocation(file) {
+      if (!file) return;
+      if (file.isDemo || !hubBridge.isTauri) {
+        copyTextSafe(file.path);
+        showToast("브라우저 보안 제한으로 탐색기를 직접 열 수 없어 경로를 클립보드에 복사했습니다.", "warn");
+        return;
+      }
+
+      try {
+        await hubBridge.revealInFolder(file.path);
+        showToast(`폴더 위치 열기: ${file.folderName}`);
+      } catch (err) {
+        showToast(`폴더 열기 오류: ${err.message}`, "warn");
+      }
+    }
 
     async function readBinaryData(file) {
       if (hubBridge.isTauri) {
@@ -1702,7 +1717,8 @@
       });
     }
 
-    function getFilteredFiles() {
+    // 기간 필터 및 검색어 조건이 반영된 기준 목록 (카테고리 카운트 및 최종 필터 공용)
+    function getDateAndSearchMatchedFiles() {
       const now = Date.now();
       const dayMs = 86400000;
       const rawQ = state.search.trim().toLowerCase();
@@ -1711,12 +1727,8 @@
 
       return getVisibleBaseFiles()
         .filter(f => {
-          if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) return false;
-          if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) return false;
-          if (state.activeSmarts.has("dup") && !isDuplicatePattern(f.name)) return false;
-          return true;
-        })
-        .filter(f => {
+          // 핀 고정(★)된 중요 문서는 기간 필터에 관계없이 항상 표시
+          if (state.pinned.has(f.path)) return true;
           if (state.dateRange === "today") return now - f.mtime < dayMs;
           if (state.dateRange === "7d") return now - f.mtime < dayMs * 7;
           if (state.dateRange === "30d") return now - f.mtime < dayMs * 30;
@@ -1730,6 +1742,16 @@
           }
           if (!f._searchIndex) buildSearchIndex(f);
           return f._searchIndex.includes(cleanQ);
+        });
+    }
+
+    function getFilteredFiles() {
+      return getDateAndSearchMatchedFiles()
+        .filter(f => {
+          if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) return false;
+          if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) return false;
+          if (state.activeSmarts.has("dup") && !isDuplicatePattern(f.name)) return false;
+          return true;
         })
         .sort((a, b) => {
           if (state.sortBy === "mtime-desc") return b.mtime - a.mtime;
@@ -1741,10 +1763,10 @@
     }
 
     function getCategoryCounts() {
-      const baseFiles = getVisibleBaseFiles();
-      const counts = { all: baseFiles.length, pinned: 0, dup: 0 };
+      const matchedFiles = getDateAndSearchMatchedFiles();
+      const counts = { all: matchedFiles.length, pinned: 0, dup: 0 };
       state.categories.forEach(c => { counts[c.id] = 0; });
-      baseFiles.forEach(f => {
+      matchedFiles.forEach(f => {
         if (counts[f.category] !== undefined) counts[f.category]++;
         if (state.pinned.has(f.path)) counts.pinned++;
         if (isDuplicatePattern(f.name)) counts.dup++;
@@ -1820,13 +1842,14 @@
       // 3. 문서 카테고리 버튼 (EXCEL, WORD, PPT, PDF, IMAGE ...)
       state.categories.filter(c => c.enabled).forEach(cat => {
         const active = state.activeCategories.has(cat.id);
+        const catCount = counts[cat.id] || 0;
         const btn = document.createElement("button");
         btn.className = active
           ? "h-8 px-3 rounded bg-white text-[#0B0D10] font-mono text-[11.5px] font-bold tracking-tight flex items-center gap-1.5 transition"
-          : "h-8 px-3 rounded bg-zal-card border border-zal-border text-zal-muted hover:text-white font-mono text-[11.5px] font-semibold flex items-center gap-1.5 transition";
+          : `h-8 px-3 rounded bg-zal-card border border-zal-border ${catCount === 0 ? "text-zal-dim" : "text-zal-muted"} hover:text-white font-mono text-[11.5px] font-semibold flex items-center gap-1.5 transition`;
         btn.innerHTML = `
-          <span class="w-2 h-2 rounded-full shrink-0" style="background:${cat.color}"></span>
-          <span>${escapeHtml(cat.label)} (${counts[cat.id] || 0})</span>
+          <span class="w-2 h-2 rounded-full shrink-0" style="background:${cat.color}; opacity:${catCount === 0 && !active ? "0.45" : "1"}"></span>
+          <span>${escapeHtml(cat.label)} (${catCount})</span>
         `;
         btn.onclick = () => toggleFilterItem("cat", cat.id);
         group.appendChild(btn);
@@ -2069,7 +2092,7 @@
     }
 
     function renderFiles() {
-      const baseCount = getVisibleBaseFiles().length;
+      const scopedCount = getDateAndSearchMatchedFiles().length;
       const files = getFilteredFiles();
       state.currentFilteredList = files;
       state.renderedCount = 0;
@@ -2078,7 +2101,7 @@
       const scrollArea = document.getElementById("mainScrollArea");
       if (scrollArea) scrollArea.scrollTop = 0;
 
-      document.getElementById("fileCountSummary").textContent = `SHOWING ${files.length} / ${baseCount} DOCS`;
+      document.getElementById("fileCountSummary").textContent = `SHOWING ${files.length} / ${scopedCount} DOCS`;
 
       if (state.selectedFile) {
         updatePreviewActionControls(state.selectedFile);
@@ -2415,13 +2438,11 @@
       };
 
       document.getElementById("btnLoadDemo").onclick = async () => {
-        state.folders = [];
-        state.isDemoMode = true;
-        await scanAllFolders();
-        showToast("샘플 워크스페이스 데이터를 복원했습니다.");
+      document.getElementById("dateFilter").onchange = e => {
+        state.dateRange = e.target.value;
+        updateCounts();
+        renderFiles();
       };
-
-      document.getElementById("dateFilter").onchange = e => { state.dateRange = e.target.value; renderFiles(); };
       document.getElementById("sortSelect").onchange = e => { state.sortBy = e.target.value; renderFiles(); };
 
       const searchInput = document.getElementById("searchInput");
@@ -2431,6 +2452,7 @@
         searchClear.classList.toggle("hidden", !state.search);
         if (state.searchDebounceTimer) clearTimeout(state.searchDebounceTimer);
         state.searchDebounceTimer = setTimeout(() => {
+          updateCounts();
           renderQuickTagBar();
           renderFiles();
         }, 120);
@@ -2440,6 +2462,7 @@
         searchInput.value = "";
         state.search = "";
         searchClear.classList.add("hidden");
+        updateCounts();
         renderQuickTagBar();
         renderFiles();
       };
