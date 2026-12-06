@@ -1877,6 +1877,79 @@ html.zalnet-dark body #btnViewList:not(.bg-white):not([class*="bg-white"]) * {
   color: #9ca0a8 !important;
 }
 </style>
+
+<style id="zalnet-series-v517-css">
+/* ZALNET V5.17 — 문서관리 카테고리 단일 탭 이동 & 다중선택 토글 버튼 */
+html body #zalnet-cat-multi-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  margin-left: 6px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+  flex-shrink: 0 !important;
+}
+
+/* 라이트모드: OFF 상태 */
+html body #zalnet-cat-multi-toggle,
+html.zalnet-light body #zalnet-cat-multi-toggle {
+  background-color: #ffffff !important;
+  color: #4b5563 !important;
+  border: 1px dashed #cbd5e1 !important;
+  box-shadow: none !important;
+}
+html body #zalnet-cat-multi-toggle:hover,
+html.zalnet-light body #zalnet-cat-multi-toggle:hover {
+  background-color: #f8fafc !important;
+  color: #111827 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* 다크모드: OFF 상태 */
+html.zalnet-dark body #zalnet-cat-multi-toggle {
+  background-color: #16181e !important;
+  color: #9ca0a8 !important;
+  border: 1px dashed rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+}
+html.zalnet-dark body #zalnet-cat-multi-toggle:hover {
+  background-color: #1e2129 !important;
+  color: #f3f4f6 !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+}
+
+/* 라이트·다크 공통: 다중선택 ON 상태 (문서관리 시그니처 로즈 레드) */
+html body #zalnet-cat-multi-toggle.is-multi-on,
+html.zalnet-light body #zalnet-cat-multi-toggle.is-multi-on,
+html.zalnet-dark body #zalnet-cat-multi-toggle.is-multi-on {
+  background-color: #e11d48 !important;
+  color: #ffffff !important;
+  border: 1px solid #f43f5e !important;
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.34) !important;
+}
+html body #zalnet-cat-multi-toggle.is-multi-on *,
+html.zalnet-light body #zalnet-cat-multi-toggle.is-multi-on *,
+html.zalnet-dark body #zalnet-cat-multi-toggle.is-multi-on * {
+  color: #ffffff !important;
+}
+html body #zalnet-cat-multi-toggle .z-multi-dot {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+}
+</style>
 </head>
 <body class="h-screen flex flex-col">
 
@@ -5649,6 +5722,244 @@ html.zalnet-dark body #btnViewList:not(.bg-white):not([class*="bg-white"]) * {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initContrastWatcher);
   else initContrastWatcher();
+})();
+</script>
+
+<script id="zalnet-series-v517-js">
+(function() {
+  let isMultiMode = false;
+  let origSetCategory = null;
+  let toggleBtn = null;
+  let containerObserver = null;
+  let observedContainer = null;
+  let isInternalBypass = false;
+
+  function isAllKey(cat) {
+    if (cat === undefined || cat === null) return true;
+    const s = String(cat).trim().toLowerCase();
+    return s === '' || s === 'all' || s === '전체';
+  }
+
+  function getActiveCategoriesStore() {
+    try {
+      if (typeof state !== 'undefined' && state && state.activeCategories) {
+        return state.activeCategories;
+      }
+    } catch (_) {}
+    try {
+      if (window.state && window.state.activeCategories) {
+        return window.state.activeCategories;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function getActiveNonAllList() {
+    const ac = getActiveCategoriesStore();
+    if (!ac) return [];
+    const arr = ac instanceof Set ? Array.from(ac) : (Array.isArray(ac) ? ac.slice() : []);
+    return arr.filter((v) => !isAllKey(v));
+  }
+
+  function clearActiveStore() {
+    const ac = getActiveCategoriesStore();
+    if (!ac) return false;
+    if (ac instanceof Set) { ac.clear(); return true; }
+    if (Array.isArray(ac)) { ac.length = 0; return true; }
+    return false;
+  }
+
+  function findCategoryContainer() {
+    const byId = document.getElementById('categoryFilterGroup');
+    if (byId) return byId;
+    const sampleBtn = document.querySelector('button[onclick*="setCategory"], button[data-cat]');
+    return sampleBtn ? sampleBtn.parentElement : null;
+  }
+
+  function findAllKeyFromDom() {
+    const container = findCategoryContainer();
+    if (!container) return 'ALL';
+    const btns = container.querySelectorAll('button:not(#zalnet-cat-multi-toggle)');
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i];
+      const cat = b.dataset ? b.dataset.cat : undefined;
+      const txt = (b.textContent || '').trim();
+      if (isAllKey(cat) || /^전체/.test(txt)) {
+        return cat !== undefined ? cat : 'ALL';
+      }
+    }
+    return 'ALL';
+  }
+
+  function buildToggleButton() {
+    if (toggleBtn) return toggleBtn;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'zalnet-cat-multi-toggle';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleMultiMode();
+    });
+    toggleBtn = btn;
+    updateToggleButtonUI();
+    return btn;
+  }
+
+  function updateToggleButtonUI() {
+    if (!toggleBtn) return;
+    const activeCount = getActiveNonAllList().length;
+    toggleBtn.classList.toggle('is-multi-on', isMultiMode);
+    toggleBtn.setAttribute('aria-pressed', isMultiMode ? 'true' : 'false');
+
+    const countSuffix = (isMultiMode && activeCount > 1) ? (' (' + activeCount + ')') : '';
+    const icon = isMultiMode ? '☑' : '☐';
+    toggleBtn.innerHTML = '<span class="z-multi-dot">' + icon + '</span><span>다중선택' + countSuffix + '</span>';
+    toggleBtn.title = isMultiMode
+      ? '다중선택 모드 ON — 클릭하면 단일 탭 이동으로 돌아갑니다'
+      : '다중선택 모드 OFF (단일 탭 이동) — 클릭하면 여러 카테고리를 동시에 선택할 수 있습니다';
+  }
+
+  function ensureToggleButton() {
+    const container = findCategoryContainer();
+    if (!container) return;
+    const btn = buildToggleButton();
+    if (container.lastElementChild !== btn) {
+      container.appendChild(btn);
+    }
+    updateToggleButtonUI();
+
+    if (observedContainer !== container && typeof MutationObserver !== 'undefined') {
+      if (containerObserver) containerObserver.disconnect();
+      observedContainer = container;
+      containerObserver = new MutationObserver(() => {
+        if (!container.contains(btn) || container.lastElementChild !== btn) {
+          container.appendChild(btn);
+        }
+        updateToggleButtonUI();
+      });
+      containerObserver.observe(container, { childList: true });
+    }
+  }
+
+  function toggleMultiMode() {
+    isMultiMode = !isMultiMode;
+    if (!isMultiMode) {
+      /* 다중선택을 끌 때 2개 이상 선택돼 있으면 마지막 선택한 1개 탭만 유지 */
+      const activeList = getActiveNonAllList();
+      if (activeList.length > 1) {
+        const keepCat = activeList[activeList.length - 1];
+        clearActiveStore();
+        if (typeof origSetCategory === 'function') {
+          origSetCategory.call(window, keepCat);
+        } else {
+          try { if (typeof renderFilterBar === 'function') renderFilterBar(); } catch (_) {}
+          try { if (typeof renderFiles === 'function') renderFiles(); } catch (_) {}
+        }
+      }
+    }
+    ensureToggleButton();
+    updateToggleButtonUI();
+  }
+
+  function wrapSetCategory() {
+    if (typeof window.setCategory !== 'function' || window.setCategory.__zalnetV517Wrapped) return;
+    origSetCategory = window.setCategory;
+
+    const wrapped = function(cat) {
+      if (isMultiMode || isAllKey(cat)) {
+        const res = origSetCategory.apply(this, arguments);
+        ensureToggleButton();
+        updateToggleButtonUI();
+        return res;
+      }
+
+      /* 단일 탭 이동 모드: 기존 선택을 모두 비우고 클릭한 탭 1개만 활성화 */
+      const ac = getActiveCategoriesStore();
+      if (ac) {
+        const nonAll = getActiveNonAllList();
+        if (nonAll.length === 1 && nonAll[0] === cat) {
+          ensureToggleButton();
+          updateToggleButtonUI();
+          return;
+        }
+        clearActiveStore();
+        const res = origSetCategory.apply(this, arguments);
+        ensureToggleButton();
+        updateToggleButtonUI();
+        return res;
+      }
+
+      /* 폴백(클로저 구조인 경우): 전체 초기화 후 해당 카테고리 1개만 선택 */
+      origSetCategory.call(this, findAllKeyFromDom());
+      const res = origSetCategory.apply(this, arguments);
+      ensureToggleButton();
+      updateToggleButtonUI();
+      return res;
+    };
+
+    wrapped.__zalnetV517Wrapped = true;
+    window.setCategory = wrapped;
+  }
+
+  function wrapRenderFilterBar() {
+    if (typeof window.renderFilterBar !== 'function' || window.renderFilterBar.__zalnetV517Wrapped) return;
+    const origRender = window.renderFilterBar;
+    const wrapped = function() {
+      const res = origRender.apply(this, arguments);
+      ensureToggleButton();
+      updateToggleButtonUI();
+      return res;
+    };
+    wrapped.__zalnetV517Wrapped = true;
+    window.renderFilterBar = wrapped;
+  }
+
+  function bindFallbackCaptureIfNeeded() {
+    document.addEventListener('click', function(e) {
+      if (isInternalBypass || isMultiMode) return;
+      if (window.setCategory && window.setCategory.__zalnetV517Wrapped) return;
+      const container = findCategoryContainer();
+      if (!container) return;
+      const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!btn || !container.contains(btn) || btn.id === 'zalnet-cat-multi-toggle') return;
+      const cat = btn.dataset ? btn.dataset.cat : undefined;
+      if (isAllKey(cat)) return;
+
+      const ac = getActiveCategoriesStore();
+      if (ac) {
+        const nonAll = getActiveNonAllList();
+        if (nonAll.length === 1 && nonAll[0] === cat) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+        clearActiveStore();
+      }
+      setTimeout(() => { ensureToggleButton(); updateToggleButtonUI(); }, 0);
+    }, true);
+  }
+
+  function initV517() {
+    wrapSetCategory();
+    wrapRenderFilterBar();
+    bindFallbackCaptureIfNeeded();
+    ensureToggleButton();
+    setTimeout(() => {
+      wrapSetCategory();
+      wrapRenderFilterBar();
+      ensureToggleButton();
+    }, 120);
+    setTimeout(ensureToggleButton, 400);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV517);
+  } else {
+    initV517();
+  }
+  window.addEventListener('load', initV517);
 })();
 </script>
 </body>
