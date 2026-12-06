@@ -1950,6 +1950,87 @@ html body #zalnet-cat-multi-toggle .z-multi-dot {
   line-height: 1;
 }
 </style>
+
+<style id="zalnet-series-v62-io-btn-css">
+/* ============================================================================
+   ZALNET V6.2 — 8개 앱 업로드(노란색) / 다운로드(초록색) 버튼 색상 통일
+   ============================================================================ */
+
+/* 업로드 관련 버튼: 노란색 (#facc15) + 고대비 다크 텍스트 (#1c1917) */
+html body [data-z-io-btn="upload"],
+html.zalnet-light body [data-z-io-btn="upload"],
+html.zalnet-dark body [data-z-io-btn="upload"] {
+  background-color: #facc15 !important;
+  background-image: none !important;
+  border-color: #eab308 !important;
+  color: #1c1917 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease !important;
+}
+html body [data-z-io-btn="upload"] *,
+html.zalnet-light body [data-z-io-btn="upload"] *,
+html.zalnet-dark body [data-z-io-btn="upload"] * {
+  color: #1c1917 !important;
+}
+html body [data-z-io-btn="upload"] svg,
+html.zalnet-light body [data-z-io-btn="upload"] svg,
+html.zalnet-dark body [data-z-io-btn="upload"] svg {
+  color: #1c1917 !important;
+  stroke: currentColor !important;
+}
+html body [data-z-io-btn="upload"]:hover,
+html.zalnet-light body [data-z-io-btn="upload"]:hover,
+html.zalnet-dark body [data-z-io-btn="upload"]:hover {
+  background-color: #eab308 !important;
+  border-color: #ca8a04 !important;
+  color: #1c1917 !important;
+}
+html body [data-z-io-btn="upload"]:active,
+html.zalnet-light body [data-z-io-btn="upload"]:active,
+html.zalnet-dark body [data-z-io-btn="upload"]:active {
+  background-color: #ca8a04 !important;
+  border-color: #a16207 !important;
+}
+
+/* 다운로드 관련 버튼: 초록색 (#16a34a) + 고대비 순백 텍스트 (#ffffff) */
+html body [data-z-io-btn="download"],
+html.zalnet-light body [data-z-io-btn="download"],
+html.zalnet-dark body [data-z-io-btn="download"] {
+  background-color: #16a34a !important;
+  background-image: none !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease !important;
+}
+html body [data-z-io-btn="download"] *,
+html.zalnet-light body [data-z-io-btn="download"] *,
+html.zalnet-dark body [data-z-io-btn="download"] * {
+  color: #ffffff !important;
+}
+html body [data-z-io-btn="download"] svg,
+html.zalnet-light body [data-z-io-btn="download"] svg,
+html.zalnet-dark body [data-z-io-btn="download"] svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+html body [data-z-io-btn="download"]:hover,
+html.zalnet-light body [data-z-io-btn="download"]:hover,
+html.zalnet-dark body [data-z-io-btn="download"]:hover {
+  background-color: #15803d !important;
+  border-color: #166534 !important;
+  color: #ffffff !important;
+}
+html body [data-z-io-btn="download"]:active,
+html.zalnet-light body [data-z-io-btn="download"]:active,
+html.zalnet-dark body [data-z-io-btn="download"]:active {
+  background-color: #166534 !important;
+  border-color: #14532d !important;
+}
+
+html body [data-z-io-btn]:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+</style>
 </head>
 <body class="h-screen flex flex-col">
 
@@ -5960,6 +6041,136 @@ html body #zalnet-cat-multi-toggle .z-multi-dot {
     initV517();
   }
   window.addEventListener('load', initV517);
+})();
+</script>
+
+<script id="zalnet-series-v62-io-btn-js">
+(function() {
+  const SKIP_ANCESTOR = '#zalnet-side-logo-dock, #zalnet-brand-logo-modal, .zalnet-theme-switch, .nav-tabs, [role="tablist"], [data-z-io-skip="1"]';
+  const DROPZONE_RE = /dropzone|drop-zone|upload-area|upload-box|file-drop|drag-drop/i;
+
+  const EXCLUDE_TEXT_RE = /폴더\s*열기|경로\s*복원|기본\s*경로|기본값\s*복원|백업\s*관리|업로드\s*이력|다운로드\s*이력|업로드\s*내역|다운로드\s*내역|초기화|삭제|제거|비우기|정리|취소|닫기|로고/;
+  const PRIORITY_DOWNLOAD_RE = /다운로드|내보내기|양식\s*받기|템플릿\s*받기|양식\s*다운|템플릿\s*다운|\bdownload\b|\bexport\b/i;
+  const UPLOAD_TEXT_RE = /업로드|불러오기|가져오기|복구|(?:백업|데이터|json|파일)\s*복원|파일\s*선택|파일선택|엑셀\s*등록|파일\s*등록|파일\s*열기|\bupload\b|\bimport\b/i;
+  const DOWNLOAD_TEXT_RE = /(?:엑셀|excel|xlsx|csv|ppt|pptx|pdf|json|html|파일|보고서|리포트|발주서|견적서|백업)\s*(?:저장|출력|생성|변환|다운)|^백업$|데이터\s*백업|전체\s*백업|백업\s*생성/i;
+
+  const UPLOAD_ATTR_RE = /upload|import|restore|loadBackup|triggerFile|pickFile|openFile/i;
+  const DOWNLOAD_ATTR_RE = /download|export|saveExcel|saveWorkbook|exportExcel|exportPpt|exportJson|backup/i;
+
+  function cleanText(el) {
+    const raw = (el.textContent || el.value || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ' ');
+    return raw.replace(/\s+/g, ' ').trim();
+  }
+
+  function isTabLike(el) {
+    if (el.getAttribute('role') === 'tab') return true;
+    const cls = typeof el.className === 'string' ? el.className : '';
+    return /(?:^|\s)(?:nav-tab|tab-btn|tab-item)(?:\s|$)/i.test(cls);
+  }
+
+  function isLargeDropzone(el) {
+    const cls = (typeof el.className === 'string' ? el.className : '') + ' ' + (el.id || '');
+    if (DROPZONE_RE.test(cls)) return true;
+    if (el.tagName !== 'BUTTON' && el.tagName !== 'INPUT') {
+      const rect = el.getBoundingClientRect();
+      if (rect.height > 56 || rect.width > 360) return true;
+    }
+    return false;
+  }
+
+  function isFileInputLabel(el) {
+    if (el.tagName !== 'LABEL') return false;
+    if (el.querySelector('input[type="file"]')) return true;
+    const forId = el.getAttribute('for');
+    if (forId) {
+      const target = document.getElementById(forId);
+      if (target && target.tagName === 'INPUT' && target.type === 'file') return true;
+    }
+    return false;
+  }
+
+  function classifyElement(el) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.closest(SKIP_ANCESTOR)) return null;
+    if (isTabLike(el) || isLargeDropzone(el)) return null;
+
+    const text = cleanText(el);
+    const meta = ((el.getAttribute('title') || '') + ' ' + (el.getAttribute('aria-label') || '')).trim();
+    const onclick = el.getAttribute('onclick') || '';
+    const checkText = text || meta;
+
+    if (!checkText && !el.hasAttribute('download') && !isFileInputLabel(el)) return null;
+    if (text.length > 34) return null;
+    if (EXCLUDE_TEXT_RE.test(checkText)) return null;
+
+    /* 1순위: 명시적 다운로드 (예: "업로드 양식 다운로드" -> 초록색) */
+    if (el.tagName === 'A' && el.hasAttribute('download')) return 'download';
+    if (PRIORITY_DOWNLOAD_RE.test(checkText)) return 'download';
+
+    /* 2순위: 업로드 / 불러오기 / 복구 (예: "백업 복구" -> 노란색) */
+    if (UPLOAD_TEXT_RE.test(checkText)) return 'upload';
+    if (isFileInputLabel(el)) return 'upload';
+
+    /* 3순위: 백업 / 엑셀·PPT·JSON 저장 등 다운로드 성격 */
+    if (DOWNLOAD_TEXT_RE.test(checkText)) return 'download';
+
+    /* 4순위: 아이콘 전용 짧은 버튼은 title / onclick 속성으로 보조 판별 */
+    if (text.length <= 4) {
+      if (UPLOAD_ATTR_RE.test(onclick) || UPLOAD_ATTR_RE.test(meta)) return 'upload';
+      if (DOWNLOAD_ATTR_RE.test(onclick) || DOWNLOAD_ATTR_RE.test(meta)) return 'download';
+    }
+
+    return null;
+  }
+
+  function applyIoButtonColors(root) {
+    const scope = root && root.nodeType === 1 ? root : document;
+    const selector = 'button, a[download], a[onclick], a[class*="btn"], label, input[type="button"], input[type="submit"]';
+    const nodes = scope.querySelectorAll(selector);
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.tagName === 'LABEL' && !isFileInputLabel(el)) {
+        const cls = typeof el.className === 'string' ? el.className : '';
+        if (!/btn|button|cursor-pointer|rounded/i.test(cls)) continue;
+      }
+      const role = classifyElement(el);
+      if (role) {
+        if (el.getAttribute('data-z-io-btn') !== role) {
+          el.setAttribute('data-z-io-btn', role);
+        }
+        if (el.hasAttribute('data-z-cf')) el.removeAttribute('data-z-cf');
+        if (el.hasAttribute('data-z-cb')) el.removeAttribute('data-z-cb');
+      } else if (el.hasAttribute('data-z-io-btn')) {
+        el.removeAttribute('data-z-io-btn');
+      }
+    }
+  }
+
+  let ioTimer = null;
+  function scheduleIoSync(delay) {
+    clearTimeout(ioTimer);
+    ioTimer = setTimeout(() => applyIoButtonColors(document), delay || 70);
+  }
+
+  function initIoButtons() {
+    applyIoButtonColors(document);
+    setTimeout(() => applyIoButtonColors(document), 250);
+    setTimeout(() => applyIoButtonColors(document), 800);
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      new MutationObserver((mutations) => {
+        for (let i = 0; i < mutations.length; i++) {
+          if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
+            scheduleIoSync(90);
+            break;
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initIoButtons);
+  else initIoButtons();
 })();
 </script>
 </body>
