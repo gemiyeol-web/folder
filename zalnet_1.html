@@ -150,6 +150,1733 @@
       border-left-color: var(--cat-color, #38BDF8);
     }
   </style>
+
+<style id="zalnet-unified-theme-css">
+/* ZALNET Series V4.3 — 문서관리(zalnet_1.html) 전용 1:1 라이트/다크 & 시리즈 헤더 */
+:root, html.zalnet-light {
+  color-scheme: light;
+  --z-canvas: #f5f5f3;
+  --z-surface: #ffffff;
+  --z-surface-hover: #fcfcfb;
+  --z-subtle: #eeeeea;
+  --z-border: #dadad5;
+  --z-border-light: #e8e8e3;
+  --z-ink: #141414;
+  --z-sec: #646460;
+  --z-muted: #92928d;
+  --z-btn-solid-bg: #141414;
+  --z-btn-solid-fg: #ffffff;
+  --z-accent: #f43f5e;
+  --z-accent-rgb: 244, 63, 94;
+  --z-icon-bg: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  --z-accent-text: #be123c;
+  --z-accent-text-light: #be123c;
+  --z-accent-text-dark: #fb7185;
+  --z-glow-alpha: 0.085;
+  --z-border-hover-alpha: 0.48;
+  --z-icon-shadow-alpha: 0.30;
+  --z-card-shadow-hover: 0 10px 24px -12px rgba(20, 20, 20, 0.14), 0 2px 6px -2px rgba(20, 20, 20, 0.06);
+}
+html.zalnet-dark {
+  color-scheme: dark;
+  --z-canvas: #0d0e10;
+  --z-surface: #141518;
+  --z-surface-hover: #1a1c20;
+  --z-subtle: #202227;
+  --z-border: #2a2d33;
+  --z-border-light: #212329;
+  --z-ink: #f3f4f6;
+  --z-sec: #9ca0a8;
+  --z-muted: #686d76;
+  --z-btn-solid-bg: #f3f4f6;
+  --z-btn-solid-fg: #101114;
+  --z-accent-text: var(--z-accent-text-dark);
+  --z-glow-alpha: 0.15;
+  --z-border-hover-alpha: 0.56;
+  --z-icon-shadow-alpha: 0.44;
+  --z-card-shadow-hover: 0 14px 28px -12px rgba(0, 0, 0, 0.65);
+}
+
+::selection { background: rgba(var(--z-accent-rgb), 0.22); color: var(--z-ink); }
+[data-zalnet-legacy-icon-hidden="1"] { display: none !important; }
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--z-accent) 0%, rgba(var(--z-accent-rgb), 0.65) 100%);
+  z-index: 99998;
+  pointer-events: none;
+}
+
+/* 헤더 통일 규격 (2단 시리즈 타이틀 수용 높이) */
+body > header {
+  height: auto !important;
+  min-height: 58px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  background-image: radial-gradient(480px circle at 8% 0%, rgba(var(--z-accent-rgb), var(--z-glow-alpha)), transparent 70%) !important;
+}
+.zalnet-branded-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  line-height: 1.2 !important;
+}
+.zalnet-app-icon-squircle {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 9px !important;
+  background: var(--z-icon-bg) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 10px -2px rgba(var(--z-accent-rgb), var(--z-icon-shadow-alpha)) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+}
+.zalnet-app-icon-squircle svg { color: #ffffff !important; stroke: #ffffff !important; }
+body > header:hover .zalnet-app-icon-squircle {
+  transform: scale(1.06) translateY(-1px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 7px 16px -3px rgba(var(--z-accent-rgb), calc(var(--z-icon-shadow-alpha) + 0.14)) !important;
+}
+.zalnet-series-title-col {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+.zalnet-series-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  color: var(--z-muted) !important;
+  white-space: nowrap !important;
+}
+.zalnet-series-eyebrow-cat {
+  color: var(--z-accent-text) !important;
+  background: rgba(var(--z-accent-rgb), 0.12) !important;
+  border: 1px solid rgba(var(--z-accent-rgb), 0.32) !important;
+  padding: 1.5px 5px !important;
+  border-radius: 4px !important;
+}
+.zalnet-series-name-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 16.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+  color: var(--z-ink) !important;
+}
+.zalnet-title-accent-word { color: var(--z-accent-text) !important; font-weight: 900 !important; }
+.zalnet-title-rest-word { color: var(--z-ink) !important; }
+
+/* 테마 전환 미니 컨트롤 */
+.zalnet-theme-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+  background: var(--z-subtle) !important;
+  border: 1px solid var(--z-border) !important;
+  border-radius: 7px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+.zalnet-theme-switch button.zalnet-theme-opt {
+  all: unset !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 22px !important;
+  padding: 0 7px !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--z-sec) !important;
+  font-family: 'Inter', 'Pretendard', 'Malgun Gothic', sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color .16s ease, color .16s ease !important;
+}
+.zalnet-theme-switch button.zalnet-theme-opt:hover { color: var(--z-ink) !important; }
+.zalnet-theme-switch button.zalnet-theme-opt.is-active {
+  background: var(--z-btn-solid-bg) !important;
+  color: var(--z-btn-solid-fg) !important;
+  box-shadow: inset 0 -2px 0 var(--z-accent) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--z-accent) !important;
+  box-shadow: 0 0 0 3px rgba(var(--z-accent-rgb), 0.16) !important;
+  outline: none !important;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--z-accent) !important; }
+
+/* =========================================================
+   문서관리(zalnet_1.html) 전용 1:1 라이트모드 완전 재구축
+   ========================================================= */
+html.zalnet-light body {
+  background-color: var(--z-canvas) !important;
+  color: var(--z-ink) !important;
+}
+html.zalnet-light ::-webkit-scrollbar-track { background: var(--z-canvas) !important; }
+html.zalnet-light ::-webkit-scrollbar-thumb { background: var(--z-border) !important; }
+html.zalnet-light ::-webkit-scrollbar-thumb:hover { background: var(--z-muted) !important; }
+
+/* 커스텀 다크 배경 클래스 일괄 전환 */
+html.zalnet-light body > header,
+html.zalnet-light .bg-\[\#0E1116\],
+html.zalnet-light .bg-\[\#11151C\],
+html.zalnet-light .bg-\[\#13171F\],
+html.zalnet-light .bg-zal-card,
+html.zalnet-light [class*="bg-zal-panel"],
+html.zalnet-light [class*="bg-zal-surface"] {
+  background-color: var(--z-surface) !important;
+}
+html.zalnet-light body > section,
+html.zalnet-light .bg-\[\#0B0D10\],
+html.zalnet-light [class*="bg-zal-bg"] {
+  background-color: var(--z-canvas) !important;
+}
+html.zalnet-light .bg-\[\#161B24\],
+html.zalnet-light .bg-\[\#1A202C\],
+html.zalnet-light .bg-\[\#1A2230\],
+html.zalnet-light .bg-\[\#1B2434\],
+html.zalnet-light .bg-\[\#1D2738\],
+html.zalnet-light .bg-\[\#151B24\],
+html.zalnet-light .bg-slate-800, html.zalnet-light .bg-slate-900, html.zalnet-light .bg-slate-950,
+html.zalnet-light .bg-gray-800, html.zalnet-light .bg-gray-900, html.zalnet-light .bg-zinc-900 {
+  background-color: var(--z-subtle) !important;
+}
+html.zalnet-light .bg-\[\#261418\] {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+  border-color: rgba(244, 63, 94, 0.35) !important;
+  color: #be123c !important;
+}
+html.zalnet-light .bg-white.text-\[\#0B0D10\] {
+  background-color: var(--z-btn-solid-bg) !important;
+  color: var(--z-btn-solid-fg) !important;
+}
+
+/* 커스텀 테두리 클래스 일괄 전환 */
+html.zalnet-light .border-zal-border,
+html.zalnet-light .border-zal-borderLight,
+html.zalnet-light [class*="border-zal-"],
+html.zalnet-light [class*="border-\[\#1"],
+html.zalnet-light [class*="border-\[\#2"],
+html.zalnet-light [class*="border-slate-7"],
+html.zalnet-light [class*="border-slate-8"],
+html.zalnet-light [class*="border-white/"] {
+  border-color: var(--z-border) !important;
+}
+
+/* 커스텀 텍스트 클래스 일괄 전환 */
+html.zalnet-light .text-zal-text,
+html.zalnet-light .text-slate-100, html.zalnet-light .text-slate-200,
+html.zalnet-light .text-gray-100, html.zalnet-light .text-gray-200,
+html.zalnet-light .text-white:not(.zalnet-app-icon-squircle):not(.zalnet-theme-opt):not([data-z-keep-fg="1"]) {
+  color: var(--z-ink) !important;
+}
+html.zalnet-light .text-zal-muted,
+html.zalnet-light .text-slate-300, html.zalnet-light .text-slate-400,
+html.zalnet-light .text-gray-400 {
+  color: var(--z-sec) !important;
+}
+html.zalnet-light .text-sky-400, html.zalnet-light .text-sky-300 { color: var(--z-accent-text) !important; }
+html.zalnet-light .text-rose-400 { color: #be123c !important; }
+html.zalnet-light .text-emerald-400 { color: #047857 !important; }
+html.zalnet-light .text-amber-400 { color: #b45309 !important; }
+
+/* 파일 카드 & 리스트 행 라이트모드 정밀 디자인 + 런처 호버 효과 */
+html.zalnet-light .file-card {
+  background-color: var(--z-surface) !important;
+  border-color: var(--z-border) !important;
+  border-top: 2px solid var(--cat-color, var(--z-accent)) !important;
+  color: var(--z-ink) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+html.zalnet-light .file-card:hover {
+  background-color: var(--z-surface-hover) !important;
+  border-color: var(--cat-color, var(--z-accent)) !important;
+  box-shadow: var(--z-card-shadow-hover), 0 0 0 1px var(--cat-color, var(--z-accent)) !important;
+}
+html.zalnet-light .file-card:hover .file-card-title { color: var(--z-accent-text) !important; }
+html.zalnet-light .file-card:hover .card-open-btn {
+  background-color: var(--z-subtle) !important;
+  border-color: var(--z-border) !important;
+  color: var(--z-ink) !important;
+}
+html.zalnet-light .file-card.is-selected {
+  background-color: rgba(var(--z-accent-rgb), 0.06) !important;
+  border-color: var(--cat-color, var(--z-accent)) !important;
+  box-shadow: 0 0 0 1.5px var(--cat-color, var(--z-accent)) !important;
+}
+html.zalnet-light .file-row {
+  background-color: var(--z-surface) !important;
+  border-bottom: 1px solid var(--z-border-light) !important;
+  color: var(--z-ink) !important;
+}
+html.zalnet-light .file-row:hover {
+  background-color: var(--z-subtle) !important;
+  border-left-color: var(--cat-color, var(--z-accent)) !important;
+}
+html.zalnet-light .file-row:hover .file-row-title { color: var(--z-accent-text) !important; }
+html.zalnet-light .file-row.is-selected {
+  background-color: rgba(var(--z-accent-rgb), 0.08) !important;
+  border-left-color: var(--cat-color, var(--z-accent)) !important;
+}
+
+/* 미리보기 패널·엑셀 테이블·코드 프리뷰·입력창 라이트모드 */
+html.zalnet-light #pvPath,
+html.zalnet-light #topFolderBadge {
+  background-color: var(--z-subtle) !important;
+  border-color: var(--z-border) !important;
+  color: var(--z-ink) !important;
+}
+html.zalnet-light #topFolderBadge { color: var(--z-accent-text) !important; }
+html.zalnet-light .code-preview-pre {
+  color: #1e293b !important;
+  background-color: var(--z-subtle) !important;
+}
+html.zalnet-light .excel-preview-table th {
+  background: var(--z-subtle) !important;
+  color: var(--z-ink) !important;
+  border-color: var(--z-border) !important;
+}
+html.zalnet-light .excel-preview-table td {
+  border-color: var(--z-border-light) !important;
+  color: var(--z-ink) !important;
+  background: var(--z-surface) !important;
+}
+html.zalnet-light .excel-preview-table tr:nth-child(even) td {
+  background: #f9f9f7 !important;
+}
+html.zalnet-light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html.zalnet-light select,
+html.zalnet-light textarea {
+  background-color: var(--z-surface) !important;
+  color: var(--z-ink) !important;
+  border-color: var(--z-border) !important;
+}
+html.zalnet-light input::placeholder,
+html.zalnet-light textarea::placeholder { color: var(--z-muted) !important; }
+html.zalnet-light option { background-color: #ffffff !important; color: #141414 !important; }
+
+/* 런타임 동적 보정 레이어 (모달·동적 생성 카드 등) */
+html.zalnet-light:not(.zalnet-light-probe) [data-z-ls="canvas"] { background-color: var(--z-canvas) !important; }
+html.zalnet-light:not(.zalnet-light-probe) [data-z-ls="surface"] { background-color: var(--z-surface) !important; }
+html.zalnet-light:not(.zalnet-light-probe) [data-z-ls="subtle"] { background-color: var(--z-subtle) !important; }
+html.zalnet-light:not(.zalnet-light-probe) [data-z-lt="ink"] { color: var(--z-ink) !important; }
+html.zalnet-light:not(.zalnet-light-probe) [data-z-lt="sec"] { color: var(--z-sec) !important; }
+html.zalnet-light:not(.zalnet-light-probe) [data-z-lb="1"] { border-color: var(--z-border) !important; }
+html.zalnet-light:not(.zalnet-light-probe) [data-z-keep-fg="1"],
+html.zalnet-light:not(.zalnet-light-probe) [data-z-keep-fg="1"] * { color: #ffffff !important; }
+</style>
+
+<style id="zalnet-dark-contrast-fix-css">
+/* ZALNET V4.6 — All-App Dark Mode Text Contrast & Chart Legibility Fix */
+
+/* 1. Tailwind -600 / 누락된 색상 계열 다크모드 고대비 보정 */
+html.zalnet-dark .text-slate-950, html.zalnet-dark .text-gray-950, html.zalnet-dark .text-zinc-950,
+html.zalnet-dark .text-neutral-950, html.zalnet-dark .text-stone-950, html.zalnet-dark .text-black { color: #f3f4f6 !important; }
+html.zalnet-dark .text-blue-600, html.zalnet-dark .text-sky-600, html.zalnet-dark .text-cyan-600 { color: #38bdf8 !important; }
+html.zalnet-dark .text-blue-700, html.zalnet-dark .text-blue-800, html.zalnet-dark .text-blue-900, html.zalnet-dark .text-blue-950,
+html.zalnet-dark .text-cyan-700, html.zalnet-dark .text-cyan-800, html.zalnet-dark .text-cyan-900 { color: #7dd3fc !important; }
+html.zalnet-dark .text-indigo-600 { color: #818cf8 !important; }
+html.zalnet-dark .text-indigo-700, html.zalnet-dark .text-indigo-800, html.zalnet-dark .text-indigo-900, html.zalnet-dark .text-indigo-950 { color: #a5b4fc !important; }
+html.zalnet-dark .text-violet-600, html.zalnet-dark .text-purple-600 { color: #a78bfa !important; }
+html.zalnet-dark .text-violet-700, html.zalnet-dark .text-violet-800, html.zalnet-dark .text-violet-900, html.zalnet-dark .text-violet-950,
+html.zalnet-dark .text-purple-700, html.zalnet-dark .text-purple-800, html.zalnet-dark .text-purple-900, html.zalnet-dark .text-purple-950 { color: #c4b5fd !important; }
+html.zalnet-dark .text-emerald-600, html.zalnet-dark .text-green-600, html.zalnet-dark .text-teal-600 { color: #34d399 !important; }
+html.zalnet-dark .text-emerald-700, html.zalnet-dark .text-emerald-800, html.zalnet-dark .text-emerald-900, html.zalnet-dark .text-emerald-950,
+html.zalnet-dark .text-green-700, html.zalnet-dark .text-green-800, html.zalnet-dark .text-green-900, html.zalnet-dark .text-green-950,
+html.zalnet-dark .text-teal-700, html.zalnet-dark .text-teal-800, html.zalnet-dark .text-teal-900, html.zalnet-dark .text-teal-950 { color: #6ee7b7 !important; }
+html.zalnet-dark .text-amber-600, html.zalnet-dark .text-yellow-600, html.zalnet-dark .text-orange-600 { color: #fbbf24 !important; }
+html.zalnet-dark .text-amber-700, html.zalnet-dark .text-amber-800, html.zalnet-dark .text-amber-900, html.zalnet-dark .text-amber-950,
+html.zalnet-dark .text-yellow-700, html.zalnet-dark .text-yellow-800, html.zalnet-dark .text-yellow-900,
+html.zalnet-dark .text-orange-700, html.zalnet-dark .text-orange-800, html.zalnet-dark .text-orange-900 { color: #fcd34d !important; }
+html.zalnet-dark .text-rose-600, html.zalnet-dark .text-red-600, html.zalnet-dark .text-pink-600,
+html.zalnet-dark .text-beurer-500, html.zalnet-dark .text-beurer-600, html.zalnet-dark .text-beurer-700 { color: #fb7185 !important; }
+html.zalnet-dark .text-rose-700, html.zalnet-dark .text-rose-800, html.zalnet-dark .text-rose-900, html.zalnet-dark .text-rose-950,
+html.zalnet-dark .text-red-700, html.zalnet-dark .text-red-800, html.zalnet-dark .text-red-900, html.zalnet-dark .text-red-950,
+html.zalnet-dark .text-pink-700, html.zalnet-dark .text-pink-800, html.zalnet-dark .text-pink-900 { color: #fda4af !important; }
+
+/* 컬러 솔리드 버튼 및 밝은 경고 버튼 텍스트 대비 보호 */
+html.zalnet-dark .bg-blue-600, html.zalnet-dark .bg-indigo-600, html.zalnet-dark .bg-violet-600,
+html.zalnet-dark .bg-emerald-600, html.zalnet-dark .bg-teal-600, html.zalnet-dark .bg-sky-600,
+html.zalnet-dark .bg-rose-600, html.zalnet-dark .bg-red-600, html.zalnet-dark .bg-naver-500 { color: #ffffff !important; }
+html.zalnet-dark .bg-amber-300, html.zalnet-dark .bg-amber-400, html.zalnet-dark .bg-amber-500,
+html.zalnet-dark .bg-yellow-300, html.zalnet-dark .bg-yellow-400 { color: #101114 !important; }
+html.zalnet-dark .bg-amber-300 *, html.zalnet-dark .bg-amber-400 *, html.zalnet-dark .bg-amber-500 *,
+html.zalnet-dark .bg-yellow-300 *, html.zalnet-dark .bg-yellow-400 * { color: #101114 !important; }
+
+/* 2. 런타임 대비 자동 보정 토큰 (색상 계열 유지) */
+html.zalnet-dark [data-z-cf="ink"] { color: #f3f4f6 !important; }
+html.zalnet-dark [data-z-cf="sec"] { color: #cbd5e1 !important; }
+html.zalnet-dark [data-z-cf="blue"] { color: #7dd3fc !important; }
+html.zalnet-dark [data-z-cf="indigo"] { color: #a5b4fc !important; }
+html.zalnet-dark [data-z-cf="violet"] { color: #c4b5fd !important; }
+html.zalnet-dark [data-z-cf="green"] { color: #6ee7b7 !important; }
+html.zalnet-dark [data-z-cf="amber"] { color: #fcd34d !important; }
+html.zalnet-dark [data-z-cf="rose"] { color: #fda4af !important; }
+html.zalnet-dark [data-z-cf="dark-on-light"] { color: #141414 !important; }
+html.zalnet-dark [data-z-cb="surface"] { background-color: #141518 !important; border-color: #2a2d33 !important; }
+html.zalnet-dark [data-z-cb="subtle"] { background-color: #202227 !important; border-color: #2a2d33 !important; }
+html.zalnet-dark [data-z-cb="tint"] { background-color: #1c2029 !important; border-color: rgba(255, 255, 255, 0.1) !important; }
+
+</style>
+
+<style id="zalnet-series-v5-css">
+/* ============================================================================
+   ZALNET SERIES V5.1 — 8개 앱 좌우 너비 1600px(매출분석기 기준) 완전 통일
+                        헤더 규격 통일 · 전 앱 호버 전용 브랜드 로고 URL 슬롯
+   ============================================================================ */
+
+/* 1. 8개 앱 공통 아이콘·앱 이름·버전 마크 크기 및 폰트 절대 통일 */
+.zalnet-branded-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  line-height: 1.2 !important;
+  overflow: visible !important;
+}
+.zalnet-app-icon-squircle {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+.zalnet-app-icon-squircle svg {
+  width: 20px !important;
+  height: 20px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+.zalnet-series-title-col {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+}
+.zalnet-series-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+.zalnet-series-eyebrow-cat {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  padding: 1.5px 5px !important;
+  border-radius: 4px !important;
+}
+.zalnet-series-name-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+  font-family: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+  color: var(--z-ink) !important;
+}
+.zalnet-title-accent-word {
+  font-family: inherit !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--z-accent-text) !important;
+}
+.zalnet-title-rest-word {
+  font-family: inherit !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--z-ink) !important;
+}
+
+/* 8개 앱 버전 마크 규격 완전 통일 */
+.zalnet-version-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 9px !important;
+  margin-left: 2px !important;
+  border-radius: 9999px !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  background: rgba(var(--z-accent-rgb), 0.13) !important;
+  background-image: none !important;
+  color: var(--z-accent-text) !important;
+  border: 1px solid rgba(var(--z-accent-rgb), 0.42) !important;
+  box-shadow: none !important;
+  animation: none !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease !important;
+}
+.zalnet-version-badge * {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+.zalnet-version-badge .v5-badge-dot { display: none !important; }
+button.zalnet-version-badge { cursor: pointer !important; }
+button.zalnet-version-badge:hover {
+  background: rgba(var(--z-accent-rgb), 0.22) !important;
+  border-color: rgba(var(--z-accent-rgb), 0.72) !important;
+  transform: translateY(-1px) !important;
+}
+
+[data-zalnet-zero-ml="1"] { margin-left: 0 !important; }
+#zalnet-legacy-logo-vault { display: none !important; }
+
+/* 2. 전 앱 좌측 빈 공간 브랜드 로고 URL 도크 (미입력 시 완전 투명 · 호버 시 노출) */
+.zalnet-side-logo-anchor {
+  position: relative !important;
+  overflow: visible !important;
+}
+.zalnet-side-logo-dock {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 118px !important;
+  height: 44px !important;
+  padding: 3px 8px !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  margin-right: 10px !important;
+  transition: opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+.zalnet-side-logo-dock.is-outer-left {
+  position: absolute !important;
+  right: calc(100% + 10px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  z-index: 45 !important;
+}
+
+/* URL 미등록: 평상시 완전 투명(아무것도 안 보임) -> 마우스 호버 시에만 노출 */
+.zalnet-side-logo-dock.is-empty {
+  opacity: 0 !important;
+  background: transparent !important;
+  border: 1px dashed transparent !important;
+  box-shadow: none !important;
+}
+.zalnet-side-logo-dock.is-empty:hover,
+.zalnet-side-logo-dock.is-empty:focus-within {
+  opacity: 1 !important;
+  background: var(--z-surface) !important;
+  border: 1px dashed rgba(var(--z-accent-rgb), 0.65) !important;
+  box-shadow: 0 6px 14px -6px rgba(var(--z-accent-rgb), 0.32) !important;
+}
+.zalnet-side-logo-dock.is-empty.is-outer-left:hover,
+.zalnet-side-logo-dock.is-empty.is-outer-left:focus-within {
+  transform: translateY(calc(-50% - 1px)) !important;
+}
+html.zalnet-dark .zalnet-side-logo-dock.is-empty:hover,
+html.zalnet-dark .zalnet-side-logo-dock.is-empty:focus-within {
+  background: var(--z-subtle) !important;
+  border-color: rgba(var(--z-accent-rgb), 0.72) !important;
+}
+
+/* URL 등록됨: 로고 이미지 상시 표시 */
+.zalnet-side-logo-dock.has-logo {
+  opacity: 1 !important;
+  background: var(--z-surface) !important;
+  border: 1px solid var(--z-border) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+}
+html.zalnet-dark .zalnet-side-logo-dock.has-logo {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+.zalnet-side-logo-dock.has-logo:hover {
+  border-color: rgba(var(--z-accent-rgb), 0.65) !important;
+  box-shadow: 0 6px 14px -6px rgba(var(--z-accent-rgb), 0.35) !important;
+}
+.zalnet-side-logo-dock.has-logo.is-outer-left:hover {
+  transform: translateY(calc(-50% - 1px)) !important;
+}
+
+#zalnet-side-logo-dock #zalnet-brand-logo-btn {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  padding: 2px 4px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+#zalnet-side-logo-dock #zalnet-brand-logo-img {
+  max-height: 28px !important;
+  max-width: 100px !important;
+  object-fit: contain !important;
+}
+#zalnet-brand-logo-btn .z-empty-prompt {
+  font-family: 'Inter', 'Pretendard', 'Malgun Gothic', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--z-accent-text) !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+#zalnet-brand-logo-btn .z-logo-hover {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.82) !important;
+  color: #ffffff !important;
+  font-family: 'Inter', 'Pretendard', 'Malgun Gothic', sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0 !important;
+  transition: opacity 0.16s ease !important;
+  border-radius: 7px !important;
+  pointer-events: none !important;
+}
+.zalnet-side-logo-dock.has-logo #zalnet-brand-logo-btn:hover .z-logo-hover { opacity: 1 !important; }
+.zalnet-side-logo-dock.is-empty #zalnet-brand-logo-btn .z-logo-hover { display: none !important; }
+
+@media (max-width: 959px) {
+  .zalnet-side-logo-dock.is-empty {
+    width: auto !important;
+    min-width: 72px !important;
+    height: 32px !important;
+  }
+}
+
+/* 통일 브랜드 로고 URL 모달 */
+.zalnet-logo-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100020 !important;
+  background: rgba(15, 23, 42, 0.56) !important;
+  backdrop-filter: blur(4px) !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+.zalnet-logo-modal-card {
+  width: min(440px, 100%) !important;
+  background: var(--z-surface) !important;
+  color: var(--z-ink) !important;
+  border: 1px solid var(--z-border) !important;
+  border-radius: 12px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  font-family: 'Inter', 'Pretendard', 'Malgun Gothic', sans-serif !important;
+}
+.zalnet-logo-modal-card button {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+</style>
+
+<style id="zalnet-series-v53-css">
+/* ============================================================================
+   ZALNET V5.3 — 문서관리(zalnet_1.html) 전체 UI 리뉴얼
+                 전체 폭 와이드 그라데이션 헤더·툴바 + 옵시디언/라이트 완벽 통일
+   ============================================================================ */
+:root, html.zalnet-light {
+  --z-hdr-glow: 0.135;
+  --z-canvas: #f5f5f3;
+  --z-surface: #ffffff;
+  --z-surface-hover: #fcfcfb;
+  --z-subtle: #eeeeea;
+  --z-border: #dadad5;
+  --z-border-light: #e8e8e3;
+  --z-ink: #141414;
+  --z-sec: #646460;
+  --z-muted: #92928d;
+}
+html.zalnet-dark {
+  --z-hdr-glow: 0.22;
+  --z-canvas: #0d0e10;
+  --z-surface: #141518;
+  --z-surface-hover: #1a1c20;
+  --z-subtle: #1c1e24;
+  --z-border: #262930;
+  --z-border-light: #1f2228;
+  --z-ink: #f3f4f6;
+  --z-sec: #9ca0a8;
+  --z-muted: #686d76;
+}
+
+body {
+  background-color: var(--z-canvas) !important;
+  color: var(--z-ink) !important;
+  padding: 0 !important;
+}
+
+/* 1. 상단 헤더 & 필터 툴바: 칸에 갇히지 않고 화면 전체 폭(100%)으로 확장 */
+body > header {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 60px !important;
+  background-color: var(--z-surface) !important;
+  background-image: radial-gradient(820px 260px at 10% 0%, rgba(var(--z-accent-rgb), var(--z-hdr-glow)), transparent 74%) !important;
+  border-top: 2.5px solid var(--z-accent) !important;
+  border-bottom: 1px solid var(--z-border-light) !important;
+  display: block !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+}
+html.zalnet-dark body > header {
+  background-color: #121316 !important;
+}
+
+body > section {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--z-surface) !important;
+  background-image: radial-gradient(760px 180px at 10% -60%, rgba(var(--z-accent-rgb), calc(var(--z-hdr-glow) * 0.55)), transparent 72%) !important;
+  border-bottom: 1px solid var(--z-border) !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+html.zalnet-dark body > section {
+  background-color: #121316 !important;
+}
+
+/* 내부 1600px 정렬 래퍼 (다른 7개 앱과 좌우 끝선·아이콘 위치 완벽 일치) */
+.zalnet-doc-header-inner,
+.zalnet-doc-toolbar-inner {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  box-sizing: border-box !important;
+}
+.zalnet-doc-header-inner {
+  min-height: 60px !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  overflow: visible !important;
+}
+.zalnet-doc-toolbar-inner {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+@media (min-width: 960px) {
+  .zalnet-doc-header-inner,
+  .zalnet-doc-toolbar-inner {
+    padding-left: 20px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* 메인 워크스페이스 영역 (1600px 정렬 + 카드형 2패널 여백) */
+.zalnet-doc-workspace {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 14px 16px 16px 16px !important;
+  box-sizing: border-box !important;
+  gap: 14px !important;
+  background: transparent !important;
+  min-height: 0 !important;
+}
+@media (min-width: 960px) {
+  .zalnet-doc-workspace {
+    padding-left: 20px !important;
+    padding-right: 24px !important;
+  }
+}
+.zalnet-doc-workspace > * {
+  border-radius: 12px !important;
+  border: 1px solid var(--z-border) !important;
+  background-color: var(--z-surface) !important;
+  overflow: hidden;
+}
+
+/* 2. 다크모드 옵시디언 팔레트 완전 통일 (기존 푸른기 도는 #0B0D10/#13171F 제거) */
+html.zalnet-dark .bg-\[\#0B0D10\],
+html.zalnet-dark [class*="bg-zal-bg"] { background-color: #0d0e10 !important; }
+html.zalnet-dark .bg-\[\#0E1116\],
+html.zalnet-dark .bg-\[\#11151C\],
+html.zalnet-dark .bg-\[\#13171F\],
+html.zalnet-dark .bg-zal-card,
+html.zalnet-dark [class*="bg-zal-panel"],
+html.zalnet-dark [class*="bg-zal-surface"] { background-color: #141518 !important; }
+html.zalnet-dark .bg-\[\#161B24\],
+html.zalnet-dark .bg-\[\#1A202C\],
+html.zalnet-dark .bg-\[\#1A2230\],
+html.zalnet-dark .bg-\[\#1B2434\],
+html.zalnet-dark .bg-\[\#1D2738\],
+html.zalnet-dark .bg-\[\#151B24\] { background-color: #1c1e24 !important; }
+html.zalnet-dark .border-zal-border,
+html.zalnet-dark .border-zal-borderLight,
+html.zalnet-dark [class*="border-zal-"] { border-color: #262930 !important; }
+
+/* 3. 컨트롤·필터 칩·퀵탭·입력창 ZALNET 시리즈 스타일 정돈 */
+#btnOpenSettingsModal,
+#btnCloseAllTabs {
+  height: 32px !important;
+  border-radius: 8px !important;
+  padding: 0 11px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--z-border) !important;
+}
+#btnOpenSettingsModal {
+  background-color: var(--z-subtle) !important;
+  color: var(--z-ink) !important;
+}
+#btnOpenSettingsModal:hover {
+  border-color: rgba(var(--z-accent-rgb), 0.58) !important;
+  background-color: var(--z-surface-hover) !important;
+}
+#topFolderBadge {
+  background-color: rgba(var(--z-accent-rgb), 0.16) !important;
+  color: var(--z-accent-text) !important;
+  border-radius: 9999px !important;
+  padding: 1px 6px !important;
+  font-weight: 800 !important;
+}
+#dateFilter, #sortSelect, #searchInput {
+  height: 34px !important;
+  border-radius: 8px !important;
+  background-color: var(--z-subtle) !important;
+  border: 1px solid var(--z-border) !important;
+  color: var(--z-ink) !important;
+  font-size: 12px !important;
+}
+html.zalnet-light #dateFilter,
+html.zalnet-light #sortSelect,
+html.zalnet-light #searchInput {
+  background-color: var(--z-surface) !important;
+}
+#btnViewGrid, #btnViewList {
+  height: 34px !important;
+}
+
+/* 카테고리 필터 칩 정돈 */
+#categoryFilterGroup button {
+  height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+#categoryFilterGroup button:hover {
+  border-color: rgba(var(--z-accent-rgb), 0.52) !important;
+  transform: translateY(-1px);
+}
+
+/* 파일 카드 & 리스트 행 (다크/라이트 공용 시리즈 카드 디자인) */
+.file-card {
+  border-radius: 10px !important;
+  border: 1px solid var(--z-border) !important;
+  border-top: 2.5px solid var(--cat-color, var(--z-accent)) !important;
+  background-color: var(--z-surface) !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+html.zalnet-dark .file-card {
+  background-color: #16181d !important;
+}
+.file-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--cat-color, var(--z-accent)) !important;
+  box-shadow: var(--z-card-shadow-hover), 0 0 0 1px var(--cat-color, var(--z-accent)) !important;
+}
+html.zalnet-dark .file-card:hover {
+  background-color: #1b1e25 !important;
+}
+.file-card.is-selected {
+  border-color: var(--cat-color, var(--z-accent)) !important;
+  box-shadow: 0 0 0 1.5px var(--cat-color, var(--z-accent)) !important;
+}
+html.zalnet-dark .file-card.is-selected {
+  background-color: rgba(var(--z-accent-rgb), 0.12) !important;
+}
+.file-row {
+  border-radius: 8px !important;
+  border-left: 3px solid transparent !important;
+  border-bottom: 1px solid var(--z-border-light) !important;
+}
+html.zalnet-dark .file-row:hover {
+  background-color: #1b1e25 !important;
+  border-left-color: var(--cat-color, var(--z-accent)) !important;
+}
+html.zalnet-dark .file-row.is-selected {
+  background-color: rgba(var(--z-accent-rgb), 0.14) !important;
+  border-left-color: var(--cat-color, var(--z-accent)) !important;
+}
+
+/* 미리보기 경로 박스 및 엑셀 프리뷰 다크 톤 통일 */
+html.zalnet-dark #pvPath {
+  background-color: #181a1f !important;
+  border-color: #2a2d33 !important;
+  color: #cbd5e1 !important;
+}
+html.zalnet-dark .excel-preview-table th {
+  background-color: #1a1c22 !important;
+  color: #e2e8f0 !important;
+  border-color: #2a2d33 !important;
+}
+html.zalnet-dark .excel-preview-table td {
+  border-color: #21242b !important;
+  color: #e5e7eb !important;
+}
+html.zalnet-dark .excel-preview-table tr:nth-child(even) td {
+  background-color: #17191f !important;
+}
+
+/* 설정 모달 및 다이얼로그 */
+html.zalnet-dark [id*="Modal"] > div,
+html.zalnet-dark [id*="modal"] > div {
+  background-color: #141518 !important;
+  border-color: #2a2d33 !important;
+}
+
+/* 테마 스위치 높이 정렬 */
+body > header .zalnet-theme-switch {
+  height: 32px !important;
+  padding: 3px !important;
+}
+body > header .zalnet-theme-switch button.zalnet-theme-opt {
+  height: 24px !important;
+}
+</style>
+
+<style id="zalnet-doc-toolbar-v55-css">
+/* ZALNET V5.5 — 문서관리 2단 커맨드 바 레이아웃 & 칩/컨트롤 정밀 스타일 */
+
+body > section {
+  background-color: var(--z-surface) !important;
+  border-bottom: 1px solid var(--z-border) !important;
+}
+html.zalnet-dark body > section {
+  background-color: #101216 !important;
+  background-image: radial-gradient(760px 180px at 10% -70%, rgba(var(--z-accent-rgb), 0.10), transparent 72%) !important;
+  border-bottom-color: #23262e !important;
+}
+
+.zalnet-doc-toolbar-inner {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  gap: 8px !important;
+}
+
+/* 2단 좌우 정렬 행 */
+#zalnet-doc-row-1,
+#zalnet-doc-row-2 {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 14px !important;
+  flex-wrap: wrap !important;
+}
+
+.zalnet-doc-row-left {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+.zalnet-doc-row-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+}
+
+/* 1단 좌측: 카테고리 필터 칩 (높이 32px, radius 8px) */
+#zalnet-doc-row-1 #categoryFilterGroup {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+#zalnet-doc-row-1 #categoryFilterGroup button {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  font-family: 'JetBrains Mono', 'Inter', 'Pretendard', 'Malgun Gothic', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease !important;
+}
+
+/* 다크모드 칩 대비 (활성: 솔리드 화이트 / 비활성: 딥 차콜) */
+html.zalnet-dark #zalnet-doc-row-1 #categoryFilterGroup button:not(.bg-white):not([class*="bg-slate-100"]) {
+  background-color: #16181e !important;
+  border: 1px solid #292d36 !important;
+  color: #cbd5e1 !important;
+}
+html.zalnet-dark #zalnet-doc-row-1 #categoryFilterGroup button:not(.bg-white):not([class*="bg-slate-100"]):hover {
+  background-color: #1d2028 !important;
+  border-color: #3f4654 !important;
+  color: #ffffff !important;
+}
+html.zalnet-dark #zalnet-doc-row-1 #categoryFilterGroup button.bg-white,
+html.zalnet-dark #zalnet-doc-row-1 #categoryFilterGroup button[class*="bg-white"] {
+  background-color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  color: #0d0e10 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+html.zalnet-dark #zalnet-doc-row-1 #categoryFilterGroup button.bg-white *,
+html.zalnet-dark #zalnet-doc-row-1 #categoryFilterGroup button[class*="bg-white"] * {
+  color: #0d0e10 !important;
+}
+
+/* 라이트모드 칩 대비 (활성: 솔리드 블랙 / 비활성: 화이트) */
+html.zalnet-light #zalnet-doc-row-1 #categoryFilterGroup button:not(.bg-white):not([class*="bg-white"]) {
+  background-color: #ffffff !important;
+  border: 1px solid #dadad5 !important;
+  color: #374151 !important;
+}
+html.zalnet-light #zalnet-doc-row-1 #categoryFilterGroup button:not(.bg-white):not([class*="bg-white"]):hover {
+  background-color: #f4f4f0 !important;
+  border-color: rgba(var(--z-accent-rgb), 0.55) !important;
+  color: #141414 !important;
+}
+html.zalnet-light #zalnet-doc-row-1 #categoryFilterGroup button.bg-white,
+html.zalnet-light #zalnet-doc-row-1 #categoryFilterGroup button[class*="bg-white"] {
+  background-color: #141414 !important;
+  border: 1px solid #141414 !important;
+  color: #ffffff !important;
+}
+html.zalnet-light #zalnet-doc-row-1 #categoryFilterGroup button.bg-white *,
+html.zalnet-light #zalnet-doc-row-1 #categoryFilterGroup button[class*="bg-white"] * {
+  color: #ffffff !important;
+}
+
+/* 1단 우측: SOURCE / SHOWING 상태 텍스트 */
+#zalnet-doc-source-slot {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+html.zalnet-dark #zalnet-doc-source-slot { color: #94a3b8 !important; }
+html.zalnet-dark #zalnet-doc-source-slot .text-sky-400,
+html.zalnet-dark #zalnet-doc-source-slot .text-cyan-400,
+html.zalnet-dark #zalnet-doc-source-slot [id*="source"],
+html.zalnet-dark #zalnet-doc-source-slot [id*="Source"] { color: #38bdf8 !important; }
+html.zalnet-light #zalnet-doc-source-slot { color: #646460 !important; }
+html.zalnet-light #zalnet-doc-source-slot .text-sky-400,
+html.zalnet-light #zalnet-doc-source-slot .text-cyan-400,
+html.zalnet-light #zalnet-doc-source-slot [id*="source"],
+html.zalnet-light #zalnet-doc-source-slot [id*="Source"] { color: #0284c7 !important; }
+
+/* 2단 좌측: 기간 · 정렬 · 검색 · 그리드/리스트 전환 (높이 34px 통일) */
+#zalnet-doc-controls-slot {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+#zalnet-doc-controls-slot #dateFilter,
+#zalnet-doc-controls-slot #sortSelect,
+#zalnet-doc-controls-slot #searchInput {
+  height: 34px !important;
+  min-height: 34px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  box-sizing: border-box !important;
+}
+html.zalnet-dark #zalnet-doc-controls-slot #dateFilter,
+html.zalnet-dark #zalnet-doc-controls-slot #sortSelect,
+html.zalnet-dark #zalnet-doc-controls-slot #searchInput {
+  background-color: #16181e !important;
+  border: 1px solid #292d36 !important;
+  color: #f3f4f6 !important;
+}
+#zalnet-doc-controls-slot .relative {
+  width: 268px !important;
+  max-width: 100% !important;
+}
+#zalnet-doc-controls-slot div:has(> #btnViewGrid) {
+  height: 34px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--z-border) !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: stretch !important;
+}
+#zalnet-doc-controls-slot #btnViewGrid,
+#zalnet-doc-controls-slot #btnViewList {
+  height: 100% !important;
+  min-height: 32px !important;
+  padding: 0 11px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+html.zalnet-dark #zalnet-doc-controls-slot #btnViewGrid.bg-white,
+html.zalnet-dark #zalnet-doc-controls-slot #btnViewList.bg-white {
+  background-color: #ffffff !important;
+  color: #0d0e10 !important;
+}
+html.zalnet-dark #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white),
+html.zalnet-dark #zalnet-doc-controls-slot #btnViewList:not(.bg-white) {
+  background-color: #16181e !important;
+  color: #9ca0a8 !important;
+}
+html.zalnet-light #zalnet-doc-controls-slot #btnViewGrid.bg-white,
+html.zalnet-light #zalnet-doc-controls-slot #btnViewList.bg-white {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+html.zalnet-light #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white),
+html.zalnet-light #zalnet-doc-controls-slot #btnViewList:not(.bg-white) {
+  background-color: #ffffff !important;
+  color: #646460 !important;
+}
+
+/* 2단 우측: LINKED DIRS + 경로 관리 버튼 */
+#zalnet-doc-linked-slot {
+  font-family: 'JetBrains Mono', 'Pretendard', 'Malgun Gothic', sans-serif !important;
+  font-size: 11.5px !important;
+  color: var(--z-sec) !important;
+}
+#zalnet-doc-linked-slot #linkedDirsSummary {
+  color: var(--z-ink) !important;
+  font-weight: 600 !important;
+}
+#zalnet-doc-linked-slot button {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', 'Pretendard', 'Malgun Gothic', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--z-border) !important;
+  background-color: var(--z-subtle) !important;
+  color: var(--z-ink) !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+#zalnet-doc-linked-slot button:hover {
+  border-color: rgba(var(--z-accent-rgb), 0.6) !important;
+  background-color: var(--z-surface-hover) !important;
+}
+html.zalnet-dark #zalnet-doc-linked-slot button {
+  background-color: #181b22 !important;
+  border-color: #2d323d !important;
+  color: #e2e8f0 !important;
+}
+html.zalnet-dark #zalnet-doc-linked-slot button:hover {
+  background-color: #222630 !important;
+  border-color: rgba(var(--z-accent-rgb), 0.65) !important;
+}
+
+.zalnet-doc-empty-bar-hidden {
+  display: none !important;
+}
+</style>
+
+<style id="zalnet-doc-workspace-v56-css">
+/* ============================================================================
+   ZALNET V5.6 — 문서관리 하단 파일 카드·리스트 & 우측 미리보기 패널 정밀 보정
+   ============================================================================ */
+
+/* 1. 메인 2단 워크스페이스 패널 프레임 통일 */
+.zalnet-doc-workspace {
+  gap: 14px !important;
+  padding-top: 14px !important;
+  padding-bottom: 16px !important;
+}
+.zalnet-doc-workspace > * {
+  border-radius: 12px !important;
+  border: 1px solid var(--z-border) !important;
+  background-color: var(--z-surface) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+html.zalnet-dark .zalnet-doc-workspace > * {
+  background-color: #131519 !important;
+  border-color: #252830 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* 2. 좌측 파일 카드 그리드 & 리스트 영역 여백·간격 */
+.zalnet-doc-workspace > :first-child {
+  padding: 14px 16px !important;
+}
+.zalnet-doc-workspace .grid {
+  gap: 12px !important;
+}
+
+/* 파일 카드 정밀 규격 */
+.file-card {
+  padding: 14px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--z-border) !important;
+  border-top: 2.5px solid var(--cat-color, var(--z-accent)) !important;
+  gap: 8px !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.18s ease,
+              background-color 0.18s ease,
+              box-shadow 0.18s ease !important;
+}
+html.zalnet-dark .file-card {
+  background-color: #17191f !important;
+  border-color: #262a33 !important;
+}
+html.zalnet-light .file-card {
+  background-color: #ffffff !important;
+  border-color: #e2e2dc !important;
+}
+.file-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--cat-color, var(--z-accent)) !important;
+}
+.file-card-title {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.015em !important;
+}
+.file-card .card-open-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--z-border) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+html.zalnet-dark .file-card .card-open-btn {
+  background-color: #1e2129 !important;
+  border-color: #2e333e !important;
+  color: #e2e8f0 !important;
+}
+html.zalnet-dark .file-card .card-open-btn:hover {
+  background-color: #272b36 !important;
+  border-color: rgba(var(--z-accent-rgb), 0.6) !important;
+  color: #ffffff !important;
+}
+html.zalnet-light .file-card .card-open-btn {
+  background-color: #f5f5f2 !important;
+  border-color: #dadad5 !important;
+  color: #141414 !important;
+}
+html.zalnet-light .file-card .card-open-btn:hover {
+  background-color: #eaeae5 !important;
+  border-color: rgba(var(--z-accent-rgb), 0.55) !important;
+}
+
+/* 파일 리스트 행 정밀 규격 */
+.file-row {
+  padding: 9px 12px !important;
+  margin-bottom: 4px !important;
+  border-radius: 8px !important;
+  border-left: 3px solid transparent !important;
+}
+.file-row-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* 3. 우측 미리보기 패널 레이아웃·여백·타이포그래피 */
+.zalnet-doc-workspace > :last-child:not(:first-child) {
+  padding: 16px 18px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#pvTitle {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--z-ink) !important;
+}
+#pvPath {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--z-border) !important;
+  transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+#pvPath:hover {
+  border-color: rgba(var(--z-accent-rgb), 0.58) !important;
+}
+html.zalnet-dark #pvPath {
+  background-color: #17191f !important;
+  border-color: #282c36 !important;
+  color: #cbd5e1 !important;
+}
+html.zalnet-light #pvPath {
+  background-color: #f6f6f3 !important;
+  border-color: #dadad5 !important;
+  color: #374151 !important;
+}
+
+/* 미리보기 패널 액션 버튼 통일 (열기 · 폴더 열기 · 경로 복사 · 핀 · 삭제) */
+.zalnet-doc-workspace > :last-child:not(:first-child) button {
+  min-height: 32px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+}
+.zalnet-doc-workspace > :last-child:not(:first-child) button:hover {
+  transform: translateY(-1px);
+}
+
+/* 코드·엑셀 미리보기 프레임 정돈 */
+.code-preview-pre {
+  padding: 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--z-border) !important;
+  font-size: 11.5px !important;
+  line-height: 1.6 !important;
+}
+html.zalnet-dark .code-preview-pre {
+  background-color: #101216 !important;
+  border-color: #252830 !important;
+  color: #e2e8f0 !important;
+}
+.excel-preview-table {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+.excel-preview-table th,
+.excel-preview-table td {
+  padding: 6px 9px !important;
+}
+</style>
+
+
+
+<style id="zalnet-series-v57-css">
+/* ZALNET V5.8 — 문서관리 헤더 + 2단 툴바 통합 로즈 레드 그라데이션 확장 */
+html body #zalnet-doc-header-shell {
+  width: 100% !important;
+  flex-shrink: 0 !important;
+  background-color: #ffffff !important;
+  background-image: radial-gradient(1080px 420px at 14% 0%, rgba(244, 63, 94, 0.16), transparent 76%) !important;
+  border-top: 2.5px solid var(--z-accent) !important;
+  border-bottom: 1px solid var(--z-border) !important;
+  overflow: visible !important;
+}
+html.zalnet-dark body #zalnet-doc-header-shell {
+  background-color: #111317 !important;
+  background-image: radial-gradient(1080px 420px at 14% 0%, rgba(244, 63, 94, 0.26), transparent 76%) !important;
+  border-bottom-color: #252830 !important;
+}
+html body #zalnet-doc-header-shell > header,
+html body #zalnet-doc-header-shell > section,
+html.zalnet-dark body #zalnet-doc-header-shell > header,
+html.zalnet-dark body #zalnet-doc-header-shell > section,
+html.zalnet-light body #zalnet-doc-header-shell > header,
+html.zalnet-light body #zalnet-doc-header-shell > section {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html body #zalnet-doc-header-shell > section .zalnet-doc-toolbar-inner {
+  border-top: 1px solid rgba(20, 20, 20, 0.08) !important;
+}
+html.zalnet-dark body #zalnet-doc-header-shell > section .zalnet-doc-toolbar-inner {
+  border-top-color: rgba(255, 255, 255, 0.07) !important;
+}
+</style>
+
+
+
+<style id="zalnet-series-v59-css">
+/* ZALNET V5.11 — 문서관리 1600px 제한 완전 해제 (가로 100% 전체 확장) */
+html,
+body {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 상단 통합 헤더 셸: 좌우 100% 풀폭 + 로즈 레드 와이드 그라데이션 */
+html body #zalnet-doc-header-shell {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #ffffff !important;
+  background-image:
+    radial-gradient(115% 380px at 14% 0%, rgba(244, 63, 94, 0.16), transparent 78%),
+    linear-gradient(90deg, rgba(244, 63, 94, 0.08) 0%, rgba(244, 63, 94, 0.03) 55%, transparent 100%) !important;
+}
+html.zalnet-dark body #zalnet-doc-header-shell {
+  background-color: #111317 !important;
+  background-image:
+    radial-gradient(115% 380px at 14% 0%, rgba(244, 63, 94, 0.26), transparent 78%),
+    linear-gradient(90deg, rgba(244, 63, 94, 0.14) 0%, rgba(244, 63, 94, 0.05) 55%, transparent 100%) !important;
+}
+
+/* 헤더·툴바·메인 워크스페이스 및 내부 비모달 컨테이너 max-width 제한 전면 해제 */
+html body #zalnet-doc-header-shell > header,
+html body #zalnet-doc-header-shell > section,
+html body #zalnet-doc-header-shell .zalnet-doc-header-inner,
+html body #zalnet-doc-header-shell .zalnet-doc-toolbar-inner,
+html body .zalnet-doc-workspace,
+html body > header,
+html body > section,
+html body > main,
+html body > div:not(.fixed):not([id*="modal" i]):not([class*="modal" i]):not([role="dialog"]):not(#zalnet-legacy-logo-vault) {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 툴바·파일 목록·미리보기 영역은 좌우 20px 여백만 두고 모니터 끝까지 꽉 채움 */
+html body #zalnet-doc-header-shell .zalnet-doc-toolbar-inner {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+html body .zalnet-doc-workspace {
+  padding: 14px 20px 16px 20px !important;
+}
+html body #zalnet-doc-header-shell .zalnet-doc-header-inner {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+/* 데스크톱: 좌측 호버 브랜드 로고 슬롯(118px) 공간만 상단 헤더에 유지 */
+@media (min-width: 960px) {
+  html body #zalnet-doc-header-shell .zalnet-doc-header-inner {
+    padding-left: 140px !important;
+    padding-right: 20px !important;
+  }
+}
+</style>
+
+<style id="zalnet-series-v512-css">
+/* ============================================================================
+   ZALNET V5.12 — 8개 앱 브랜드 로고 투명 배경 · 텍스트 중복 제거 · 왼쪽 여백 정중앙 정렬
+   ============================================================================ */
+
+/* 1. 로고 등록 상태: 흰 배경·테두리·그림자 완전 제거 (투명 PNG 그대로 노출) */
+html body #zalnet-side-logo-dock.has-logo,
+html.zalnet-dark body #zalnet-side-logo-dock.has-logo,
+html.zalnet-light body #zalnet-side-logo-dock.has-logo {
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body #zalnet-side-logo-dock.has-logo:hover,
+html.zalnet-dark body #zalnet-side-logo-dock.has-logo:hover,
+html.zalnet-light body #zalnet-side-logo-dock.has-logo:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 2. 로고 등록 시 '+ 로고 URL' 텍스트 완전 숨김 / 미등록 시 이미지 완전 숨김 */
+html body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-prompt,
+html body #zalnet-side-logo-dock.has-logo .z-empty-prompt {
+  display: none !important;
+}
+html body #zalnet-side-logo-dock.is-empty #zalnet-brand-logo-img {
+  display: none !important;
+}
+html body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 36px !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+
+/* 도크 버튼 여백 제거 및 정중앙 정렬 */
+html body #zalnet-side-logo-dock #zalnet-brand-logo-btn {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+/* 로고 등록 상태 호버 시에만 깔끔한 변경 캡슐 표시 */
+html body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-btn .z-logo-hover {
+  inset: 4px 8px !important;
+  border-radius: 8px !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+  backdrop-filter: blur(4px) !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* 3. 데스크톱: 화면 왼쪽 끝 ~ 앱 아이콘 사이 여백의 가로·세로 정중앙 배치 */
+@media (min-width: 960px) {
+  html body #zalnet-side-logo-dock.is-outer-left {
+    position: absolute !important;
+    right: auto !important;
+    left: var(--z-logo-left, -128px) !important;
+    top: var(--z-logo-top, 50%) !important;
+    width: var(--z-logo-w, 124px) !important;
+    height: 44px !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    z-index: 45 !important;
+  }
+  html body #zalnet-side-logo-dock.is-outer-left.has-logo:hover,
+  html body #zalnet-side-logo-dock.is-outer-left.is-empty:hover,
+  html body #zalnet-side-logo-dock.is-outer-left.is-empty:focus-within {
+    transform: translateY(-50%) !important;
+  }
+}
+</style>
+
+<style id="zalnet-series-v515-css">
+/* ZALNET V5.15 — 8개 앱 브랜드 로고 사이즈 20% 축소 (가로·세로 비율 및 중앙 정렬 유지) */
+html body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-img,
+html.zalnet-light body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-img,
+html.zalnet-dark body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-img {
+  max-height: 29px !important;
+  max-width: min(80%, 108px) !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+html body #zalnet-side-logo-dock.has-logo #zalnet-brand-logo-btn .z-logo-hover {
+  inset: 6px 12px !important;
+  font-size: 10.5px !important;
+}
+</style>
+
+<style id="zalnet-series-v516-css">
+/* ============================================================================
+   ZALNET V5.16 — 문서관리 그라데이션 범위 타 앱 통일 & 라이트모드 배열 버튼 가독성 보정
+   ============================================================================ */
+
+/* 1. 헤더 시그니처 그라데이션 범위를 다른 앱들과 동일한 820px 고정 반경으로 축소 */
+html body #zalnet-doc-header-shell,
+html.zalnet-light body #zalnet-doc-header-shell {
+  background-color: #ffffff !important;
+  background-image: radial-gradient(820px 280px at 10% 0%, rgba(244, 63, 94, 0.14), transparent 72%) !important;
+}
+html.zalnet-dark body #zalnet-doc-header-shell {
+  background-color: #111317 !important;
+  background-image: radial-gradient(820px 280px at 10% 0%, rgba(244, 63, 94, 0.23), transparent 72%) !important;
+}
+
+/* 2. 배열 버튼(#btnViewGrid, #btnViewList) 레이아웃 및 라이트/다크 내부 텍스트·아이콘 대비 보정 */
+html body #zalnet-doc-controls-slot #btnViewGrid,
+html body #zalnet-doc-controls-slot #btnViewList,
+html body #btnViewGrid,
+html body #btnViewList {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+}
+html body #btnViewGrid span,
+html body #btnViewList span {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 라이트모드: 활성 버튼(#141414 배경 + 순백 텍스트/아이콘) */
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid.bg-white,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid[class*="bg-white"],
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList.bg-white,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList[class*="bg-white"],
+html.zalnet-light body #btnViewGrid.bg-white,
+html.zalnet-light body #btnViewGrid[class*="bg-white"],
+html.zalnet-light body #btnViewList.bg-white,
+html.zalnet-light body #btnViewList[class*="bg-white"] {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid.bg-white *,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid[class*="bg-white"] *,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList.bg-white *,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList[class*="bg-white"] *,
+html.zalnet-light body #btnViewGrid.bg-white *,
+html.zalnet-light body #btnViewGrid[class*="bg-white"] *,
+html.zalnet-light body #btnViewList.bg-white *,
+html.zalnet-light body #btnViewList[class*="bg-white"] * {
+  color: #ffffff !important;
+}
+
+/* 라이트모드: 비활성 버튼(흰 배경 + 진회색 텍스트/아이콘) */
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white):not([class*="bg-white"]),
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList:not(.bg-white):not([class*="bg-white"]),
+html.zalnet-light body #btnViewGrid:not(.bg-white):not([class*="bg-white"]),
+html.zalnet-light body #btnViewList:not(.bg-white):not([class*="bg-white"]) {
+  background-color: #ffffff !important;
+  color: #374151 !important;
+}
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white):not([class*="bg-white"]) *,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList:not(.bg-white):not([class*="bg-white"]) *,
+html.zalnet-light body #btnViewGrid:not(.bg-white):not([class*="bg-white"]) *,
+html.zalnet-light body #btnViewList:not(.bg-white):not([class*="bg-white"]) * {
+  color: #374151 !important;
+}
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white):not([class*="bg-white"]):hover,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList:not(.bg-white):not([class*="bg-white"]):hover {
+  background-color: #f4f4f0 !important;
+  color: #141414 !important;
+}
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white):not([class*="bg-white"]):hover *,
+html.zalnet-light body #zalnet-doc-controls-slot #btnViewList:not(.bg-white):not([class*="bg-white"]):hover * {
+  color: #141414 !important;
+}
+
+/* 다크모드: 활성(#ffffff 배경 + 블랙 텍스트) / 비활성(#16181e 배경 + 밝은 회색 텍스트) 유지 */
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewGrid.bg-white,
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewGrid[class*="bg-white"],
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewList.bg-white,
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewList[class*="bg-white"],
+html.zalnet-dark body #btnViewGrid.bg-white,
+html.zalnet-dark body #btnViewGrid[class*="bg-white"],
+html.zalnet-dark body #btnViewList.bg-white,
+html.zalnet-dark body #btnViewList[class*="bg-white"] {
+  background-color: #ffffff !important;
+  color: #0d0e10 !important;
+}
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewGrid.bg-white *,
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewGrid[class*="bg-white"] *,
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewList.bg-white *,
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewList[class*="bg-white"] *,
+html.zalnet-dark body #btnViewGrid.bg-white *,
+html.zalnet-dark body #btnViewGrid[class*="bg-white"] *,
+html.zalnet-dark body #btnViewList.bg-white *,
+html.zalnet-dark body #btnViewList[class*="bg-white"] * {
+  color: #0d0e10 !important;
+}
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white):not([class*="bg-white"]),
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewList:not(.bg-white):not([class*="bg-white"]),
+html.zalnet-dark body #btnViewGrid:not(.bg-white):not([class*="bg-white"]),
+html.zalnet-dark body #btnViewList:not(.bg-white):not([class*="bg-white"]) {
+  background-color: #16181e !important;
+  color: #9ca0a8 !important;
+}
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewGrid:not(.bg-white):not([class*="bg-white"]) *,
+html.zalnet-dark body #zalnet-doc-controls-slot #btnViewList:not(.bg-white):not([class*="bg-white"]) *,
+html.zalnet-dark body #btnViewGrid:not(.bg-white):not([class*="bg-white"]) *,
+html.zalnet-dark body #btnViewList:not(.bg-white):not([class*="bg-white"]) * {
+  color: #9ca0a8 !important;
+}
+</style>
 </head>
 <body class="h-screen flex flex-col">
 
@@ -2613,5 +4340,1316 @@
      }
   =============================================================================
   -->
+
+<script id="zalnet-unified-theme-js">
+(function() {
+  const APP_ID = 'folder';
+  const PREF_KEY = 'zalnet_app_theme_pref';
+  const DEFAULT_ACCENT = '#f43f5e';
+  const DEFAULT_ACCENT_RGB = '244, 63, 94';
+  const DEFAULT_ICON_BG = 'linear-gradient(135deg, #fb7185 0%, #e11d48 100%)';
+  const DEFAULT_LIGHT_TEXT = '#be123c';
+  const DEFAULT_DARK_TEXT = '#fb7185';
+  const APP_SVG_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" fill="rgba(255,255,255,0.22)"/><line x1="9" y1="14" x2="15" y2="14"/></svg>';
+
+  const PALETTE_BY_HEX = {
+    '#f97316': { iconBg: 'linear-gradient(135deg, #fb923c 0%, #ea580c 100%)', lightText: '#c2410c', darkText: '#fb923c' },
+    '#0ea5e9': { iconBg: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)', lightText: '#0369a1', darkText: '#38bdf8' },
+    '#8b5cf6': { iconBg: 'linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%)', lightText: '#6d28d9', darkText: '#a78bfa' },
+    '#10b981': { iconBg: 'linear-gradient(135deg, #34d399 0%, #059669 100%)', lightText: '#047857', darkText: '#34d399' },
+    '#f59e0b': { iconBg: 'linear-gradient(135deg, #fbbf24 0%, #d97706 100%)', lightText: '#b45309', darkText: '#fbbf24' },
+    '#14b8a6': { iconBg: 'linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%)', lightText: '#0f766e', darkText: '#2dd4bf' },
+    '#6366f1': { iconBg: 'linear-gradient(135deg, #818cf8 0%, #4f46e5 100%)', lightText: '#4338ca', darkText: '#818cf8' },
+    '#f43f5e': { iconBg: 'linear-gradient(135deg, #fb7185 0%, #e11d48 100%)', lightText: '#be123c', darkText: '#fb7185' },
+    '#64748b': { iconBg: 'linear-gradient(135deg, #64748b 0%, #334155 100%)', lightText: '#334155', darkText: '#94a3b8' }
+  };
+
+  let launcherTheme = null;
+  let scanTimer = null;
+
+  function getSystemTheme() {
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function getSavedPref() {
+    try {
+      const v = window.localStorage.getItem(PREF_KEY);
+      return (v === 'light' || v === 'dark' || v === 'sync') ? v : 'sync';
+    } catch (_) { return 'sync'; }
+  }
+  function applyAccentVars(payload) {
+    const root = document.documentElement;
+    const accent = (payload && payload.accent) || DEFAULT_ACCENT;
+    const rgb = (payload && payload.accentRgb) || DEFAULT_ACCENT_RGB;
+    const matched = PALETTE_BY_HEX[String(accent).toLowerCase()];
+    const iconBg = (payload && payload.iconBg) || (matched && matched.iconBg) || DEFAULT_ICON_BG;
+    const lightText = (payload && payload.accentTextLight) || (matched && matched.lightText) || DEFAULT_LIGHT_TEXT;
+    const darkText = (payload && payload.accentTextDark) || (matched && matched.darkText) || DEFAULT_DARK_TEXT;
+    root.style.setProperty('--z-accent', accent);
+    root.style.setProperty('--z-accent-rgb', rgb);
+    root.style.setProperty('--z-icon-bg', iconBg);
+    root.style.setProperty('--z-accent-text-light', lightText);
+    root.style.setProperty('--z-accent-text-dark', darkText);
+    root.style.setProperty('--z-accent-text', root.classList.contains('zalnet-dark') ? darkText : lightText);
+  }
+  function syncToggleUI(pref) {
+    document.querySelectorAll('.zalnet-theme-opt').forEach((btn) => {
+      const active = btn.getAttribute('data-theme-pref') === pref;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  function parseRgba(str) {
+    const m = String(str || '').match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+  }
+
+  function scanForLightMode() {
+    const root = document.documentElement;
+    if (!document.body || !root.classList.contains('zalnet-light')) return;
+    root.classList.add('zalnet-light-probe');
+    try {
+      const skip = new Set(['SCRIPT','STYLE','LINK','META','SVG','PATH','LINE','CIRCLE','RECT','POLYLINE','POLYGON','IMG','CANVAS']);
+      const nodes = document.querySelectorAll('body *');
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (skip.has(el.tagName)) continue;
+        if (el.closest('.zalnet-theme-switch, .zalnet-app-icon-squircle')) continue;
+        const cs = window.getComputedStyle(el);
+        const bg = parseRgba(cs.backgroundColor);
+        if (bg && bg.a >= 0.4) {
+          const sat = Math.max(bg.r, bg.g, bg.b) - Math.min(bg.r, bg.g, bg.b);
+          const lum = 0.299 * bg.r + 0.587 * bg.g + 0.114 * bg.b;
+          if (sat <= 45 && lum < 110) {
+            el.setAttribute('data-z-ls', lum < 18 ? 'canvas' : (lum < 38 ? 'surface' : 'subtle'));
+            el.removeAttribute('data-z-keep-fg');
+          } else if (sat > 45 && lum < 175) {
+            el.setAttribute('data-z-keep-fg', '1');
+            el.removeAttribute('data-z-ls');
+          }
+        }
+        const fg = parseRgba(cs.color);
+        if (fg && fg.a >= 0.4) {
+          const sat = Math.max(fg.r, fg.g, fg.b) - Math.min(fg.r, fg.g, fg.b);
+          const lum = 0.299 * fg.r + 0.587 * fg.g + 0.114 * fg.b;
+          if (!el.closest('[data-z-keep-fg="1"]') && sat <= 42 && lum > 165) {
+            el.setAttribute('data-z-lt', lum > 210 ? 'ink' : 'sec');
+          }
+        }
+        const bd = parseRgba(cs.borderTopColor || cs.borderBottomColor);
+        if (bd && bd.a >= 0.25) {
+          const bSat = Math.max(bd.r, bd.g, bd.b) - Math.min(bd.r, bd.g, bd.b);
+          const bLum = 0.299 * bd.r + 0.587 * bd.g + 0.114 * bd.b;
+          if (bSat <= 45 && bLum < 95) el.setAttribute('data-z-lb', '1');
+        }
+      }
+    } finally {
+      root.classList.remove('zalnet-light-probe');
+    }
+  }
+
+  function scheduleLightScan() {
+    clearTimeout(scanTimer);
+    scanTimer = setTimeout(scanForLightMode, 80);
+  }
+
+  function applyUnifiedTheme(prefOverride) {
+    const pref = prefOverride || getSavedPref();
+    const resolved = pref === 'sync' ? (launcherTheme || getSystemTheme()) : pref;
+    const root = document.documentElement;
+    root.classList.toggle('zalnet-dark', resolved === 'dark');
+    root.classList.toggle('zalnet-light', resolved !== 'dark');
+    root.classList.toggle('dark', resolved === 'dark');
+    root.setAttribute('data-zalnet-theme', resolved);
+    root.setAttribute('data-zalnet-pref', pref);
+    const lt = root.style.getPropertyValue('--z-accent-text-light') || DEFAULT_LIGHT_TEXT;
+    const dt = root.style.getPropertyValue('--z-accent-text-dark') || DEFAULT_DARK_TEXT;
+    root.style.setProperty('--z-accent-text', resolved === 'dark' ? dt : lt);
+    syncToggleUI(pref);
+    if (resolved === 'light') scheduleLightScan();
+  }
+
+  window.setZalnetAppThemePref = function(pref) {
+    if (pref !== 'sync' && pref !== 'light' && pref !== 'dark') return;
+    try { window.localStorage.setItem(PREF_KEY, pref); } catch (_) {}
+    applyUnifiedTheme(pref);
+  };
+
+  /* 문서관리 전용 헤더 타이틀 정확 타겟팅 (파란 점 제거 + 로즈 폴더 아이콘 부착) */
+  function mountFolderHeader() {
+    const brandGroup = document.querySelector('body > header > div:first-child');
+    if (!brandGroup || brandGroup.querySelector('.zalnet-app-icon-squircle')) return;
+
+    const spans = Array.from(brandGroup.children);
+    /* 기존 파란색 점(w-2.5 h-2.5) 숨김 */
+    const legacyDot = spans.find((el) => el.tagName === 'SPAN' && (el.textContent || '').trim() === '');
+    if (legacyDot) legacyDot.setAttribute('data-zalnet-legacy-icon-hidden', '1');
+
+    /* '문서 관리 허브' 타이틀 span 탐색 */
+    const titleSpan = spans.find((el) => (el.textContent || '').includes('문서') && (el.textContent || '').trim().length >= 3);
+    if (!titleSpan) return;
+
+    const rawText = (titleSpan.textContent || '문서 관리 허브').replace(/\s+/g, ' ').trim();
+    const words = rawText.match(/^(\S+)(\s+[\s\S]+)$/);
+
+    const nameRow = document.createElement('span');
+    nameRow.className = 'zalnet-series-name-row';
+    if (words) {
+      const w1 = document.createElement('span');
+      w1.className = 'zalnet-title-accent-word';
+      w1.textContent = words[1];
+      const wRest = document.createElement('span');
+      wRest.className = 'zalnet-title-rest-word';
+      wRest.textContent = words[2];
+      nameRow.appendChild(w1);
+      nameRow.appendChild(wRest);
+    } else {
+      const w1 = document.createElement('span');
+      w1.className = 'zalnet-title-accent-word';
+      w1.textContent = rawText;
+      nameRow.appendChild(w1);
+    }
+
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'zalnet-series-eyebrow';
+    eyebrow.innerHTML = '<span>ZALNET SUITE</span><span>·</span><span class="zalnet-series-eyebrow-cat">FILE HUB</span>';
+
+    const titleCol = document.createElement('span');
+    titleCol.className = 'zalnet-series-title-col';
+    titleCol.appendChild(eyebrow);
+    titleCol.appendChild(nameRow);
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'zalnet-app-icon-squircle';
+    iconWrap.setAttribute('aria-hidden', 'true');
+    iconWrap.innerHTML = APP_SVG_ICON;
+
+    titleSpan.innerHTML = '';
+    titleSpan.className = 'zalnet-branded-title';
+    titleSpan.appendChild(iconWrap);
+    titleSpan.appendChild(titleCol);
+  }
+
+  function mountThemeSwitcher() {
+    document.querySelectorAll('.zalnet-theme-switch').forEach((el) => el.remove());
+    const wrap = document.createElement('div');
+    wrap.id = 'zalnet-theme-switch';
+    wrap.className = 'zalnet-theme-switch';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', '앱 테마 설정');
+    wrap.title = '연동: 런처 테마 따라가기 / 라이트·다크: 이 앱만 개별 지정';
+    wrap.innerHTML =
+      '<button type="button" class="zalnet-theme-opt" data-theme-pref="sync" onclick="setZalnetAppThemePref(\'sync\')">연동</button>' +
+      '<button type="button" class="zalnet-theme-opt" data-theme-pref="light" onclick="setZalnetAppThemePref(\'light\')" title="라이트 모드">☀</button>' +
+      '<button type="button" class="zalnet-theme-opt" data-theme-pref="dark" onclick="setZalnetAppThemePref(\'dark\')" title="다크 모드">🌙</button>';
+
+    const rightSlot = document.querySelector('body > header > div:last-child');
+    if (rightSlot) {
+      rightSlot.appendChild(wrap);
+    }
+    syncToggleUI(getSavedPref());
+  }
+
+  function initFolderSkin() {
+    mountFolderHeader();
+    mountThemeSwitcher();
+    if (document.documentElement.classList.contains('zalnet-light')) scanForLightMode();
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      const obs = new MutationObserver(() => {
+        if (document.documentElement.classList.contains('zalnet-light')) scheduleLightScan();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (window.__ZALNET_INITIAL_THEME__) {
+    if (window.__ZALNET_INITIAL_THEME__.theme === 'dark' || window.__ZALNET_INITIAL_THEME__.theme === 'light') {
+      launcherTheme = window.__ZALNET_INITIAL_THEME__.theme;
+    }
+    applyAccentVars(window.__ZALNET_INITIAL_THEME__);
+  } else {
+    applyAccentVars(null);
+  }
+  applyUnifiedTheme();
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFolderSkin);
+  else initFolderSkin();
+
+  window.addEventListener('message', function(ev) {
+    const msg = ev.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'ZALNET_THEME_SYNC') {
+      if (msg.theme === 'dark' || msg.theme === 'light') launcherTheme = msg.theme;
+      applyAccentVars(msg);
+      applyUnifiedTheme();
+    }
+  });
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+      if (getSavedPref() === 'sync' && !launcherTheme) applyUnifiedTheme('sync');
+    });
+  }
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'ZALNET_THEME_REQUEST', appId: APP_ID }, '*');
+    }
+  } catch (_) {}
+})();
+</script>
+
+
+
+<script id="zalnet-series-v5-js">
+(function() {
+  const APP_ID = 'folder';
+  const APP_NAME = '문서 관리';
+  const MIGRATE_AD_LOGO = false;
+  const STORAGE_KEY = APP_ID === 'coupang' ? 'jalnet_coupang_logo_url_v1' : ('zalnet_brand_logo_url_' + APP_ID);
+  const VERSION_RE = /^v\s*\d+(?:[._]\d+)*(?:\s+[a-z0-9가-힣-]+)?$/i;
+
+  let sideLogoAnchor = null;
+  let sideLogoInlineHost = null;
+
+  /* 1) 버전 마크 8개 앱 통일 */
+  function unifyVersionBadge() {
+    const titleEl = document.querySelector('.zalnet-branded-title');
+    if (!titleEl) return;
+    const nameRow = titleEl.querySelector('.zalnet-series-name-row');
+    if (!nameRow) return;
+
+    const headerScope = titleEl.closest('header, .topbar, .header') || document.querySelector('body > header, header');
+    if (!headerScope) return;
+
+    let badge = nameRow.querySelector('.zalnet-version-badge, .v5-badge-btn, .version-badge');
+    if (!badge) {
+      badge = Array.from(nameRow.children).find((el) => {
+        if (el.classList.contains('zalnet-title-accent-word') || el.classList.contains('zalnet-title-rest-word')) return false;
+        const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        return VERSION_RE.test(t);
+      }) || null;
+    }
+
+    if (!badge) {
+      let parent = titleEl.parentElement;
+      for (let d = 0; d < 3 && parent && parent !== headerScope.parentElement && !badge; d++) {
+        const candidates = Array.from(parent.children);
+        for (let i = 0; i < candidates.length; i++) {
+          const el = candidates[i];
+          if (el === titleEl || el.contains(titleEl)) continue;
+          if (el.closest('.zalnet-theme-switch, #zalnet-side-logo-dock, nav')) continue;
+          if (el.id === 'headerRefDateBadge' || el.id === 'topFolderBadge') continue;
+          if (el.tagName !== 'SPAN' && el.tagName !== 'BUTTON' && el.tagName !== 'DIV') continue;
+          if (el.querySelector('input, select, a, h1, h2')) continue;
+          const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (t && t.length <= 18 && VERSION_RE.test(t)) {
+            badge = el;
+            break;
+          }
+        }
+        parent = parent.parentElement;
+      }
+    }
+
+    if (badge) {
+      badge.classList.add('zalnet-version-badge');
+      if (badge.parentElement !== nameRow) nameRow.appendChild(badge);
+    }
+
+    if (APP_ID === 'margin') {
+      const legacy = headerScope.querySelector('[data-zalnet-legacy-icon-hidden="1"]');
+      if (legacy && legacy.nextElementSibling) {
+        legacy.nextElementSibling.setAttribute('data-zalnet-zero-ml', '1');
+      }
+    }
+  }
+
+  /* 2) 기존 내장 로고 버튼 안전 대피 (보이러·광고 내부 JS 오류 방지) */
+  function archiveLegacyLogoButtons() {
+    let vault = document.getElementById('zalnet-legacy-logo-vault');
+    if (!vault) {
+      vault = document.createElement('div');
+      vault.id = 'zalnet-legacy-logo-vault';
+      vault.setAttribute('aria-hidden', 'true');
+      vault.style.display = 'none';
+      document.body.appendChild(vault);
+    }
+
+    if (MIGRATE_AD_LOGO) {
+      try {
+        if (!window.localStorage.getItem(STORAGE_KEY)) {
+          const oldAdImg = document.getElementById('headerLogoImg');
+          const oldSrc = oldAdImg ? String(oldAdImg.getAttribute('src') || '').trim() : '';
+          if (oldSrc && !oldAdImg.classList.contains('hidden') && /^(https?:|data:image\/)/i.test(oldSrc)) {
+            window.localStorage.setItem(STORAGE_KEY, oldSrc);
+          }
+        }
+      } catch (_) {}
+    }
+
+    ['brand-logo-button', 'btnLogoSlot'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && el.parentElement !== vault) {
+        vault.appendChild(el);
+      }
+    });
+  }
+
+  /* 3) 8개 앱 완전 통일 호버 전용 브랜드 로고 URL 슬롯 & 모달 */
+  function renderManagedBrandLogo() {
+    const dock = document.getElementById('zalnet-side-logo-dock');
+    const img = document.getElementById('zalnet-brand-logo-img');
+    const promptEl = document.getElementById('zalnet-brand-logo-prompt');
+    if (!dock || !img || !promptEl) return;
+
+    let saved = '';
+    try { saved = (window.localStorage.getItem(STORAGE_KEY) || '').trim(); } catch (_) {}
+
+    if (saved) {
+      img.src = saved;
+      img.style.display = 'block';
+      promptEl.style.display = 'none';
+      dock.classList.remove('is-empty');
+      dock.classList.add('has-logo');
+      img.onerror = function() {
+        img.style.display = 'none';
+        promptEl.style.display = 'inline-flex';
+        dock.classList.remove('has-logo');
+        dock.classList.add('is-empty');
+      };
+    } else {
+      img.removeAttribute('src');
+      img.style.display = 'none';
+      promptEl.style.display = 'inline-flex';
+      dock.classList.remove('has-logo');
+      dock.classList.add('is-empty');
+    }
+  }
+
+  function closeBrandLogoModal() {
+    const modal = document.getElementById('zalnet-brand-logo-modal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  function openManagedLogoModal() {
+    let modal = document.getElementById('zalnet-brand-logo-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'zalnet-brand-logo-modal';
+      modal.className = 'zalnet-logo-modal-backdrop';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.onclick = function(e) { if (e.target === modal) closeBrandLogoModal(); };
+      modal.innerHTML =
+        '<div class="zalnet-logo-modal-card">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<strong style="font-size:14px;">' + APP_NAME + ' 브랜드 로고 이미지 URL 설정</strong>' +
+            '<button type="button" id="z-v5-logo-close" style="background:transparent;border:0;color:var(--z-sec);padding:0 6px;width:28px;height:28px;">✕</button>' +
+          '</div>' +
+          '<div style="height:68px;border:1px solid var(--z-border);border-radius:8px;background:var(--z-subtle);display:flex;align-items:center;justify-content:center;padding:8px;">' +
+            '<img id="z-v5-logo-preview" alt="Logo Preview" style="max-height:50px;max-width:100%;object-fit:contain;display:none;" />' +
+            '<span id="z-v5-logo-preview-empty" style="font-size:12px;color:var(--z-muted);">이미지 URL을 비워두면 평상시 빈 공간으로 유지됩니다</span>' +
+          '</div>' +
+          '<input type="url" id="z-v5-logo-url-input" placeholder="https://... 브랜드 로고 이미지 URL 입력" style="width:100%;padding:8px 10px;border:1px solid var(--z-border);border-radius:7px;font-size:12px;background:var(--z-subtle);color:var(--z-ink);box-sizing:border-box;" />' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" id="z-v5-logo-clear" style="border:1px solid var(--z-border);background:var(--z-subtle);color:var(--z-sec);">로고 비우기</button>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" id="z-v5-logo-cancel" style="border:1px solid var(--z-border);background:var(--z-surface);color:var(--z-ink);">취소</button>' +
+              '<button type="button" id="z-v5-logo-save" style="border:0;background:var(--z-btn-solid-bg);color:var(--z-btn-solid-fg);">적용하기</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      const inputEl = document.getElementById('z-v5-logo-url-input');
+      const prevImg = document.getElementById('z-v5-logo-preview');
+      const prevEmpty = document.getElementById('z-v5-logo-preview-empty');
+      const syncPrev = () => {
+        const u = inputEl.value.trim();
+        if (u) { prevImg.src = u; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
+        else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
+      };
+      inputEl.addEventListener('input', syncPrev);
+      document.getElementById('z-v5-logo-close').onclick = closeBrandLogoModal;
+      document.getElementById('z-v5-logo-cancel').onclick = closeBrandLogoModal;
+      document.getElementById('z-v5-logo-clear').onclick = () => { inputEl.value = ''; syncPrev(); };
+      document.getElementById('z-v5-logo-save').onclick = () => {
+        const u = inputEl.value.trim();
+        try {
+          if (u) window.localStorage.setItem(STORAGE_KEY, u);
+          else window.localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        renderManagedBrandLogo();
+        closeBrandLogoModal();
+        if (typeof showToast === 'function') {
+          showToast(u ? '좌측 브랜드 로고 URL이 적용되었습니다.' : '브랜드 로고를 비웠습니다. (마우스 오버 시 재입력 가능)');
+        }
+      };
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeBrandLogoModal();
+        }
+      }, true);
+    }
+
+    const inputEl = document.getElementById('z-v5-logo-url-input');
+    const prevImg = document.getElementById('z-v5-logo-preview');
+    const prevEmpty = document.getElementById('z-v5-logo-preview-empty');
+    let saved = '';
+    try { saved = (window.localStorage.getItem(STORAGE_KEY) || '').trim(); } catch (_) {}
+    inputEl.value = saved;
+    if (saved) { prevImg.src = saved; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
+    else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
+    modal.style.display = 'flex';
+    setTimeout(() => { try { inputEl.focus(); } catch (_) {} }, 30);
+  }
+
+  function resolveLogoAnchor() {
+    if (APP_ID === 'beurer') {
+      const a = document.querySelector('body > header > div > div:first-child');
+      return { anchor: a, inlineHost: (a && a.querySelector(':scope > div:first-child')) || a };
+    }
+    if (APP_ID === 'coupang') {
+      const a = document.querySelector('.container > header, body > header, header');
+      return { anchor: a, inlineHost: (a && a.querySelector('.header-title-row')) || a };
+    }
+    if (APP_ID === 'qna') {
+      const a = document.querySelector('.container > header, header');
+      return { anchor: a, inlineHost: (a && a.querySelector('.header-title-wrap')) || a };
+    }
+    if (APP_ID === 'ad') {
+      const a = document.querySelector('body > header > div > div:first-child');
+      return { anchor: a, inlineHost: a };
+    }
+    if (APP_ID === 'margin' || APP_ID === 'report') {
+      const a = document.querySelector('body > header .h-16 > div:first-child');
+      return { anchor: a, inlineHost: a };
+    }
+    if (APP_ID === 'balju') {
+      const a = document.querySelector('body > header > div > div:first-child');
+      return { anchor: a, inlineHost: a };
+    }
+    if (APP_ID === 'folder') {
+      const a = document.querySelector('body > header > div:first-child');
+      return { anchor: a, inlineHost: a };
+    }
+    const fallback = document.querySelector('body > header > div > div:first-child, header');
+    return { anchor: fallback, inlineHost: fallback };
+  }
+
+  function syncDockResponsivePosition() {
+    const dock = document.getElementById('zalnet-side-logo-dock');
+    if (!dock || !sideLogoAnchor) return;
+    if (window.innerWidth >= 960) {
+      if (dock.parentElement !== sideLogoAnchor) {
+        sideLogoAnchor.insertBefore(dock, sideLogoAnchor.firstChild);
+      }
+      dock.classList.add('is-outer-left');
+    } else {
+      dock.classList.remove('is-outer-left');
+      if (sideLogoInlineHost && dock.parentElement !== sideLogoInlineHost) {
+        sideLogoInlineHost.insertBefore(dock, sideLogoInlineHost.firstChild);
+      }
+    }
+  }
+
+  function mountUniformLogoDock() {
+    archiveLegacyLogoButtons();
+
+    const { anchor, inlineHost } = resolveLogoAnchor();
+    if (!anchor) return;
+    sideLogoAnchor = anchor;
+    sideLogoInlineHost = inlineHost || anchor;
+    anchor.classList.add('zalnet-side-logo-anchor');
+
+    const oldCoupangModal = document.getElementById('zalnet-coupang-logo-modal');
+    if (oldCoupangModal) oldCoupangModal.remove();
+    const oldDock = document.getElementById('zalnet-side-logo-dock');
+    if (oldDock) oldDock.remove();
+
+    const dock = document.createElement('div');
+    dock.id = 'zalnet-side-logo-dock';
+    dock.className = 'zalnet-side-logo-dock is-empty';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'zalnet-brand-logo-btn';
+    btn.title = '클릭하여 브랜드 로고 이미지 URL 입력/변경';
+    btn.innerHTML =
+      '<img id="zalnet-brand-logo-img" alt="Brand Logo" style="display:none;" />' +
+      '<span id="zalnet-brand-logo-prompt" class="z-empty-prompt">+ 로고 URL</span>' +
+      '<span class="z-logo-hover">로고 URL</span>';
+    btn.onclick = openManagedLogoModal;
+
+    dock.appendChild(btn);
+    anchor.insertBefore(dock, anchor.firstChild);
+    renderManagedBrandLogo();
+    syncDockResponsivePosition();
+  }
+
+  function runV5Unify() {
+    unifyVersionBadge();
+    mountUniformLogoDock();
+    syncDockResponsivePosition();
+    window.addEventListener('resize', syncDockResponsivePosition);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(runV5Unify, 0));
+  } else {
+    setTimeout(runV5Unify, 0);
+  }
+  window.addEventListener('load', () => {
+    unifyVersionBadge();
+    syncDockResponsivePosition();
+  });
+})();
+</script>
+
+<script id="zalnet-series-v53-js">
+(function() {
+  function upgradeDocHubLayout() {
+    /* 1) body > header 내부 요소를 1600px 정렬 래퍼(.zalnet-doc-header-inner)로 감싸기 */
+    const header = document.querySelector('body > header');
+    if (header && !header.querySelector('.zalnet-doc-header-inner')) {
+      const inner = document.createElement('div');
+      inner.className = 'zalnet-doc-header-inner';
+      while (header.firstChild) {
+        inner.appendChild(header.firstChild);
+      }
+      header.appendChild(inner);
+    }
+
+    /* 2) body > section (필터/검색 바) 내부 요소를 1600px 정렬 래퍼로 감싸기 */
+    const section = document.querySelector('body > section');
+    if (section && !section.querySelector('.zalnet-doc-toolbar-inner')) {
+      const inner = document.createElement('div');
+      inner.className = 'zalnet-doc-toolbar-inner';
+      while (section.firstChild) {
+        inner.appendChild(section.firstChild);
+      }
+      section.appendChild(inner);
+    }
+
+    /* 3) 메인 워크스페이스 영역 탐색 및 클래스 부여 (모달·숨김영역 제외) */
+    Array.from(document.body.children).forEach((el) => {
+      if (el.tagName === 'HEADER' || el.tagName === 'SECTION' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+      if (el.id === 'zalnet-legacy-logo-vault' || el.id === 'zalnet-brand-logo-modal') return;
+      const cls = String(el.className || '');
+      const id = String(el.id || '').toLowerCase();
+      if (cls.includes('fixed') || id.includes('modal') || el.getAttribute('role') === 'dialog') return;
+      if (el.tagName === 'MAIN' || cls.includes('flex-1')) {
+        el.classList.add('zalnet-doc-workspace');
+      } else if (el.tagName === 'DIV' && el.offsetHeight > 0 && el.offsetHeight <= 90) {
+        /* 상태바 형태의 얇은 바가 있으면 풀폭 배경 + 내부 1600px 정렬 */
+        if (!el.querySelector('.zalnet-doc-toolbar-inner')) {
+          el.style.maxWidth = 'none';
+          el.style.width = '100%';
+          el.style.margin = '0';
+          el.style.padding = '0';
+          el.style.backgroundColor = 'var(--z-surface)';
+          el.style.borderBottom = '1px solid var(--z-border)';
+          const inner = document.createElement('div');
+          inner.className = 'zalnet-doc-toolbar-inner';
+          inner.style.flexDirection = 'row';
+          inner.style.alignItems = 'center';
+          inner.style.justifyContent = 'space-between';
+          inner.style.paddingTop = '6px';
+          inner.style.paddingBottom = '6px';
+          while (el.firstChild) inner.appendChild(el.firstChild);
+          el.appendChild(inner);
+        }
+      }
+    });
+
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(upgradeDocHubLayout, 25));
+  } else {
+    setTimeout(upgradeDocHubLayout, 25);
+  }
+})();
+</script>
+
+<script id="zalnet-doc-toolbar-v55-js">
+(function() {
+  function findContainerWith(startEl, stopPredicate) {
+    let cur = startEl;
+    let best = startEl;
+    while (cur && cur.parentElement && cur.parentElement !== document.body) {
+      const parent = cur.parentElement;
+      if (stopPredicate(parent)) break;
+      best = parent;
+      cur = parent;
+    }
+    return best;
+  }
+
+  function restructureDocToolbar() {
+    if (document.getElementById('zalnet-doc-row-1')) return;
+
+    const section = document.querySelector('body > section');
+    if (!section) return;
+    const toolbarHost = section.querySelector('.zalnet-doc-toolbar-inner') || section;
+
+    /* 1) 카테고리 필터 그룹 (Row 1 좌측) */
+    const catGroup = document.getElementById('categoryFilterGroup');
+
+    /* 2) 기간·정렬·검색·뷰 전환 컨트롤 그룹 (Row 2 좌측) */
+    const dateFilter = document.getElementById('dateFilter');
+    let controlsGroup = null;
+    if (dateFilter) {
+      controlsGroup = findContainerWith(dateFilter, (p) => {
+        return p === toolbarHost || p === section || !!p.querySelector('#categoryFilterGroup');
+      });
+    }
+
+    /* 3) LINKED DIRS + 경로 관리 그룹 (Row 2 우측) */
+    const linkedSummary = document.getElementById('linkedDirsSummary');
+    let linkedGroup = null;
+    let oldStatusRoot = null;
+    if (linkedSummary) {
+      linkedGroup = findContainerWith(linkedSummary, (p) => {
+        const txt = (p.textContent || '');
+        if (p === toolbarHost || p === section) return true;
+        if (p.classList.contains('zalnet-doc-toolbar-inner')) return true;
+        if (p.querySelector('#categoryFilterGroup') || p.querySelector('#dateFilter')) return true;
+        if (/SOURCE:/i.test(txt) || /SHOWING/i.test(txt)) return true;
+        return false;
+      });
+      oldStatusRoot = linkedGroup ? linkedGroup.parentElement : null;
+    }
+
+    /* 4) SOURCE / SHOWING 상태 그룹 (Row 1 우측) */
+    let sourceGroup = null;
+    const searchRoots = [];
+    if (oldStatusRoot) searchRoots.push(oldStatusRoot);
+    searchRoots.push(section);
+    if (section.nextElementSibling && section.nextElementSibling.tagName === 'DIV') {
+      searchRoots.push(section.nextElementSibling);
+    }
+
+    for (let r = 0; r < searchRoots.length && !sourceGroup; r++) {
+      const root = searchRoots[r];
+      if (!root) continue;
+      const children = Array.from(root.children);
+      for (let i = 0; i < children.length; i++) {
+        const ch = children[i];
+        if (ch === linkedGroup || (linkedGroup && ch.contains(linkedGroup))) continue;
+        if (ch.querySelector('#categoryFilterGroup') || ch.querySelector('#dateFilter')) continue;
+        const txt = (ch.textContent || '').trim();
+        if (/SOURCE:|SHOWING/i.test(txt)) {
+          sourceGroup = ch;
+          break;
+        }
+      }
+      if (!sourceGroup) {
+        const descendants = root.querySelectorAll('div, span, p');
+        for (let i = 0; i < descendants.length; i++) {
+          const el = descendants[i];
+          if (el === linkedGroup || (linkedGroup && (el.contains(linkedGroup) || linkedGroup.contains(el)))) continue;
+          if (el.querySelector('#categoryFilterGroup') || el.querySelector('#dateFilter')) continue;
+          const txt = (el.textContent || '').trim();
+          if (/SOURCE:/i.test(txt) && /SHOWING/i.test(txt)) {
+            sourceGroup = el;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!catGroup && !controlsGroup) return;
+
+    /* 5) 새 2단 행 생성 및 요소 이동 (기존 ID·이벤트 100% 보존) */
+    const row1 = document.createElement('div');
+    row1.id = 'zalnet-doc-row-1';
+
+    const row1Left = document.createElement('div');
+    row1Left.className = 'zalnet-doc-row-left';
+    if (catGroup) row1Left.appendChild(catGroup);
+
+    const row1Right = document.createElement('div');
+    row1Right.id = 'zalnet-doc-source-slot';
+    row1Right.className = 'zalnet-doc-row-right';
+    if (sourceGroup) row1Right.appendChild(sourceGroup);
+
+    row1.appendChild(row1Left);
+    row1.appendChild(row1Right);
+
+    const row2 = document.createElement('div');
+    row2.id = 'zalnet-doc-row-2';
+
+    const row2Left = document.createElement('div');
+    row2Left.id = 'zalnet-doc-controls-slot';
+    row2Left.className = 'zalnet-doc-row-left';
+    if (controlsGroup) row2Left.appendChild(controlsGroup);
+
+    const row2Right = document.createElement('div');
+    row2Right.id = 'zalnet-doc-linked-slot';
+    row2Right.className = 'zalnet-doc-row-right';
+    if (linkedGroup) row2Right.appendChild(linkedGroup);
+
+    row2.appendChild(row2Left);
+    row2.appendChild(row2Right);
+
+    /* 기존 껍데기 래퍼 중 비어 버린 요소 정리 */
+    const oldChildren = Array.from(toolbarHost.children);
+    toolbarHost.appendChild(row1);
+    toolbarHost.appendChild(row2);
+
+    oldChildren.forEach((el) => {
+      if (el === row1 || el === row2) return;
+      if ((el.textContent || '').trim() === '' && !el.querySelector('input, select, button')) {
+        el.classList.add('zalnet-doc-empty-bar-hidden');
+      }
+    });
+
+    /* 별도 상태 바가 section 밖에 있었고 비워졌다면 숨김 */
+    if (oldStatusRoot && !section.contains(oldStatusRoot)) {
+      let bar = oldStatusRoot;
+      while (bar.parentElement && bar.parentElement !== document.body) {
+        bar = bar.parentElement;
+      }
+      if (bar !== section && (bar.textContent || '').trim() === '' && !bar.querySelector('input, select, button')) {
+        bar.classList.add('zalnet-doc-empty-bar-hidden');
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(restructureDocToolbar, 75));
+  } else {
+    setTimeout(restructureDocToolbar, 75);
+  }
+})();
+</script>
+
+
+
+<script id="zalnet-series-v57-js">
+(function() {
+  function wrapDocUnifiedHeader() {
+    if (document.getElementById('zalnet-doc-header-shell')) return;
+    const header = document.querySelector('body > header');
+    const section = document.querySelector('body > section');
+    if (!header || !section) return;
+
+    const shell = document.createElement('div');
+    shell.id = 'zalnet-doc-header-shell';
+    header.parentNode.insertBefore(shell, header);
+    shell.appendChild(header);
+    shell.appendChild(section);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(wrapDocUnifiedHeader, 120));
+  } else {
+    setTimeout(wrapDocUnifiedHeader, 120);
+  }
+})();
+</script>
+
+<script id="zalnet-series-v512-js">
+(function() {
+  function positionLogoCenterInLeftGutter() {
+    const dock = document.getElementById('zalnet-side-logo-dock');
+    if (!dock) return;
+
+    const hoverEl = dock.querySelector('.z-logo-hover');
+    if (hoverEl && hoverEl.textContent !== '로고 변경') {
+      hoverEl.textContent = '로고 변경';
+    }
+
+    if (window.innerWidth < 960 || !dock.classList.contains('is-outer-left')) {
+      dock.style.removeProperty('--z-logo-left');
+      dock.style.removeProperty('--z-logo-top');
+      dock.style.removeProperty('--z-logo-w');
+      return;
+    }
+
+    const iconEl = document.querySelector('.zalnet-app-icon-squircle') || document.querySelector('.zalnet-branded-title');
+    const op = dock.offsetParent || dock.parentElement;
+    if (!iconEl || !op) return;
+
+    const iconRect = iconEl.getBoundingClientRect();
+    const opRect = op.getBoundingClientRect();
+    if (iconRect.width <= 0 || iconRect.left < 40) return;
+
+    /* 화면 왼쪽 끝(0) ~ 앱 아이콘 좌측 끝(iconRect.left) 사이의 여백 정중앙 계산 */
+    const leftGutter = iconRect.left;
+    const dockW = Math.round(Math.min(136, Math.max(84, leftGutter - 16)));
+    const centerX = leftGutter / 2;
+    const centerY = iconRect.top + (iconRect.height / 2);
+
+    const relLeft = Math.round(centerX - (opRect.left + (op.clientLeft || 0)) - (dockW / 2));
+    const relTop = Math.round(centerY - (opRect.top + (op.clientTop || 0)));
+
+    dock.style.setProperty('--z-logo-w', dockW + 'px');
+    dock.style.setProperty('--z-logo-left', relLeft + 'px');
+    dock.style.setProperty('--z-logo-top', relTop + 'px');
+  }
+
+  let rafId = 0;
+  function scheduleCenterSync() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(positionLogoCenterInLeftGutter);
+  }
+
+  function initLogoCentering() {
+    scheduleCenterSync();
+    setTimeout(scheduleCenterSync, 60);
+    setTimeout(scheduleCenterSync, 200);
+    setTimeout(scheduleCenterSync, 500);
+
+    window.addEventListener('resize', scheduleCenterSync);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(scheduleCenterSync);
+      const header = document.querySelector('#zalnet-fullbleed-header-shell, #zalnet-doc-header-shell, body > header, header');
+      if (header) ro.observe(header);
+      if (document.body) ro.observe(document.body);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLogoCentering);
+  } else {
+    initLogoCentering();
+  }
+  window.addEventListener('load', scheduleCenterSync);
+})();
+</script>
+
+
+
+<script id="zalnet-dark-contrast-fix-js">
+(function() {
+  const IS_DARK_DEFAULT = true;
+  const ENABLE_CANVAS_FIX = false;
+  let isLightExporting = false;
+
+  function isDarkThemeOnPage() {
+    return document.documentElement.classList.contains('zalnet-dark');
+  }
+  function isDarkCanvasActive(canvas) {
+    if (window.__ZALNET_FORCE_LIGHT_CANVAS__ || isLightExporting) return false;
+    if (!isDarkThemeOnPage()) return false;
+    if (canvas && !canvas.isConnected) return false;
+    return true;
+  }
+
+  function parseCssColor(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (!s) return null;
+    const named = {
+      black: [0,0,0,1], navy: [0,0,128,1], darkblue: [0,0,139,1], midnightblue: [25,25,112,1],
+      dimgray: [105,105,105,1], dimgrey: [105,105,105,1], gray: [128,128,128,1], grey: [128,128,128,1],
+      darkslategray: [47,79,79,1], darkslategrey: [47,79,79,1], white: [255,255,255,1]
+    };
+    if (named[s]) return { r: named[s][0], g: named[s][1], b: named[s][2], a: named[s][3] };
+    if (s[0] === '#') {
+      const h = s.slice(1);
+      if (h.length === 3 || h.length === 4) {
+        return {
+          r: parseInt(h[0] + h[0], 16), g: parseInt(h[1] + h[1], 16), b: parseInt(h[2] + h[2], 16),
+          a: h.length === 4 ? parseInt(h[3] + h[3], 16) / 255 : 1
+        };
+      }
+      if (h.length === 6 || h.length === 8) {
+        return {
+          r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16),
+          a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1
+        };
+      }
+      return null;
+    }
+    const m = s.match(/rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)/);
+    if (!m) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+  }
+
+  function getLum(c) { return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b; }
+  function getSat(c) { return Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b); }
+
+  function brightenChromaticForDark(c) {
+    const r = c.r / 255, g = c.g / 255, b = c.b / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0, l = (max + min) / 2;
+    const d = max - min;
+    if (d !== 0) {
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+      else if (max === g) h = ((b - r) / d + 2) / 6;
+      else h = ((r - g) / d + 4) / 6;
+    }
+    const nl = Math.min(0.80, Math.max(0.71, l + 0.32));
+    const ns = Math.min(0.95, Math.max(s, 0.70));
+    const q = nl < 0.5 ? nl * (1 + ns) : nl + ns - nl * ns;
+    const p = 2 * nl - q;
+    const hue2rgb = (t) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    const nr = Math.round(hue2rgb(h + 1 / 3) * 255);
+    const ng = Math.round(hue2rgb(h) * 255);
+    const nb = Math.round(hue2rgb(h - 1 / 3) * 255);
+    return c.a < 1 ? ('rgba(' + nr + ',' + ng + ',' + nb + ',' + c.a + ')') : ('rgb(' + nr + ',' + ng + ',' + nb + ')');
+  }
+
+  function classifyHueTag(c) {
+    const r = c.r / 255, g = c.g / 255, b = c.b / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    if (d === 0) return 'ink';
+    let h = 0;
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if (max === g) h = ((b - r) / d + 2) * 60;
+    else h = ((r - g) / d + 4) * 60;
+    if (h >= 335 || h < 20) return 'rose';
+    if (h >= 20 && h < 65) return 'amber';
+    if (h >= 65 && h < 170) return 'green';
+    if (h >= 170 && h < 225) return 'blue';
+    if (h >= 225 && h < 262) return 'indigo';
+    return 'violet';
+  }
+
+  function isInjectedDarkColor(col) {
+    const s = String(col || '').trim().toLowerCase();
+    return s === '#e2e8f0' || s === '#cbd5e1' || s === '#f8fafc' || s === '#f3f4f6' ||
+           s === '#9ca0a8' || s === 'rgba(148, 163, 184, 0.16)' || s === 'rgba(148, 163, 184, 0.14)';
+  }
+
+  function saveOrigLightColor(obj, prop, fallbackLight) {
+    if (!obj) return;
+    const key = '__zOrig_' + prop;
+    if (obj[key] !== undefined) return;
+    const cur = obj[prop];
+    if (typeof cur === 'string' && cur.trim() && !isInjectedDarkColor(cur)) {
+      obj[key] = cur;
+    } else {
+      obj[key] = fallbackLight;
+    }
+  }
+
+  function applyChartThemeMode(ch, isDark) {
+    if (!ch || !ch.options) return;
+    const darkText = '#e2e8f0';
+    const darkGrid = 'rgba(148, 163, 184, 0.16)';
+    const lightText = '#334155';
+    const lightGrid = 'rgba(148, 163, 184, 0.22)';
+
+    saveOrigLightColor(ch.options, 'color', lightText);
+    ch.options.color = isDark ? darkText : ch.options.__zOrig_color;
+
+    if (ch.options.scales) {
+      Object.values(ch.options.scales).forEach((sc) => {
+        if (!sc) return;
+        if (!sc.ticks) sc.ticks = {};
+        saveOrigLightColor(sc.ticks, 'color', lightText);
+        sc.ticks.color = isDark ? darkText : sc.ticks.__zOrig_color;
+        if (sc.grid) { saveOrigLightColor(sc.grid, 'color', lightGrid); sc.grid.color = isDark ? darkGrid : sc.grid.__zOrig_color; }
+        if (sc.title) { saveOrigLightColor(sc.title, 'color', lightText); sc.title.color = isDark ? darkText : sc.title.__zOrig_color; }
+        if (sc.pointLabels) { saveOrigLightColor(sc.pointLabels, 'color', lightText); sc.pointLabels.color = isDark ? darkText : sc.pointLabels.__zOrig_color; }
+        if (sc.angleLines) { saveOrigLightColor(sc.angleLines, 'color', lightGrid); sc.angleLines.color = isDark ? darkGrid : sc.angleLines.__zOrig_color; }
+      });
+    }
+
+    const pl = ch.options.plugins;
+    if (pl) {
+      if (pl.legend && pl.legend.labels) { saveOrigLightColor(pl.legend.labels, 'color', lightText); pl.legend.labels.color = isDark ? darkText : pl.legend.labels.__zOrig_color; }
+      if (pl.title) { saveOrigLightColor(pl.title, 'color', '#0f172a'); pl.title.color = isDark ? '#f8fafc' : pl.title.__zOrig_color; }
+      if (pl.subtitle) { saveOrigLightColor(pl.subtitle, 'color', lightText); pl.subtitle.color = isDark ? darkText : pl.subtitle.__zOrig_color; }
+      if (pl.datalabels && typeof pl.datalabels.color === 'string') { saveOrigLightColor(pl.datalabels, 'color', '#0f172a'); pl.datalabels.color = isDark ? '#f8fafc' : pl.datalabels.__zOrig_color; }
+    }
+
+    if (ch.data && Array.isArray(ch.data.datasets)) {
+      ch.data.datasets.forEach((ds) => {
+        if (ds && ds.datalabels && typeof ds.datalabels.color === 'string') {
+          saveOrigLightColor(ds.datalabels, 'color', '#0f172a');
+          ds.datalabels.color = isDark ? '#f8fafc' : ds.datalabels.__zOrig_color;
+        }
+      });
+    }
+  }
+
+  function getChartForCanvas(canvas) {
+    if (!canvas || typeof window.Chart === 'undefined') return null;
+    try {
+      if (typeof window.Chart.getChart === 'function') {
+        const found = window.Chart.getChart(canvas);
+        if (found) return found;
+      }
+      const list = window.Chart.instances ? Object.values(window.Chart.instances) : [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i] && list[i].canvas === canvas) return list[i];
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function syncAllChartsTheme() {
+    if (!ENABLE_CANVAS_FIX || isLightExporting || typeof window.Chart === 'undefined') return;
+    const isDark = isDarkThemeOnPage();
+    try {
+      window.Chart.defaults.color = isDark ? '#e2e8f0' : '#334155';
+      window.Chart.defaults.borderColor = isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.22)';
+      const instances = window.Chart.instances ? Object.values(window.Chart.instances) : [];
+      instances.forEach((ch) => {
+        if (!ch || !ch.canvas || !ch.canvas.isConnected) return;
+        applyChartThemeMode(ch, isDark);
+        try { ch.update('none'); } catch (_) {}
+      });
+    } catch (_) {}
+  }
+
+  /* 1) Chart.js / Canvas 다크모드 보정 + PPT 내보내기 시 흰 배경 라이트 스냅샷 */
+  if (ENABLE_CANVAS_FIX && typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.__zalnetDarkTextPatched) {
+    CanvasRenderingContext2D.prototype.__zalnetDarkTextPatched = true;
+    const origFillText = CanvasRenderingContext2D.prototype.fillText;
+    const origStrokeText = CanvasRenderingContext2D.prototype.strokeText;
+    const origDrawImage = CanvasRenderingContext2D.prototype.drawImage;
+
+    CanvasRenderingContext2D.prototype.fillText = function() {
+      if (isDarkCanvasActive(this.canvas) && typeof this.fillStyle === 'string') {
+        const c = parseCssColor(this.fillStyle);
+        if (c && c.a >= 0.3) {
+          const lum = getLum(c), sat = getSat(c);
+          if (lum < 145) {
+            const prev = this.fillStyle;
+            if (sat <= 38) {
+              const alpha = c.a < 1 ? c.a : 1;
+              this.fillStyle = lum < 82
+                ? (alpha < 1 ? 'rgba(248,250,252,' + alpha + ')' : '#f8fafc')
+                : (alpha < 1 ? 'rgba(203,213,225,' + alpha + ')' : '#cbd5e1');
+            } else {
+              this.fillStyle = brightenChromaticForDark(c);
+            }
+            try { return origFillText.apply(this, arguments); }
+            finally { this.fillStyle = prev; }
+          }
+        }
+      }
+      return origFillText.apply(this, arguments);
+    };
+
+    CanvasRenderingContext2D.prototype.strokeText = function() {
+      if (isDarkCanvasActive(this.canvas) && typeof this.strokeStyle === 'string') {
+        const c = parseCssColor(this.strokeStyle);
+        if (c && c.a >= 0.4 && getLum(c) > 215 && getSat(c) <= 35) {
+          const prev = this.strokeStyle;
+          this.strokeStyle = 'rgba(20, 21, 24, 0.92)';
+          try { return origStrokeText.apply(this, arguments); }
+          finally { this.strokeStyle = prev; }
+        }
+      }
+      return origStrokeText.apply(this, arguments);
+    };
+
+    function withLightChartSnapshot(canvas, fn) {
+      const chart = getChartForCanvas(canvas);
+      if (!chart) return fn(canvas, false);
+      isLightExporting = true;
+      window.__ZALNET_FORCE_LIGHT_CANVAS__ = true;
+      const prevDefColor = window.Chart && window.Chart.defaults ? window.Chart.defaults.color : undefined;
+      const prevDefBorder = window.Chart && window.Chart.defaults ? window.Chart.defaults.borderColor : undefined;
+      try {
+        if (window.Chart && window.Chart.defaults) {
+          window.Chart.defaults.color = '#334155';
+          window.Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.22)';
+        }
+        applyChartThemeMode(chart, false);
+        try { chart.update('none'); } catch (_) {}
+        return fn(canvas, true);
+      } finally {
+        if (window.Chart && window.Chart.defaults) {
+          if (prevDefColor !== undefined) window.Chart.defaults.color = prevDefColor;
+          if (prevDefBorder !== undefined) window.Chart.defaults.borderColor = prevDefBorder;
+        }
+        window.__ZALNET_FORCE_LIGHT_CANVAS__ = false;
+        if (canvas.isConnected && isDarkThemeOnPage()) {
+          applyChartThemeMode(chart, true);
+          try { chart.update('none'); } catch (_) {}
+        }
+        isLightExporting = false;
+      }
+    }
+
+    function compositeOnWhiteCanvas(srcCanvas) {
+      if (!srcCanvas || srcCanvas.width <= 0 || srcCanvas.height <= 0) return srcCanvas;
+      const tmp = document.createElement('canvas');
+      tmp.width = srcCanvas.width;
+      tmp.height = srcCanvas.height;
+      const tctx = tmp.getContext('2d');
+      if (!tctx) return srcCanvas;
+      tctx.fillStyle = '#ffffff';
+      tctx.fillRect(0, 0, tmp.width, tmp.height);
+      origDrawImage.call(tctx, srcCanvas, 0, 0);
+      return tmp;
+    }
+
+    CanvasRenderingContext2D.prototype.drawImage = function(source) {
+      if (!isLightExporting && isDarkThemeOnPage() && source instanceof HTMLCanvasElement && this.canvas !== source) {
+        if (getChartForCanvas(source)) {
+          const self = this, args = arguments;
+          return withLightChartSnapshot(source, () => origDrawImage.apply(self, args));
+        }
+      }
+      return origDrawImage.apply(this, arguments);
+    };
+
+    if (typeof HTMLCanvasElement !== 'undefined' && !HTMLCanvasElement.prototype.__zalnetPptLightPatched) {
+      HTMLCanvasElement.prototype.__zalnetPptLightPatched = true;
+      const origToDataURL = HTMLCanvasElement.prototype.toDataURL;
+      const origToBlob = HTMLCanvasElement.prototype.toBlob;
+
+      HTMLCanvasElement.prototype.toDataURL = function() {
+        if (!isLightExporting && isDarkThemeOnPage() && getChartForCanvas(this)) {
+          const args = arguments;
+          return withLightChartSnapshot(this, (c) => origToDataURL.apply(compositeOnWhiteCanvas(c), args));
+        }
+        return origToDataURL.apply(this, arguments);
+      };
+      if (typeof origToBlob === 'function') {
+        HTMLCanvasElement.prototype.toBlob = function() {
+          if (!isLightExporting && isDarkThemeOnPage() && getChartForCanvas(this)) {
+            const whiteBacked = withLightChartSnapshot(this, (c) => compositeOnWhiteCanvas(c));
+            return origToBlob.apply(whiteBacked, arguments);
+          }
+          return origToBlob.apply(this, arguments);
+        };
+      }
+    }
+  }
+
+  /* 2) 증분(Incremental) 다크모드 대비 보정 + 라이트모드 전환 시 임시 속성 완전 해제 */
+  const SKIP_TAGS = new Set(['SCRIPT','STYLE','LINK','META','SVG','PATH','LINE','CIRCLE','RECT','POLYLINE','POLYGON','IMG','CANVAS','BR','HR','OPTION']);
+  const CONTAINER_TAGS = new Set(['DIV','SECTION','ARTICLE','ASIDE','MAIN','FORM','TABLE','THEAD','TBODY','TFOOT','TR','TD','TH','UL','OL','LI','HEADER','FOOTER','NAV','P','DL','DT','DD']);
+
+  function getEffectiveBg(el) {
+    let cur = el;
+    for (let i = 0; i < 8 && cur && cur.nodeType === 1; i++) {
+      const c = parseCssColor(window.getComputedStyle(cur).backgroundColor);
+      if (c && c.a >= 0.55) return c;
+      cur = cur.parentElement;
+    }
+    return { r: 13, g: 14, b: 16, a: 1 };
+  }
+
+  function clearDarkContrastAttrs() {
+    document.querySelectorAll('[data-z-cf],[data-z-cb]').forEach((el) => {
+      el.removeAttribute('data-z-cf');
+      el.removeAttribute('data-z-cb');
+    });
+  }
+
+  function checkSingleNode(el) {
+    if (!el || el.nodeType !== 1 || SKIP_TAGS.has(el.tagName)) return;
+    if (el.closest('#zalnet-side-logo-dock, .zalnet-app-icon-squircle, .zalnet-theme-switch, .zalnet-logo-modal-backdrop')) return;
+
+    const cs = window.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return;
+
+    if (!IS_DARK_DEFAULT && CONTAINER_TAGS.has(el.tagName) && !el.hasAttribute('data-z-cb')) {
+      const ownBg = parseCssColor(cs.backgroundColor);
+      if (ownBg && ownBg.a >= 0.65) {
+        const bLum = getLum(ownBg), bSat = getSat(ownBg);
+        if (bSat <= 42 && bLum > 195) el.setAttribute('data-z-cb', bLum >= 242 ? 'surface' : 'subtle');
+        else if (bSat > 42 && bLum > 212) el.setAttribute('data-z-cb', 'tint');
+      }
+    }
+
+    if (el.hasAttribute('data-z-cf')) return;
+    const fg = parseCssColor(cs.color);
+    if (!fg || fg.a < 0.35) return;
+    const effBg = getEffectiveBg(el);
+    const bgLum = getLum(effBg), fgLum = getLum(fg), fgSat = getSat(fg);
+
+    if (bgLum < 95 && fgLum < 126) {
+      el.setAttribute('data-z-cf', fgSat <= 38 ? (fgLum < 80 ? 'ink' : 'sec') : classifyHueTag(fg));
+    } else if (bgLum > 195 && fgLum > 185) {
+      el.setAttribute('data-z-cf', 'dark-on-light');
+    }
+  }
+
+  function enforceDarkTextContrast(root) {
+    if (!document.body || !isDarkThemeOnPage()) return;
+    const scope = root && root.nodeType === 1 ? root : document.body;
+    if (scope !== document.body) checkSingleNode(scope);
+    const nodes = scope.querySelectorAll('*');
+    for (let i = 0; i < nodes.length; i++) checkSingleNode(nodes[i]);
+  }
+
+  let fullTimer = null;
+  let incTimer = null;
+  const pendingRoots = new Set();
+
+  function scheduleFullSync() {
+    clearTimeout(fullTimer);
+    pendingRoots.clear();
+    fullTimer = setTimeout(() => {
+      if (isDarkThemeOnPage()) {
+        enforceDarkTextContrast(document.body);
+      } else {
+        clearDarkContrastAttrs();
+      }
+      syncAllChartsTheme();
+    }, 120);
+  }
+
+  function scheduleIncrementalSync() {
+    clearTimeout(incTimer);
+    incTimer = setTimeout(() => {
+      if (!isDarkThemeOnPage()) { pendingRoots.clear(); return; }
+      if (pendingRoots.size > 35) {
+        pendingRoots.clear();
+        enforceDarkTextContrast(document.body);
+      } else {
+        const list = Array.from(pendingRoots);
+        pendingRoots.clear();
+        for (let i = 0; i < list.length; i++) {
+          if (list[i] && list[i].isConnected) enforceDarkTextContrast(list[i]);
+        }
+      }
+      if (ENABLE_CANVAS_FIX) syncAllChartsTheme();
+    }, 200);
+  }
+
+  function initContrastWatcher() {
+    scheduleFullSync();
+    setTimeout(syncAllChartsTheme, 450);
+
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => {
+        scheduleFullSync();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-zalnet-theme'] });
+
+      if (document.body) {
+        new MutationObserver((mutations) => {
+          if (!isDarkThemeOnPage()) return;
+          let added = false;
+          for (let i = 0; i < mutations.length; i++) {
+            const nodes = mutations[i].addedNodes;
+            for (let j = 0; j < nodes.length; j++) {
+              if (nodes[j].nodeType === 1) {
+                pendingRoots.add(nodes[j]);
+                added = true;
+              }
+            }
+          }
+          if (added) scheduleIncrementalSync();
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initContrastWatcher);
+  else initContrastWatcher();
+})();
+</script>
 </body>
 </html>
