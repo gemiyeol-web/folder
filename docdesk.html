@@ -34,7 +34,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DocDesk · 문서 관리 V1.6</title>
+  <title>DocDesk · 문서 관리 V1.7</title>
   <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -183,16 +183,8 @@ body[data-app=doc]{--accent:#bb2851;--wall:linear-gradient(125deg,#d2edff,#a8cff
 #odShell .od-track button{gap:6px;white-space:nowrap;border:0!important}
 #odTheme{margin-inline:auto}
 .deskMain svg,#dataPrefs svg{width:16px;height:16px;flex:none}
-#deskCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:13px}
-#deskCards>div,.glassCard,#odShell .file-card,#odShell main>section>div,.deskMain #previewDrawer{background:var(--face)!important;border:1px solid var(--rim)!important;border-radius:18px!important;box-shadow:var(--shade)!important;min-width:0}
-#deskCards>div{padding:12px 15px}
-#deskCards span{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--muted);font-size:12px;font-weight:640}
-#deskCards strong{display:block;font-size:clamp(17px,2cqw,22px);font-weight:760;letter-spacing:-.04em;line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
-#deskCards svg,#deskCards>div:first-child strong{color:var(--accent)}
-#deskCards strong.loss{color:var(--red)!important}
-#deskSummary,.glassActions,#deskCards span,.docFilters,.docStatus{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#deskSummary[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
-#deskSummary{height:37px;border-radius:13px!important}
+#odShell .file-card,#odShell main>section>div,.deskMain #previewDrawer{background:var(--face)!important;border:1px solid var(--rim)!important;border-radius:18px!important;box-shadow:var(--shade)!important;min-width:0}
+.glassActions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 body :is(.deskMain,.fixed,dialog) :is(button,label[for]):not(.od-track button,.absolute,.pin-btn,.card-folder-btn,.row-folder-btn,[style*="background-color"],[class*="w-5"],[class*="w-6"]){
  background:var(--face)!important;color:var(--ink)!important;border-radius:24px!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;padding:6px 12px;min-height:32px;cursor:pointer;font-weight:650}
 body :is(.deskMain,.fixed,dialog) button:enabled:hover{filter:brightness(1.055);box-shadow:var(--shade)!important}
@@ -218,9 +210,7 @@ body .fixed.inset-0>div{max-height:calc(94dvh - var(--top) - var(--bottom))!impo
 ::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#58719847;border-radius:12px}
-@container(max-width:780px){#deskCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){#odShell .deskMain{padding:15px 12px}}
-@media(max-width:550px){#deskCards>div{padding:9px}#deskCards{gap:6px}#deskCards span svg{display:none}#odShell .od-heading h1{font-size:18px}}
 
 #odShell button:not(.od-nav):focus-visible{outline:2px solid var(--accent)}
 #odRail .od-brand strong{white-space:nowrap}
@@ -233,13 +223,7 @@ body :is(.text-rose-400,.text-red-400){color:var(--red)!important}
 html:not(.dark) .text-amber-400{color:#a14c05!important}
 body :is(div,aside,section,span,thead,header,footer,pre,td):is([class*="bg-[#"],[class*="bg-zal-"],.excel-preview-table td){background:var(--panel)!important;border-color:var(--line)!important}
 body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
-.docToolbar{padding:12px 15px}
-.docFilters>div:first-child{flex:1;min-width:min(240px,100%)}
-.docFilters select{font-size:12px}
-#categoryFilterGroup{margin-top:10px}
 #odShell #categoryFilterGroup button[aria-pressed=true],#odShell .secondary{background:var(--lens)!important;color:var(--accent)!important}
-.docStatus{padding:12px 5px;font-size:12px;color:var(--muted)}
-#linkedDirsSummary{margin-left:auto}
 #quickTabsBar:not(:empty){padding:5px 2px 12px}
 .docWork{display:flex;align-items:flex-start;gap:12px}
 #mainScrollArea{container-type:inline-size;min-width:0;flex:1}
@@ -265,6 +249,49 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 #odShell .file-card button:is(.card-folder-icon-btn,.card-preview-btn){padding:0;display:grid;place-items:center}
 #settingsModal button.border-sky-400{color:var(--accent)!important;background:var(--lens)!important}
 #odShell .file-card [style*="background:linear"],#odShell .file-card [style*="background: linear"]{background:color-mix(in srgb,var(--cat-color) 16%,var(--paper))!important;color:var(--ink)!important;border:1px solid var(--rim);box-shadow:none}
+
+#odRail{overflow-x:hidden}
+#odRail .od-brand{min-width:0}
+#odRail .od-nav b{font-variant-numeric:tabular-nums;flex:none}
+#odRail .od-foot{flex:0 0 1px;min-height:1px;margin:6px 0}
+#openFilters{display:none}
+#odShell.compact #openFilters{display:flex}
+#docTools{flex:1 1 auto;min-height:132px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column;gap:9px;margin:8px -4px 0;padding:1px 4px 5px;font-size:12px;color:var(--ink)}
+#docTools>*{flex:none}
+#odShell.compact #docTools:not(:popover-open){display:none}
+#odShell.compact .od-foot{flex:1}
+#docTools:popover-open{position:fixed;inset:calc(var(--top) + 14px) auto auto 82px;margin:0;width:min(244px,100vw - 90px);max-height:calc(100dvh - var(--top) - var(--bottom) - 28px);min-height:0;padding:15px;border:1px solid var(--rim);border-radius:20px;box-shadow:0 12px 38px #13274238;background:var(--surface);backdrop-filter:blur(24px)}
+#docTools .toolLabel{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--muted);font-size:11px;font-weight:650;padding:0 4px}
+#docTools #dismissFilters{display:none}
+#docTools:popover-open #dismissFilters{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--face)}
+#docTools .docFilters{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#docTools .relative{width:100%}
+#docTools select,#docTools input{width:100%;font:500 12px/1.4 Pretendard,system-ui,sans-serif;min-height:34px;background-color:var(--panel)!important}
+#docTools input{padding:0 26px 0 11px}
+#docTools #gridSwitch{display:flex;width:100%;flex-wrap:nowrap}
+#odShell #gridSwitch button{width:50%;padding:0 3px!important}
+#docTools #categoryFilterGroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+#docTools :is(#categoryFilterGroup,#quickTagBar) button,#docTools #btnLoadDemo{padding:0 7px;min-height:30px;height:auto;width:100%;border-radius:15px;border:1px solid var(--rim)!important;background:var(--panel)!important;color:var(--ink)!important;font:600 11px/1.25 Pretendard,system-ui,sans-serif;gap:4px;cursor:pointer;overflow-wrap:anywhere}
+#docTools #categoryFilterGroup button span:last-child{min-width:0;text-align:left}
+#docTools #categoryFilterGroup button span:first-child{width:6px;height:6px}
+#docTools #categoryFilterGroup button:nth-last-child(2) span:first-child{width:auto;height:auto}
+#docTools #categoryFilterGroup button:nth-last-child(2){grid-column:1/-1;justify-content:center}
+#docTools #categoryFilterGroup button:last-child{grid-column:1/-1}
+#docTools :is(#categoryFilterGroup,#quickTagBar) button:hover,#docTools #quickTagBar button.bg-sky-500{background:var(--lens)!important;color:var(--accent)!important}
+#docTools #quickTagBar{gap:4px;padding-top:7px}
+#docTools #quickTagBar button{width:auto;min-height:25px;max-width:100%}
+#docTools .docStatus{margin-top:auto;padding:9px 10px;border-radius:13px;background:var(--panel);border:1px solid var(--rim);font-size:11px;display:flex;flex-direction:column;gap:3px;color:var(--muted)}
+#docTools #linkedDirsSummary{width:100%;cursor:help}
+#docTools #envStatusLabel{color:var(--green)!important}
+#docTools #envStatusLabel:before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+#docTools #btnLoadDemo{margin-top:4px}
+@media(max-height:760px){#docTools{gap:6px}#docTools .docStatus{margin-top:2px}}
+
+#docTools #categoryFilterGroup button:has(.typeName){padding:0 5px;gap:3px;font-size:10.5px;letter-spacing:-.02em}
+#docTools .typeName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#docTools #categoryFilterGroup .typeCount{flex:none;margin-left:auto;font-size:10px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#docTools #categoryFilterGroup button:nth-last-child(3):nth-child(odd){grid-column:1/-1}
+#docTools #categoryFilterGroup button:is(:last-child,:nth-last-child(2)){grid-column:auto}
 </style></head>
 <body data-app="doc">
 <div id="odShell"><aside id="odRail">
@@ -273,30 +300,23 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 <button class="od-nav" id="allDocs" aria-current="page" aria-label="전체 문서" onclick=""><i data-lucide="files"></i><span>전체 문서</span><b id="nAll">0</b></button>
 <button class="od-nav" id="pinnedDocs" aria-current="false" aria-label="고정 문서" onclick=""><i data-lucide="star"></i><span>고정 문서</span><b id="nPin">0</b></button>
 <button class="od-nav" id="dupDocs" aria-current="false" aria-label="중복 의심" onclick=""><i data-lucide="copy-check"></i><span>중복 의심</span><b id="nDup">0</b></button>
-<div class="od-foot"></div><button class="od-nav" id="btnChangeDirInline" aria-current="false" aria-label="폴더 관리" onclick=""><i data-lucide="folder-cog"></i><span>폴더 관리</span><b id="topFolderBadge">0</b></button>
-<button class="od-nav" id="btnOpenSettingsModal" aria-current="false" aria-label="설정" onclick=""><i data-lucide="settings"></i><span>설정</span></button>
-<div id="odTheme" class="od-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div></aside>
-<main class="deskMain"><div class="od-heading"><h1 id="deskTitle">전체 문서</h1><button id="deskSummary"><i data-lucide="chart-column"></i>요약 카드<i data-lucide="chevron-down"></i></button></div>
-<div id="deskCards"><div><span><em id="kl0" style="font-style:normal">전체 문서</em><i data-lucide="files"></i></span><strong id="kv0">0</strong></div>
-<div><span><em id="kl1" style="font-style:normal">고정 문서</em><i data-lucide="star"></i></span><strong id="kv1">0</strong></div>
-<div><span><em id="kl2" style="font-style:normal">중복 의심</em><i data-lucide="copy-check"></i></span><strong id="kv2">0</strong></div>
-<div><span><em id="kl3" style="font-style:normal">연결 폴더</em><i data-lucide="folders"></i></span><strong id="kv3">0</strong></div></div>
-<div class="glassCard docToolbar"><div class="docFilters">        <div class="relative w-56 sm:w-64">
+<button class="od-nav" id="openFilters" aria-controls="docTools" aria-label="검색 및 필터"><i data-lucide="search"></i></button>
+<section id="docTools" aria-label="문서 검색과 필터"><div class="toolLabel">문서 검색<button id="dismissFilters" aria-label="검색창 닫기"><i data-lucide="x"></i></button></div><div class="docFilters">        <div class="relative w-56 sm:w-64">
           <input
-            id="searchInput"
+            id="searchInput" aria-label="문서 검색"
             type="text"
-            placeholder="파일명, 폴더명, #해시태그 검색..."
+            placeholder="파일명, 폴더명, #태그"
             class="w-full h-8 pl-3 pr-7 rounded bg-zal-card border border-zal-border text-zal-text placeholder-zal-muted text-[12px] outline-none focus:border-sky-500/60 transition"
           />
           <button id="searchClear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zal-muted hover:text-white text-xs">✕</button>
         </div>
-        <select id="dateFilter" class="h-8 px-2.5 rounded bg-zal-card border border-zal-border text-zal-text text-[11.5px] outline-none focus:border-zal-borderLight">
+        <select id="dateFilter" aria-label="수정 기간" class="h-8 px-2.5 rounded bg-zal-card border border-zal-border text-zal-text text-[11.5px] outline-none focus:border-zal-borderLight">
           <option value="all">전체 기간</option>
           <option value="today">오늘 수정</option>
           <option value="7d">최근 7일</option>
           <option value="30d">최근 30일</option>
         </select>
-          <select id="sortSelect" class="h-8 px-2.5 rounded bg-zal-card border border-zal-border text-zal-text text-[11.5px] outline-none focus:border-zal-borderLight">
+          <select id="sortSelect" aria-label="정렬 기준" class="h-8 px-2.5 rounded bg-zal-card border border-zal-border text-zal-text text-[11.5px] outline-none focus:border-zal-borderLight">
             <option value="mtime-desc">수정일 최신순</option>
             <option value="name-asc">이름 오름차순</option>
             <option value="size-desc">파일 크기순</option>
@@ -305,12 +325,17 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 <div id="gridSwitch" class="od-track">          <button id="btnViewGrid" title="카드 그리드 열 수 전환 (3열 → 4열 → 5열)" class="h-8 px-2.5 bg-white text-[#0B0D10] flex items-center justify-center gap-1 font-mono text-[11px] font-bold transition">
             <span>⊞</span><span>3열</span>
           </button>
-          <button id="btnViewList" title="리스트 테이블 보기" class="h-8 w-8 bg-zal-card text-zal-muted hover:text-white flex items-center justify-center text-xs transition">☰</button>
-</div></div>      <div class="flex items-center gap-1.5 flex-wrap" id="categoryFilterGroup"></div>    <div id="quickTagBar" class="hidden items-center gap-1.5 flex-wrap pt-1 border-t border-zal-border/60"></div></div>
+          <button id="btnViewList" title="리스트 테이블 보기" class="h-8 w-8 bg-zal-card text-zal-muted hover:text-white flex items-center justify-center text-xs transition">☰ 목록</button>
+</div></div>      <div class="toolLabel">파일 형식</div><div class="flex items-center gap-1.5 flex-wrap" id="categoryFilterGroup" aria-label="파일 형식"></div>    <div id="quickTagBar" class="hidden items-center gap-1.5 flex-wrap pt-1 border-t border-zal-border/60"></div>
 <div class="docStatus">      <span id="envStatusLabel" class="text-sky-400 font-semibold">SOURCE: DETECTING...</span>      <span id="fileCountSummary">SHOWING 0 / 0 FILES</span>      <span id="linkedDirsSummary" class="text-zal-text truncate max-w-[260px] sm:max-w-[420px]">연동된 로컬 폴더 없음</span>      <button id="btnLoadDemo" class="hidden px-2 py-0.5 rounded bg-zal-card border border-zal-border text-zal-muted hover:text-white text-[10px] font-sans transition">
         샘플 복원
       </button>
 </div>
+</section>
+<div class="od-foot"></div><button class="od-nav" id="btnChangeDirInline" aria-current="false" aria-label="연결 폴더 관리" onclick=""><i data-lucide="folder-cog"></i><span>연결 폴더</span><b id="topFolderBadge">0</b></button>
+<button class="od-nav" id="btnOpenSettingsModal" aria-current="false" aria-label="설정" onclick=""><i data-lucide="settings"></i><span>설정</span></button>
+<div id="odTheme" class="od-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div></aside>
+<main class="deskMain"><div class="od-heading"><h1 id="deskTitle">전체 문서</h1></div>
 <div class="glassActions">    <div id="quickTabsBar" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar px-2"></div>      <button id="btnCloseAllTabs" class="hidden h-7 px-2.5 rounded bg-[#261418] border border-rose-900/70 text-rose-400 hover:bg-rose-950 text-[11px] font-semibold items-center gap-1 transition">
         <span>✕ 탭 닫기</span>
       </button>
@@ -1874,9 +1899,8 @@ const selected=[...state.activeSmarts].pop();
  find(id).setAttribute('aria-current',selected===key?'page':'false');
  find(id).classList.toggle('secondary',state.activeSmarts.has(key)&&selected!==key);
 });
-[counts.all,counts.pinned,counts.dup,state.folders.filter(f=>f.enabled).length].forEach((value,i)=>{
- find('kv'+i).textContent=value.toLocaleString();
- if(i<3)find(['nAll','nPin','nDup'][i]).textContent=value;
+[counts.all,counts.pinned,counts.dup].forEach((value,i)=>{
+ find(['nAll','nPin','nDup'][i]).textContent=value.toLocaleString();
 });
 window.refreshGlass?.(true);
 
@@ -1918,7 +1942,7 @@ window.refreshGlass?.(true);
           : `h-8 px-3 rounded bg-zal-card border border-zal-border ${catCount === 0 ? "text-zal-dim" : "text-zal-muted"} hover:text-white font-mono text-[11.5px] font-semibold flex items-center gap-1.5 transition`;
         btn.innerHTML = `
           <span class="w-2 h-2 rounded-full shrink-0" style="background:${cat.color}; opacity:${catCount === 0 && !active ? "0.45" : "1"}"></span>
-          <span>${escapeHtml(cat.label)} (${catCount})</span>
+          <span class="typeName">${escapeHtml(cat.label)}</span><span class="typeCount">${catCount}</span>
         `;
 btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => toggleFilterItem("cat", cat.id);
         group.appendChild(btn);
@@ -1972,7 +1996,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
       const refreshBtn = document.createElement("button");
       refreshBtn.title = "폴더 다시 스캔";
       refreshBtn.className = "h-8 w-8 rounded bg-zal-card border border-zal-border text-zal-muted hover:text-white flex items-center justify-center transition";
-      refreshBtn.textContent = "↻";
+      refreshBtn.textContent = "↻ 새로고침";
       refreshBtn.onclick = async () => {
         await scanAllFolders();
         showToast("파일 목록을 갱신했습니다.");
@@ -2230,7 +2254,7 @@ if(window.scrollY>0)window.scrollTo(0,0);
     // =========================================================================
     function updateHeaderFolderStatus() {
       const enabledFolders = state.folders.filter(f => f.enabled);
-      document.getElementById("topFolderBadge").textContent = state.folders.length;
+      document.getElementById("topFolderBadge").textContent = state.folders.filter(f=>f.enabled).length;
 
       const envLabel = document.getElementById("envStatusLabel");
       const demoBtn = document.getElementById("btnLoadDemo");
@@ -2257,6 +2281,7 @@ envLabel.textContent="브라우저 연결";
       } else {
         dirSummary.textContent = enabledFolders.map(f => f.path).join("  |  ");
       }
+      dirSummary.title=dirSummary.textContent;
     }
 
     function renderModalFolderList() {
@@ -2608,7 +2633,7 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
 
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
           e.preventDefault();
-          searchInput.focus();
+          window.focusDocSearch();
         } else if (e.key === "Escape") {
           if (state.deleteArmedFileId) {
             resetDeleteArmState();
@@ -2843,20 +2868,14 @@ function sync(animate=false){
  if($('modeSwitch'))setTrack('modeSwitch',$(simCalcMode==='forward'?'forward':'reverse'),animate);
 }
 window.refreshGlass=sync;
-const summary=$('deskSummary');
-function toggleCards(hide){
- $('deskCards').hidden=hide;
- summary.setAttribute('aria-expanded',String(!hide))
-}
-const summaryKey='desk.summary.'+document.body.dataset.app;
-try{toggleCards(localStorage.getItem(summaryKey)==='hide')}catch{}
-summary.onclick=()=>{toggleCards(!$('deskCards').hidden);try{localStorage.setItem(summaryKey,$('deskCards').hidden?'hide':'show')}catch{}};
-if($('dataPrefs')){
- const d=$('dataPrefs');
- $('dataPrefsOpen').onclick=()=>d.showModal();
- d.addEventListener('click',ev=>{if(ev.target.closest('button'))d.close()},true);
- $('importFileInput').addEventListener('change',()=>d.close(),true);
-}
+const tools=$('docTools'),trigger=$('openFilters');
+window.focusDocSearch=()=>{
+ if(tools.hasAttribute('popover')&&!tools.matches(':popover-open'))tools.showPopover();
+ $('searchInput').focus()
+};
+trigger.onclick=()=>tools.matches(':popover-open')?tools.hidePopover():window.focusDocSearch();
+$('dismissFilters').onclick=()=>tools.hidePopover();
+tools.addEventListener('toggle',()=>{trigger.setAttribute('aria-expanded',String(tools.matches(':popover-open')));sync()});
 new MutationObserver(()=>sync(true)).observe(root,{attributes:true,attributeFilter:['data-zalnet-pref']});
 let timer;
 function layout(){
@@ -2864,6 +2883,9 @@ function layout(){
  document.body.style.setProperty('--top',cs.paddingTop);
  document.body.style.setProperty('--bottom',cs.paddingBottom);
  const mini=shell.classList.contains('folded')||matchMedia('(max-width:900px)').matches;
+ shell.classList.toggle('compact',mini);
+ if(mini&&!tools.hasAttribute('popover'))tools.setAttribute('popover','auto');
+ if(!mini&&tools.hasAttribute('popover'))tools.removeAttribute('popover');
  fold.setAttribute('aria-expanded',String(!mini));fold.setAttribute('aria-label',mini?'사이드바 펼치기':'사이드바 접기');
  [...nav,...rail.querySelectorAll('#odTools [aria-label]')].forEach(b=>{if(mini)b.title=b.getAttribute('aria-label');else b.removeAttribute('title')});
  sync()
