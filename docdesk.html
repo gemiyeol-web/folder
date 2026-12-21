@@ -232,10 +232,43 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 @container(max-width:750px){#filesRenderHost.grid{--cap:2}}
 @container(max-width:495px){#filesRenderHost.grid{--cap:1}}
 #filesContainer>div:has(table){overflow:auto;border-radius:16px}
-#filesContainer table{min-width:740px}
-#odShell .file-card{content-visibility:auto;contain-intrinsic-size:auto 188px;transition:transform .16s,box-shadow .16s}
-#odShell .file-card:hover{transform:translateY(-2px);background:var(--lens)!important}
-#odShell .file-card.is-selected,#odShell .file-row.is-selected{outline:2px solid var(--accent);outline-offset:-2px}
+#filesContainer table{min-width:660px}
+#filesContainer .file-row-title{overflow-wrap:anywhere}
+#filesContainer .file-row td:last-child{white-space:nowrap}
+#odShell #filesContainer{
+ --doc-hover:linear-gradient(125deg,#fffffff5,#e7f5ffdc);
+ --doc-select:linear-gradient(125deg,#fff8fbfa,#ffdceaeb);
+ --doc-row-hover:#f2faffed;--doc-row-select:#ffe9f1fa;
+ --doc-edge:#4e86bf;--doc-mark:#bd2152;--doc-title:#93143e
+}
+.dark #odShell #filesContainer{
+ --doc-hover:linear-gradient(125deg,#394f70f5,#283e5bf2);
+ --doc-select:linear-gradient(125deg,#59324cf7,#432840f5);
+ --doc-row-hover:#344b68;--doc-row-select:#502d45;
+ --doc-edge:#96ccff;--doc-mark:#ff9ebc;--doc-title:#ffd4e3
+}
+#odShell .file-card{content-visibility:auto;contain-intrinsic-size:auto 188px;transition:box-shadow .15s,border-color .15s}
+#odShell .file-card:not(.is-selected):hover{
+ background:var(--doc-hover)!important;border-color:var(--doc-edge)!important;
+ box-shadow:inset 3px 0 var(--doc-edge),0 5px 14px #1e47732b,inset 0 1px var(--rim)!important
+}
+#odShell .file-card.is-selected{
+ background:var(--doc-select)!important;border-color:var(--doc-mark)!important;
+ box-shadow:inset 4px 0 var(--doc-mark),inset 0 1px var(--rim),0 4px 12px #8f1e461a!important
+}
+#odShell .is-selected :is(.file-card-title,.file-row-title){color:var(--doc-title)!important}
+#odShell .file-row:not(.is-selected):hover>td{background:var(--doc-row-hover)!important}
+#odShell .file-row:not(.is-selected):hover>td:first-child{box-shadow:inset 4px 0 var(--doc-edge)}
+#odShell .file-row.is-selected>td{background:var(--doc-row-select)!important}
+#odShell .file-row.is-selected>td:first-child{box-shadow:inset 5px 0 var(--doc-mark)}
+#odShell .file-card .doc-file-tools{position:relative;min-width:0}
+#odShell .file-card.is-selected .doc-file-tools::before{
+ content:"";display:block;flex:none;width:18px;height:18px;border-radius:50%;
+ background:#bb2150 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+ box-shadow:0 0 0 1px var(--rim)
+}
+@media(prefers-reduced-motion:reduce){#odShell .file-card{transition:none}}
+@media(forced-colors:active){#odShell .file-item-node.is-selected{outline:3px solid Highlight;outline-offset:-3px}}
 #odShell .file-card-title{font-size:14px;overflow-wrap:anywhere}
 #odShell .file-card button{white-space:nowrap}
 #odShell #previewDrawer{position:sticky;top:calc(var(--top) + 15px);width:min(48%,480px);height:calc(100dvh - var(--top) - var(--bottom) - 30px);overflow:hidden}
@@ -244,6 +277,8 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 @container(max-width:820px){.docWork{flex-direction:column}#mainScrollArea{width:100%}#odShell #previewDrawer{order:-1;position:relative;top:auto;width:100%;max-width:none;height:55dvh}}
 
 #odShell .pin-btn{background:var(--face)!important;border:1px solid var(--rim)!important;border-radius:50%;font-size:15px}
+#odShell .doc-pinned{display:inline-block;padding:1px 6px;border-radius:10px;background:#fff1c7;color:#734008!important;font-weight:700;font-size:10px;line-height:14px}
+#odShell .pin-btn[aria-pressed="true"]{background:#ffe7a2!important;color:#804000!important}
 #odShell .pin-btn:hover{color:var(--accent)!important}
 #odShell .file-card button:is(.card-folder-icon-btn,.card-preview-btn){padding:0;display:grid;place-items:center}
 #settingsModal button.border-sky-400{color:var(--accent)!important;background:var(--lens)!important}
@@ -1784,19 +1819,41 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
       });
     }
 
+    function localMidnight(ms) {
+      const d = new Date(ms);
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    }
+
+    let todayTimer;
+    function scheduleTodayRefresh() {
+      clearTimeout(todayTimer);
+      if (state.dateRange !== "today") return;
+      const now = Date.now();
+      const start = localMidnight(now);
+      const end = new Date(start);
+      end.setDate(end.getDate() + 1);
+      todayTimer = setTimeout(() => {
+        if (state.dateRange !== "today") return;
+        scheduleTodayRefresh();
+        updateCounts();
+        renderFiles();
+      }, end.getTime() - now + 50);
+    }
+
     // 기간 필터 및 검색어 조건이 반영된 기준 목록 (카테고리 카운트 및 최종 필터 공용)
     function getDateAndSearchMatchedFiles() {
       const now = Date.now();
       const dayMs = 86400000;
+      const todayStart = localMidnight(now);
       const rawQ = state.search.trim().toLowerCase();
       const isTagOnlySearch = rawQ.startsWith("#") && rawQ.length > 1;
       const cleanQ = rawQ.replace(/^#+/, "");
 
       return getVisibleBaseFiles()
         .filter(f => {
-          // 핀 고정(★)된 중요 문서는 기간 필터에 관계없이 항상 표시
+          // 고정 문서는 기간을 무시하되 검색과 유형 필터는 그대로 적용한다.
           if (state.pinned.has(f.path)) return true;
-          if (state.dateRange === "today") return now - f.mtime < dayMs;
+          if (state.dateRange === "today") return f.mtime >= todayStart && f.mtime <= now;
           if (state.dateRange === "7d") return now - f.mtime < dayMs * 7;
           if (state.dateRange === "30d") return now - f.mtime < dayMs * 30;
           return true;
@@ -1992,6 +2049,11 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
       }
     }
 
+    function pinnedLabel(pinned) {
+      return pinned && state.dateRange !== 'all'
+        ? '<span class="doc-pinned" title="고정 문서는 기간에 상관없이 표시됩니다">고정</span>' : '';
+    }
+
     function createListRowElement(file) {
       const isSelected = state.selectedFile && state.selectedFile.id === file.id;
       const isPinned = state.pinned.has(file.path);
@@ -2004,7 +2066,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
       tr.className = `file-item-node file-row cursor-pointer ${isSelected ? "is-selected" : ""}`;
       tr.innerHTML = `
         <td class="py-2.5 px-3 text-center">
-          <button class="pin-btn text-sm ${isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"}">★</button>
+          <button aria-label="문서 고정" aria-pressed="${isPinned}" class="pin-btn text-sm ${isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"}">★</button>
         </td>
         <td class="py-2.5 px-3">
           <div class="flex items-center gap-2 flex-wrap">
@@ -2017,7 +2079,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
           <button class="row-folder-btn font-mono text-[11px] text-zal-muted hover:text-sky-300 hover:underline truncate max-w-[130px] text-left" title="클릭하여 폴더 위치 열기">📁 ${escapeHtml(file.folderName)}</button>
         </td>
         <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted">${formatBytes(file.size)}</td>
-        <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted">${formatDate(file.mtime)}</td>
+        <td class="py-2.5 px-3 font-mono text-[11px] text-zal-muted">${formatDate(file.mtime)} ${pinnedLabel(isPinned)}</td>
         <td class="py-2.5 px-3 text-right">
           <button class="open-native-btn px-2.5 py-1 rounded bg-white text-[#0B0D10] font-bold text-[10.5px] hover:bg-slate-200">열기</button>
         </td>
@@ -2065,9 +2127,9 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
               <span class="text-zal-dim">·</span>
               <button class="card-folder-btn font-mono text-[10px] text-zal-muted hover:text-sky-300 hover:underline truncate text-left" title="클릭하여 탐색기에서 폴더 위치 열기">📁 ${escapeHtml(file.folderName)}</button>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
+            <div class="doc-file-tools flex items-center gap-1 shrink-0">
               ${isDup ? `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-400">중복 의심</span>` : ""}
-              <button class="pin-btn h-6 w-6 rounded bg-[#0E1116] border border-zal-border hover:border-amber-500/50 flex items-center justify-center text-xs ${
+              <button aria-label="문서 고정" aria-pressed="${isPinned}" class="pin-btn h-6 w-6 rounded bg-[#0E1116] border border-zal-border hover:border-amber-500/50 flex items-center justify-center text-xs ${
                 isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"
               }" title="핀 고정">★</button>
             </div>
@@ -2092,7 +2154,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
 
         <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-2.5"} pt-1">
           <div class="font-mono text-[10px] text-zal-muted leading-relaxed truncate">
-            <div>수정일 ${formatDate(file.mtime)}</div>
+            <div>수정일 ${formatDate(file.mtime)} ${pinnedLabel(isPinned)}</div>
           </div>
           <div class="flex items-center gap-1.5">
             <button class="card-open-btn flex-1 ${actionBtnClass} rounded bg-[#0E1116] hover:bg-white text-white hover:text-[#0B0D10] border border-zal-borderLight font-mono font-bold tracking-wider transition">
@@ -2158,6 +2220,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
     function renderFiles() {
       const scopedCount = getDateAndSearchMatchedFiles().length;
       const files = getFilteredFiles();
+      if (state.dateRange !== "all" && state.selectedFile && !files.some(f => f.id === state.selectedFile.id)) closeQuickPreview();
       state.currentFilteredList = files;
       state.renderedCount = 0;
 
@@ -2511,6 +2574,7 @@ envLabel.textContent="브라우저 연결";
 
       document.getElementById("dateFilter").onchange = e => {
         state.dateRange = e.target.value;
+        scheduleTodayRefresh();
         updateCounts();
         renderFiles();
       };
