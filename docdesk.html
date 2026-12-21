@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" class="dark">
 <head>
-<style>@layer deskNoLogo{html body :is(#zalnet-side-logo-dock,#zalnet-brand-logo-modal,#brand-logo-button,#btnLogoSlot,#zalnet-coupang-logo-modal){display:none!important}}</style>
+
 <style id="zalnet-series-v910-boot-guard-css">html.zalnet-v910-booting{background-color:#f8fafc}html.zalnet-v910-booting.zalnet-v910-boot-dark{background-color:#0b1120}html.zalnet-v910-booting body{opacity:0;pointer-events:none;animation:zalnetV910FailSafe 0.10s ease-out 0.72s forwards}html.zalnet-v910-revealing body{opacity:1;pointer-events:auto;transition:opacity 0.10s ease-out}@keyframes zalnetV910FailSafe{to{opacity:1;pointer-events:auto}}</style>
 <script id="zalnet-series-v910-boot-guard-js">
 (function(){
@@ -123,7 +123,7 @@
 body{--ink:#172238;--muted:#50617b;--accent:#0f766e;--line:#5675a126;--rim:#ffffffbd;--hover:#ffffff42;--face:linear-gradient(135deg,#ffffffac,#ffffff55);--lens:linear-gradient(145deg,#fffffff5,#ffffff63);--shade:0 4px 12px #29497717,inset 0 1px 0 var(--rim);--panel:#ffffff42;--wall:linear-gradient(135deg,#cfe6ff,#90c4fc 45%,#79bdca);--space:14px;--top:0px;--bottom:0px;
 font:14px/1.5 Pretendard,system-ui,sans-serif!important;background:var(--zalnet-desktop-wallpaper,var(--wall)) center/cover fixed!important;color:var(--ink)!important;padding:var(--space)!important;min-height:calc(100dvh - var(--top) - var(--bottom))!important;margin:0!important}
 .dark body{color-scheme:dark;--ink:#f1f4ff;--muted:#bfcee7;--accent:#67e8cf;--line:#cbd5ff26;--rim:#ffffff30;--hover:#ffffff0b;--face:linear-gradient(140deg,#243556cf,#1c2949a8);--lens:linear-gradient(145deg,#ffffff36,#ffffff13);--panel:#0d1a39ad;--wall:linear-gradient(125deg,#12182e,#333568,#19375c)}
-#toastContainer{bottom:calc(var(--bottom) + 20px)!important}
+
 body .fixed.inset-0{top:var(--top)!important;bottom:var(--bottom)!important;backdrop-filter:blur(9px);background:#111b3544!important}
 
 
@@ -138,7 +138,7 @@ body .fixed.inset-0{top:var(--top)!important;bottom:var(--bottom)!important;back
 #odRail small{flex:0 0 21px;font:600 12px/21px Pretendard,sans-serif;color:var(--muted);padding-inline:12px}
 .od-nav{display:flex;align-items:center;flex:none;height:40px;padding:0 13px;gap:12px;font-size:14px;font-weight:570;border-radius:40px;white-space:nowrap}
 .od-nav b,.od-state{margin-left:auto;background:var(--face);font-size:11px;border:1px solid var(--rim);padding:0 6px;border-radius:40px}
-.od-state{margin:0}
+
 .od-nav[aria-current=page]{font-weight:740}
 .od-nav:not([aria-current=page]):hover,#odFold:hover,.od-track button:hover{background:var(--hover)!important}
 #odRail svg{width:18px;height:18px;stroke-width:1.8}
@@ -184,7 +184,7 @@ body[data-app=doc]{--accent:#bb2851;--wall:linear-gradient(125deg,#d2edff,#a8cff
 #odTheme{margin-inline:auto}
 .deskMain svg,#dataPrefs svg{width:16px;height:16px;flex:none}
 #odShell .file-card,#odShell main>section>div,.deskMain #previewDrawer{background:var(--face)!important;border:1px solid var(--rim)!important;border-radius:18px!important;box-shadow:var(--shade)!important;min-width:0}
-.glassActions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+
 body :is(.deskMain,.fixed,dialog) :is(button,label[for]):not(.od-track button,.absolute,.pin-btn,.card-folder-btn,.row-folder-btn,[style*="background-color"],[class*="w-5"],[class*="w-6"]){
  background:var(--face)!important;color:var(--ink)!important;border-radius:24px!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;padding:6px 12px;min-height:32px;cursor:pointer;font-weight:650}
 body :is(.deskMain,.fixed,dialog) button:enabled:hover{filter:brightness(1.055);box-shadow:var(--shade)!important}
@@ -198,14 +198,14 @@ body table input{min-height:28px!important}
 body table tbody tr:hover>td{background:var(--surface)!important}
 body[data-app] .fixed.inset-0>div,#dataPrefs{background:radial-gradient(ellipse at right top,#acf3ed44,transparent 55%),linear-gradient(135deg,var(--surface),var(--paper))!important;color:var(--ink);border-radius:22px!important;border:1px solid var(--rim);box-shadow:0 20px 62px #10294a42}
 body .fixed.inset-0>div{max-height:calc(94dvh - var(--top) - var(--bottom))!important;overflow:auto}
-#toastBox,#toastContainer{bottom:calc(var(--bottom) + 20px)!important;max-width:90vw}
-#toastBox>div,#toastContainer>div{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--rim)!important;border-radius:16px!important;box-shadow:var(--shade)}
-#dataPrefs{margin:auto;width:min(400px,92vw);padding:20px}
-#dataPrefs::backdrop{background:#13294a55;backdrop-filter:blur(7px)}
-#dataPrefs h2{font-weight:750;font-size:17px}
-#dataPrefs .glassActions{justify-content:space-between;margin-bottom:14px}
-#dataPrefs .glassActions>*{display:inline-flex;align-items:center;gap:6px}
-#dataPrefs small{display:block;margin-bottom:14px;color:var(--muted)}
+
+
+
+
+
+
+
+
 #dataPrefs button[onclick*="reset"]{color:var(--red)!important}
 ::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -510,7 +510,7 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
     </div>
   </div>
 
-  <div id="toastBox" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  
 
   <script>
     // =========================================================================
@@ -2699,7 +2699,7 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
   const DEFAULT_ICON_BG = 'linear-gradient(135deg, #fb7185 0%, #e11d48 100%)';
   const DEFAULT_LIGHT_TEXT = '#be123c';
   const DEFAULT_DARK_TEXT = '#fb7185';
-  const APP_SVG_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" fill="rgba(255,255,255,0.22)"/><line x1="9" y1="14" x2="15" y2="14"/></svg>';
+
 
   const PALETTE_BY_HEX = {
     '#f97316': { iconBg: 'linear-gradient(135deg, #fb923c 0%, #ea580c 100%)', lightText: '#c2410c', darkText: '#fb923c' },
@@ -2714,7 +2714,6 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
   };
 
   let launcherTheme = null;
-  let scanTimer = null;
 
   function getSystemTheme() {
     return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
@@ -2867,6 +2866,11 @@ const observer=new ResizeObserver(()=>sync());
 [rail,...document.querySelectorAll('.od-track')].forEach(el=>observer.observe(el));
 window.addEventListener('resize',layout);
 window.addEventListener('load',layout);
-new MutationObserver(layout).observe(document.head,{childList:true,subtree:true});
+// Only the host inset stylesheet can change the launcher offsets.
+let insetFrame=0;
+new MutationObserver(records=>{
+ if(insetFrame||!records.some(r=>r.target.id==='z-v70-child-pad'||r.target.parentElement?.id==='z-v70-child-pad'||[...r.addedNodes,...r.removedNodes].some(el=>el.id==='z-v70-child-pad')))return;
+ insetFrame=requestAnimationFrame(()=>{insetFrame=0;layout()})
+}).observe(document.head,{childList:true,subtree:true,characterData:true});
 layout()
 })();</script></body></html>
