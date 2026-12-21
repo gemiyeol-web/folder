@@ -34,7 +34,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DocDesk · 문서 관리 V1.8</title>
+  <title>DocDesk · 문서 관리 V1.9</title>
   <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -253,6 +253,14 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 #odRail .od-brand{min-width:0}
 #odRail .od-nav b{font-variant-numeric:tabular-nums;flex:none}
 #odRail .od-foot{flex:0 0 1px;min-height:1px;margin:6px 0}
+#miniTypes{display:none}
+#odShell.compact #miniTypes:not(:empty){display:flex;flex:none;flex-direction:column;gap:4px;border-top:1px solid var(--line);margin-top:4px;padding-top:9px}
+#miniTypes button{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:36px;border-radius:20px;font:700 11px/1 Pretendard,system-ui,sans-serif;letter-spacing:-.025em;color:var(--ink);background:var(--panel);border:1px solid var(--rim);transition:background .15s,box-shadow .15s}
+#miniTypes button::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--type-color)}
+#miniTypes button:hover{background:var(--hover)}
+#miniTypes button[aria-pressed=true]{background:var(--lens);box-shadow:var(--shade),inset 0 0 0 1.5px var(--type-color)}
+#miniTypes button[aria-pressed=true]::before{box-shadow:0 0 0 3px color-mix(in srgb,var(--type-color) 18%,transparent)}
+@media(max-height:740px){#miniTypes button{height:30px}#odShell.compact #miniTypes:not(:empty){gap:3px;padding-top:5px;margin-top:0}}
 #openFilters{display:none}
 #odShell.compact #openFilters{display:flex}
 #docTools{flex:1 1 auto;min-height:132px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column;gap:9px;margin:8px -4px 0;padding:1px 4px 5px;font-size:12px;color:var(--ink)}
@@ -300,6 +308,7 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 <button class="od-nav" id="pinnedDocs" aria-current="false" aria-label="고정 문서" onclick=""><i data-lucide="star"></i><span>고정 문서</span><b id="nPin">0</b></button>
 <button class="od-nav" id="dupDocs" aria-current="false" aria-label="중복 의심" onclick=""><i data-lucide="copy-check"></i><span>중복 의심</span><b id="nDup">0</b></button>
 <button class="od-nav" id="openFilters" aria-controls="docTools" aria-label="검색 및 필터"><i data-lucide="search"></i></button>
+<div id="miniTypes" role="group" aria-label="파일 형식"></div>
 <section id="docTools" aria-label="문서 검색과 필터"><div class="toolLabel">문서 검색<button id="dismissFilters" aria-label="검색창 닫기"><i data-lucide="x"></i></button></div><div class="docFilters">        <div class="relative w-56 sm:w-64">
           <input
             id="searchInput" aria-label="문서 검색"
@@ -1835,36 +1844,11 @@ const selected=[...state.activeSmarts].pop();
 [counts.all,counts.pinned,counts.dup].forEach((value,i)=>{
  find(['nAll','nPin','nDup'][i]).textContent=value.toLocaleString();
 });
-window.refreshGlass?.(true);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+const miniTypes=find('miniTypes');
+      const miniFocus=miniTypes.contains(document.activeElement)?document.activeElement.dataset.typeId:null;
+      const miniButtons=new Map([...miniTypes.children].map(b=>[b.dataset.typeId,b]));
+      const shortNames=new Map([['excel','XLS'],['word','DOC'],['ppt','PPT'],['pdf','PDF'],['img','IMG']]);
+      const activeButtons=[];
       // 3. 문서 카테고리 버튼 (EXCEL, WORD, PPT, PDF, IMAGE ...)
       state.categories.filter(c => c.enabled).forEach(cat => {
         const active = state.activeCategories.has(cat.id);
@@ -1879,17 +1863,22 @@ window.refreshGlass?.(true);
         `;
 btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => toggleFilterItem("cat", cat.id);
         group.appendChild(btn);
+        const mini=miniButtons.get(cat.id)||document.createElement('button');
+        mini.type='button';
+        mini.dataset.typeId=cat.id;
+        mini.style.setProperty('--type-color',cat.color);
+        mini.textContent=shortNames.get(cat.id)||Array.from(cat.label).slice(0,3).join('');
+        mini.title=cat.label+' · '+catCount.toLocaleString()+'건';
+        mini.setAttribute('aria-label',mini.title);
+        mini.setAttribute('aria-pressed',String(active));
+        mini.onclick=btn.onclick;
+        activeButtons.push(mini);
       });
-
-
-
-
-
-
-
-
-
-
+      if(miniTypes.children.length!==activeButtons.length||activeButtons.some((b,i)=>b!==miniTypes.children[i])){
+        miniTypes.replaceChildren(...activeButtons);
+        if(miniFocus)miniButtons.get(miniFocus)?.focus({preventScroll:true});
+      }
+      window.refreshGlass?.(true);
 
       // 5. 다중 선택 토글 버튼
       const multiBtn = document.createElement("button");
