@@ -346,6 +346,25 @@ html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#
 #docTools .desk-find #searchInput:focus{outline:2px solid var(--find-key)!important;outline-offset:1px!important}
 #docTools .desk-find .desk-find-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;color:var(--find-key)!important;z-index:1}
 #docTools .desk-find #searchClear{position:absolute!important;top:50%!important;right:6px!important;translate:none!important;transform:translateY(-50%)!important;width:23px!important;height:23px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;color:var(--find-ink)!important;background:#869db833!important;line-height:23px!important}
+
+#docSelection:not([hidden]),#docDeleteDialog footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#docSelection,#docDeleteDialog{border:1px solid var(--rim);background:var(--face),#eef6ffed;color:var(--ink);box-shadow:0 10px 34px #15254138;backdrop-filter:blur(22px)}
+.dark :is(#docSelection,#docDeleteDialog){background:var(--face),#14213bec}
+#docSelection{position:fixed;bottom:calc(var(--bottom) + 18px);left:50%;transform:translateX(-50%);z-index:45;padding:7px 9px 7px 18px;border-radius:24px;width:max-content;max-width:94vw;font-size:13px}
+#docSelection strong{margin-right:6px}
+#docDeleteDialog{margin:auto;width:min(480px,92vw);padding:20px;border-radius:22px;max-height:calc(94dvh - var(--top) - var(--bottom));overflow:auto}
+#docDeleteDialog::backdrop{background:#0b183352;backdrop-filter:blur(5px)}
+#docDeleteDialog h2{font-size:18px;font-weight:750}
+#docDeleteNote{margin:8px 0 12px;color:var(--muted)}
+#docTargets{max-height:36dvh;overflow:auto;margin-bottom:16px;font-size:13px}
+#docTargets li{padding:8px 0;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+body :is(#docSelection,#docDeleteDialog) button{color:var(--ink);background:var(--lens);border-radius:20px;border:1px solid var(--rim);padding:7px 13px;font-size:13px;font-weight:650;cursor:pointer}
+body #docSelection #docDelete,body #docDeleteDialog #docConfirm{color:white!important;background:#c42b49!important}
+#docConfirm[hidden],#docSelection[hidden]{display:none!important}
+body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
+#filesRenderHost .file-item-node{scroll-margin-block:calc(var(--top) + 12px) calc(var(--bottom) + 14px)}
+#previewDrawer #pvSuggestedTags button{padding:3px 9px!important;font:600 11px/1.4 Pretendard,sans-serif;min-height:26px}
+#previewDrawer #pvSuggestedTags{max-height:100px;overflow:auto;padding:4px}
 </style>
 </head>
 <body data-app="doc">
@@ -557,9 +576,18 @@ html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#
       </div>
     </div>
   </div>
-
-  
-
+<div id="docSelection" hidden role="group" aria-label="선택 문서 관리">
+  <strong id="docPickedCount" aria-live="polite"></strong>
+  <button type="button" id="docClear">선택 해제</button>
+  <button type="button" id="docDelete">선택 삭제</button>
+</div>
+<dialog id="docDeleteDialog" aria-labelledby="docDeleteTitle">
+  <h2 id="docDeleteTitle">선택 문서 삭제</h2>
+  <p id="docDeleteNote"></p>
+  <ul id="docTargets"></ul>
+  <footer><button type="button" id="docCancel" autofocus>취소</button>
+  <button type="button" id="docConfirm">삭제</button></footer>
+</dialog>
   <script>
     // =========================================================================
     // 1. ZALNET Tauri 런처 브릿지 (Direct invoke + Cross-Origin iframe postMessage)
@@ -1315,16 +1343,16 @@ html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#
         });
       }
 
-      const allTags = getAllUniqueTags().filter(t => !tags.includes(t)).slice(0, 8);
+      const allTags = [...new Set(["견적서", "발주서", "계약서", "거래명세서", "세금계산서", "보고서", ...getAllUniqueTags()])].filter(t => !tags.includes(t)).slice(0, 10);
       if (allTags.length === 0) {
         suggestEl.classList.add("hidden");
         suggestEl.classList.remove("flex");
       } else {
         suggestEl.classList.remove("hidden");
         suggestEl.classList.add("flex");
-        suggestEl.innerHTML = `<span class="font-mono text-[9.5px] text-zal-dim mr-0.5">추천:</span>` + allTags.map(t => `
+        suggestEl.innerHTML = `<span class="font-mono text-[9.5px] text-zal-dim mr-0.5">빠른 태그</span>` + allTags.map(t => `
           <button data-add-suggest="${escapeHtml(t)}" class="px-1.5 py-0.5 rounded bg-[#0B0D10] border border-zal-border hover:border-sky-500/50 text-zal-muted hover:text-sky-300 font-mono text-[10px] transition">
-            +${escapeHtml(t)}
+            +#${escapeHtml(t)}
           </button>
         `).join("");
         suggestEl.querySelectorAll("button[data-add-suggest]").forEach(btn => {
@@ -1466,14 +1494,139 @@ html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#
         btnNext.disabled = idx >= list.length - 1;
       }
     }
+// Ctrl selection is independent from the preview. Never persist deletion targets.
+const pickedPaths = new Set();
+let batchAnchor = null;
+const batchBar = document.getElementById("docSelection");
+const batchDialog = document.getElementById("docDeleteDialog");
+function showPicked() {
+  batchBar.hidden = !pickedPaths.size;
+  document.getElementById("docPickedCount").textContent = pickedPaths.size + "개 선택";
+  for (const el of document.querySelectorAll("#filesRenderHost .file-item-node")) {
+    el.classList.toggle("is-selected", pickedPaths.has(el.dataset.docPath) || state.selectedFile?.path === el.dataset.docPath);
+  }
+}
+function clearPicked() {
+  pickedPaths.clear();
+  batchAnchor = null;
+  showPicked();
+}
+function pickDocument(file) {
+  if (state.isDeleting) return;
+  if (state.selectedFile) {
+    pickedPaths.add(state.selectedFile.path);
+    closeQuickPreview();
+  }
+  if (pickedPaths.has(file.path)) pickedPaths.delete(file.path);
+  else pickedPaths.add(file.path);
+  batchAnchor = pickedPaths.has(file.path) ? file.path : Array.from(pickedPaths).pop();
+  showPicked();
+}
+document.getElementById("docClear").onclick = clearPicked;
+document.getElementById("docDelete").onclick = requestBatchDelete;
+function requestBatchDelete() {
+  if (!pickedPaths.size || batchDialog.open || state.isDeleting) return;
+  const seen = new Set();
+  const files = getFilteredFiles().filter(f => {
+    if (!pickedPaths.has(f.path) || state.pinned.has(f.path) || seen.has(f.path)) return false;
+    seen.add(f.path);
+    return true;
+  });
+  const excluded = pickedPaths.size - files.length;
+  if (!files.length) return showToast("삭제할 수 있는 문서가 없습니다. 고정 문서는 보호됩니다.", "warn");
+  const verb = files.every(f=>f.isDemo) ? "샘플 목록에서 제거" : hubBridge.isTauri ? "휴지통으로 이동" : "영구 삭제";
+  const submit = document.getElementById("docConfirm");
+  document.getElementById("docDeleteNote").textContent =
+    (excluded ? "고정 또는 숨겨진 문서 "+excluded+"개 제외. " : "") +
+    (verb==="영구 삭제" ? "브라우저에서는 휴지통을 거치지 않아 복구할 수 없습니다." : "아래 문서를 "+verb+"합니다.");
+  submit.textContent = files.length+"개 "+verb;
+  const list = document.getElementById("docTargets");
+  list.replaceChildren(...files.map(f=>{
+    const li=document.createElement("li");
+    li.textContent=f.path;
+    return li;
+  }));
+  submit.onclick = async () => {
+    if (state.isDeleting || !batchDialog.open) return;
+    state.isDeleting = true;
+    submit.disabled = true;
+    const removed = new Set(), failed = [];
+    try {
+      for (const file of files) {
+        if (!pickedPaths.has(file.path) || state.pinned.has(file.path) || !state.allFiles.includes(file)) continue;
+        try {
+          await removeDocument(file);
+          removed.add(file.path);
+          delete state.tagsMap[file.path];
+        } catch (error) {
+          failed.push(file.name+" · "+getErrorMessage(error));
+        }
+      }
+      state.allFiles = state.allFiles.filter(f=>!removed.has(f.path));
+      if (removed.size) saveState();
+      clearPicked();
+      updateCounts();
+      renderQuickTagBar();
+      renderFiles();
+      showToast(removed.size+"개 "+verb+" 완료"+(failed.length ? " · 실패 "+failed.length+"개" : ""), failed.length?"warn":"success");
+      if (failed.length) {
+        document.getElementById("docDeleteNote").textContent="다음 파일은 삭제하지 못했습니다.";
+        list.replaceChildren(...failed.map(msg=>{const li=document.createElement("li");li.textContent=msg;return li}));
+        submit.hidden=true;
+        document.getElementById("docCancel").textContent="닫기";
+      } else batchDialog.close();
+    } finally {
+      state.isDeleting=false;
+      submit.disabled=false;
+    }
+  };
+  submit.hidden=false;
+  document.getElementById("docCancel").textContent="취소";
+  batchDialog.showModal();
+  list.scrollTop=0;
+};
+batchDialog.oncancel=e=>{if(state.isDeleting)e.preventDefault()};
+document.getElementById("docCancel").onclick=()=>{if(!state.isDeleting)batchDialog.close()};
+async function removeDocument(file) {
+        let deletedLabel = "휴지통으로 이동했습니다.";
+        if (file.isDemo) {
+          deletedLabel = "샘플 목록에서 제거했습니다.";
+        } else if (hubBridge.isTauri) {
+          await hubBridge.deleteFile(file.path);
+          deletedLabel = "휴지통으로 이동했습니다.";
+        } else if (file.parentHandle && typeof file.parentHandle.removeEntry === "function") {
+          if (typeof file.parentHandle.requestPermission === "function") {
+            const perm = await file.parentHandle.requestPermission({ mode: "readwrite" });
+            if (perm !== "granted") {
+              throw new Error("브라우저 폴더 쓰기 권한이 거부되었습니다.");
+            }
+          }
+          await file.parentHandle.removeEntry(file.name);
+          deletedLabel = "로컬 폴더에서 삭제했습니다.";
+        } else {
+          throw new Error("ZALNET 런처(.exe) 환경에서만 파일 삭제가 지원됩니다.");
+        }
 
-    function navigatePreviewByOffset(offset) {
-      if (!state.selectedFile) return;
-      const list = getFilteredFiles();
-      const idx = list.findIndex(f => f.id === state.selectedFile.id);
-      if (idx === -1) return;
-      const target = list[idx + offset];
-      if (target) openQuickPreview(target);
+      return deletedLabel;
+    }
+
+function navigatePreviewByOffset(offset) {
+      const list = state.currentFilteredList;
+      const current = state.selectedFile?.path ?? batchAnchor;
+      const idx = list.findIndex(f => f.path === current);
+      if (idx < 0) return;
+      const host = document.getElementById("filesRenderHost");
+      if (!host) return;
+      const vertical = typeof offset === "string";
+      const columns = state.viewMode === "list" ? 1 : getComputedStyle(host).gridTemplateColumns.trim().split(/\s+/).length;
+      const step = vertical ? (offset === "ArrowUp" ? -columns : columns) : offset;
+      let next = idx + step;
+      if (vertical && next >= list.length && (Math.floor(idx / columns)+1)*columns < list.length) next = list.length - 1;
+      if (!list[next]) return;
+      if (next >= state.renderedCount) appendNextFileBatch(Math.max(RENDER_BATCH_SIZE, next + 1 - state.renderedCount));
+      openQuickPreview(list[next]);
+      if (getComputedStyle(document.getElementById("previewDrawer")).order !== "-1")
+        host.children[next]?.scrollIntoView({block:"nearest", inline:"nearest"});
     }
 
     // 2단계 인라인 확인 핸들러 (1회차: 확인 대기 전환 / 2회차: 실제 휴지통 이동 실행)
@@ -1526,24 +1679,7 @@ html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#
       revokeCurrentPreviewBlob();
 
       try {
-        let deletedLabel = "휴지통으로 이동했습니다.";
-        if (file.isDemo) {
-          deletedLabel = "샘플 목록에서 제거했습니다.";
-        } else if (hubBridge.isTauri) {
-          await hubBridge.deleteFile(file.path);
-          deletedLabel = "휴지통으로 이동했습니다.";
-        } else if (file.parentHandle && typeof file.parentHandle.removeEntry === "function") {
-          if (typeof file.parentHandle.requestPermission === "function") {
-            const perm = await file.parentHandle.requestPermission({ mode: "readwrite" });
-            if (perm !== "granted") {
-              throw new Error("브라우저 폴더 쓰기 권한이 거부되었습니다.");
-            }
-          }
-          await file.parentHandle.removeEntry(file.name);
-          deletedLabel = "로컬 폴더에서 삭제했습니다.";
-        } else {
-          throw new Error("ZALNET 런처(.exe) 환경에서만 파일 삭제가 지원됩니다.");
-        }
+        const deletedLabel = await removeDocument(file);
 
         // 내부 목록, 핀, 해시태그 메타데이터 동기화 제거
         state.allFiles = state.allFiles.filter(f => f.id !== file.id);
@@ -1554,6 +1690,7 @@ html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#
         state.isDeleting = false;
         updateCounts();
         renderQuickTagBar();
+        renderFiles();
         showToast(`'${file.name}' 파일을 ${deletedLabel}`, "danger");
 
         // 연속 정리를 위해 다음 파일 자동 오픈 (남은 파일 없으면 드로어 닫기)
@@ -1583,6 +1720,7 @@ html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#
     }
 
     async function openQuickPreview(file) {
+      if (pickedPaths.size) clearPicked();
       // 다른 파일로 전환되면 이전 파일의 삭제 대기 상태 초기화
       if (state.deleteArmedFileId && state.deleteArmedFileId !== file.id) {
         if (state.deleteArmTimer) {
@@ -2068,13 +2206,22 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
     }
 
     function createListRowElement(file) {
-      const isSelected = state.selectedFile && state.selectedFile.id === file.id;
+      const isSelected = pickedPaths.has(file.path) || state.selectedFile && state.selectedFile.id === file.id;
       const isPinned = state.pinned.has(file.path);
       const fileTags = getFileTags(file.path);
       const meta = getCategoryMeta(file.category);
 
       const tr = document.createElement("tr");
       tr.dataset.fileId = file.id;
+      tr.dataset.docPath = file.path;
+      tr.title = "Ctrl + 클릭으로 여러 문서 선택";
+      tr.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          pickDocument(file);
+        }
+      }, true);
       tr.style.setProperty("--cat-color", meta.color);
       tr.className = `file-item-node file-row cursor-pointer ${isSelected ? "is-selected" : ""}`;
       tr.innerHTML = `
@@ -2101,14 +2248,14 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
       tr.querySelector(".row-folder-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
       tr.querySelector(".open-native-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
       tr.onclick = () => openQuickPreview(file);
-      tr.ondblclick = () => openNativeApp(file);
+      tr.ondblclick = e => { if (!e.ctrlKey && !e.metaKey) openNativeApp(file); };
       return tr;
     }
 
     function createGridCardElement(file) {
       const isCompact5 = state.gridCols === 5;
       const isMedium4 = state.gridCols === 4;
-      const isSelected = state.selectedFile && state.selectedFile.id === file.id;
+      const isSelected = pickedPaths.has(file.path) || state.selectedFile && state.selectedFile.id === file.id;
       const isPinned = state.pinned.has(file.path);
       const isDup = isDuplicatePattern(file.name);
       const fileTags = getFileTags(file.path);
@@ -2122,6 +2269,15 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
 
       const card = document.createElement("div");
       card.dataset.fileId = file.id;
+      card.dataset.docPath = file.path;
+      card.title = "Ctrl + 클릭으로 여러 문서 선택";
+      card.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          pickDocument(file);
+        }
+      }, true);
       card.style.setProperty("--cat-color", meta.color);
       card.style.setProperty("--cat-glow", hexToRgba(meta.color, 0.24));
       card.className = `file-item-node file-card rounded-md ${cardPadClass} flex flex-col justify-between cursor-pointer ${isSelected ? "is-selected" : ""}`;
@@ -2201,7 +2357,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
         };
       });
       card.onclick = () => openQuickPreview(file);
-      card.ondblclick = () => openNativeApp(file);
+      card.ondblclick = e => { if (!e.ctrlKey && !e.metaKey) openNativeApp(file); };
       return card;
     }
 
@@ -2234,6 +2390,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
       const scopedCount = getDateAndSearchMatchedFiles().length;
       const files = getFilteredFiles();
       if (state.dateRange !== "all" && state.selectedFile && !files.some(f => f.id === state.selectedFile.id)) closeQuickPreview();
+      if (pickedPaths.size) clearPicked();
       state.currentFilteredList = files;
       state.renderedCount = 0;
 
@@ -2671,20 +2828,26 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
 
       // 전역 키보드 단축키 (Ctrl+F 검색, 좌/우 화살표 연속 탐색, Delete 2단계 휴지통 이동)
       window.addEventListener("keydown", e => {
+        if (batchDialog.open || state.isDeleting || e.isComposing || e.defaultPrevented) return;
         const tag = document.activeElement?.tagName;
-        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
 
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
           e.preventDefault();
           window.focusDocSearch();
         } else if (e.key === "Escape") {
+          if (pickedPaths.size) { clearPicked(); return; }
           if (state.deleteArmedFileId) {
             resetDeleteArmState();
           } else {
             closeSettingsModal();
           }
-        } else if (!isTyping && state.selectedFile && document.getElementById("settingsModal").classList.contains("hidden")) {
-          if (e.key === "ArrowLeft") {
+        } else if (!isTyping && (state.selectedFile || pickedPaths.size) && document.getElementById("settingsModal").classList.contains("hidden")) {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            navigatePreviewByOffset(e.key);
+          } else if (e.key === "ArrowLeft") {
             e.preventDefault();
             navigatePreviewByOffset(-1);
           } else if (e.key === "ArrowRight") {
@@ -2692,6 +2855,8 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
             navigatePreviewByOffset(1);
           } else if (e.key === "Delete") {
             e.preventDefault();
+            if (e.repeat) return;
+            if (pickedPaths.size) return requestBatchDelete();
             const wasArmed = state.deleteArmedFileId === state.selectedFile.id;
             handlePreviewDeleteClick();
             if (!wasArmed && !state.pinned.has(state.selectedFile.path)) {
