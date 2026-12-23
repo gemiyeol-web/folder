@@ -1,4 +1,4 @@
-// Ctrl selection is independent from the preview. Never persist deletion targets.
+// Set insertion order tracks the most recently selected remaining document.
 const pickedPaths = new Set();
 let batchAnchor = null;
 const batchBar = document.getElementById("docSelection");
@@ -11,19 +11,21 @@ function showPicked() {
   }
 }
 function clearPicked() {
+  if (pickedPaths.size && state.selectedFile) closeQuickPreview();
   pickedPaths.clear();
   batchAnchor = null;
   showPicked();
 }
 function pickDocument(file) {
   if (state.isDeleting) return;
-  if (state.selectedFile) {
-    pickedPaths.add(state.selectedFile.path);
-    closeQuickPreview();
-  }
+  if (!pickedPaths.size && state.selectedFile) pickedPaths.add(state.selectedFile.path);
   if (pickedPaths.has(file.path)) pickedPaths.delete(file.path);
   else pickedPaths.add(file.path);
   batchAnchor = pickedPaths.has(file.path) ? file.path : Array.from(pickedPaths).pop();
+  const latest = batchAnchor === file.path ? file :
+    state.currentFilteredList.find(item => item.path === batchAnchor);
+  if (!latest) closeQuickPreview();
+  else if (state.selectedFile?.path !== latest.path) openQuickPreview(latest, true);
   showPicked();
 }
 document.getElementById("docClear").onclick = clearPicked;
@@ -56,6 +58,7 @@ function requestBatchDelete() {
     submit.disabled = true;
     const removed = new Set(), failed = [];
     try {
+      if (state.selectedFile) closeQuickPreview();
       for (const file of files) {
         if (!pickedPaths.has(file.path) || state.pinned.has(file.path) || !state.allFiles.includes(file)) continue;
         try {

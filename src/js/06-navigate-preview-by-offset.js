@@ -62,6 +62,7 @@ function navigatePreviewByOffset(offset) {
       }
 
       // 2단계: 확인 완료 -> 실제 파일 휴지통 이동 실행
+      if (pickedPaths.size) clearPicked();
       await executeDeletePreviewFile(file);
     }
 
@@ -128,10 +129,11 @@ function navigatePreviewByOffset(offset) {
       document.getElementById("previewDrawer").classList.add("hidden");
       document.getElementById("previewDrawer").classList.remove("flex");
       syncSelectedFileVisuals(prevId, null);
+      if (pickedPaths.size) showPicked();
     }
 
-    async function openQuickPreview(file) {
-      if (pickedPaths.size) clearPicked();
+    async function openQuickPreview(file, keepSelection = false) {
+      if (!keepSelection && pickedPaths.size) clearPicked();
       // 다른 파일로 전환되면 이전 파일의 삭제 대기 상태 초기화
       if (state.deleteArmedFileId && state.deleteArmedFileId !== file.id) {
         if (state.deleteArmTimer) {
@@ -151,7 +153,7 @@ function navigatePreviewByOffset(offset) {
 
       const drawer = document.getElementById("previewDrawer");
       drawer.classList.remove("hidden");
-      drawer.classList.add("flex"); if(getComputedStyle(drawer).order==="-1")drawer.scrollIntoView({block:"nearest"});
+      drawer.classList.add("flex"); if(!keepSelection && getComputedStyle(drawer).order==="-1")drawer.scrollIntoView({block:"nearest"});
 
       const meta = getCategoryMeta(file.category);
       const extBadge = document.getElementById("pvExtBadge");
