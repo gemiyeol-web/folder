@@ -34,7 +34,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DocDesk · 문서 관리 V1.9</title>
+  <title>DocDesk · 문서 관리 V1.10</title>
   <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -334,7 +334,20 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 @media(max-height:760px){#docTools{gap:6px}#docTools .docStatus{margin-top:2px}}
 
 #docTools .typeName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-</style></head>
+</style><style id="desk-search-glass">
+#docTools{--find-ink:#132942;--find-hint:#405875;--find-key:#b72450;--find-bg:linear-gradient(145deg,#fffffffa,#f4faffdc);--find-edge:#ffffffed}
+html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#fff;--find-hint:#d3e1f5;--find-key:#ff98b4;--find-bg:linear-gradient(145deg,#14253ae8,#172238f5);--find-edge:#c9e5ff66}
+#docTools .desk-find-title{display:block;order:-2;color:var(--find-ink);font-size:13px;font-weight:720;line-height:18px;padding-left:4px;cursor:text}
+#docTools .desk-find{position:relative;min-width:0;display:flex;align-items:center;margin-bottom:4px!important}
+#docTools .desk-find #searchInput{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:42px!important;border-radius:15px!important;padding:0 9px 0 36px!important;font-size:12.5px!important;font-weight:550!important;letter-spacing:-.025em!important;background:var(--find-bg)!important;color:var(--find-ink)!important;caret-color:var(--find-key);border:1px solid var(--find-edge)!important;box-shadow:0 0 0 1px #34588826,0 3px 8px #12386518,inset 0 1px 1px #ffffff42!important}
+#docTools .desk-find #searchInput:not(:placeholder-shown){padding-right:32px!important}
+#docTools .desk-find #searchInput::placeholder{color:var(--find-hint)!important;opacity:1!important}
+#docTools .desk-find #searchInput:hover{border-color:var(--find-key)!important}
+#docTools .desk-find #searchInput:focus{outline:2px solid var(--find-key)!important;outline-offset:1px!important}
+#docTools .desk-find .desk-find-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;color:var(--find-key)!important;z-index:1}
+#docTools .desk-find #searchClear{position:absolute!important;top:50%!important;right:6px!important;translate:none!important;transform:translateY(-50%)!important;width:23px!important;height:23px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;color:var(--find-ink)!important;background:#869db833!important;line-height:23px!important}
+</style>
+</head>
 <body data-app="doc">
 <div id="odShell"><aside id="odRail">
 <div class="od-brand"><strong>Doc<span>Desk</span></strong><button id="odFold" aria-label="사이드바 접기"><i data-lucide="menu"></i></button></div>
@@ -344,14 +357,14 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 <button class="od-nav" id="dupDocs" aria-current="false" aria-label="중복 의심" onclick=""><i data-lucide="copy-check"></i><span>중복 의심</span><b id="nDup">0</b></button>
 <button class="od-nav" id="openFilters" aria-controls="docTools" aria-label="검색 및 필터"><i data-lucide="search"></i></button>
 <div id="miniTypes" role="group" aria-label="파일 형식"></div>
-<section id="docTools" aria-label="문서 검색과 필터"><div class="toolLabel">문서 검색<button id="dismissFilters" aria-label="검색창 닫기"><i data-lucide="x"></i></button></div><div class="docFilters">        <div class="relative w-56 sm:w-64">
+<section id="docTools" aria-label="문서 검색과 필터"><div class="toolLabel"><label class="desk-find-title" for="searchInput">문서 검색</label><button id="dismissFilters" aria-label="검색창 닫기"><i data-lucide="x"></i></button></div><div class="docFilters">        <div class="relative w-56 sm:w-64 desk-find"><svg class="desk-find-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
           <input
             id="searchInput" aria-label="문서 검색"
             type="text"
-            placeholder="파일명, 폴더명, #태그"
+            placeholder="파일명·폴더명·태그 검색"
             class="w-full h-8 pl-3 pr-7 rounded bg-zal-card border border-zal-border text-zal-text placeholder-zal-muted text-[12px] outline-none focus:border-sky-500/60 transition"
           />
-          <button id="searchClear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zal-muted hover:text-white text-xs">✕</button>
+          <button id="searchClear" aria-label="검색어 지우기" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zal-muted hover:text-white text-xs">✕</button>
         </div>
         <select id="dateFilter" aria-label="수정 기간" class="h-8 px-2.5 rounded bg-zal-card border border-zal-border text-zal-text text-[11.5px] outline-none focus:border-zal-borderLight">
           <option value="all">전체 기간</option>
