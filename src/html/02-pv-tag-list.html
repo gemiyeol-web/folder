@@ -1,0 +1,123 @@
+<div id="pvTagList" class="flex items-center gap-1.5 flex-wrap"></div>
+          <div class="flex items-center gap-1.5">
+            <input
+              id="pvTagInput"
+              type="text"
+              placeholder="# 태그 입력 후 Enter (예: 발주서)"
+              class="flex-1 h-7 px-2.5 rounded bg-[#0B0D10] border border-zal-borderLight text-white font-mono text-[11px] placeholder-zal-dim outline-none focus:border-sky-500"
+            />
+            <button id="btnPvAddTag" class="h-7 px-2.5 rounded bg-zal-card border border-zal-borderLight hover:border-sky-500 text-[11px] font-semibold text-zal-text">
+              + 추가
+            </button>
+          </div>
+          <div id="pvSuggestedTags" class="hidden items-center gap-1 flex-wrap pt-0.5"></div>
+        </div>
+      </div>
+
+      <div id="pvBody" class="flex-1 overflow-auto p-3.5 flex flex-col bg-[#0B0D10]"></div>
+    </aside>
+  </div>
+</main></div>  <!-- 5. 통합 설정 모달 -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-50 items-center justify-center p-4">
+    <div class="bg-[#13171F] border border-zal-borderLight rounded-lg w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-4 pt-3 border-b border-zal-border bg-[#161B24] flex flex-col gap-2.5 shrink-0">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-sky-400">⚙</span>
+            <span class="font-bold text-white text-[14px]">환경 설정 (SYSTEM SETTINGS)</span>
+          </div>
+          <button id="btnCloseSettingsModal" class="text-zal-muted hover:text-white text-sm px-1.5">✕</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="tabBtnFolders" class="px-3 py-2 text-[12px] font-bold border-b-2 border-sky-400 text-white transition">
+            📁 연동 폴더 관리
+          </button>
+          <button id="tabBtnCategories" class="px-3 py-2 text-[12px] font-semibold border-b-2 border-transparent text-zal-muted hover:text-white transition">
+            🏷️ 카테고리 및 확장자 관리
+          </button>
+        </div>
+      </div>
+
+      <div id="tabPanelFolders" class="p-4 flex flex-col gap-4 overflow-y-auto">
+        <div>
+          <label class="block font-mono text-[11px] text-zal-muted mb-1.5">ADD DIRECTORY (폴더 선택 또는 탐색기 경로 붙여넣기)</label>
+          <div class="flex gap-2">
+            <button id="btnPickSystemFolder" class="h-9 px-3.5 rounded bg-white text-[#0B0D10] hover:bg-slate-200 font-bold text-[12px] shrink-0">
+              + 폴더 선택
+            </button>
+            <input id="manualPathInput" type="text" placeholder="예: C:\Users\USER\Documents" class="flex-1 h-9 px-3 rounded bg-[#0B0D10] border border-zal-borderLight text-white font-mono text-[12px] outline-none focus:border-sky-500" />
+            <button id="btnAddManualPath" class="h-9 px-3 rounded bg-zal-card border border-zal-borderLight hover:border-sky-500 text-white font-semibold text-[12px] shrink-0">
+              경로 추가
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+            <span class="font-mono text-[11px] text-zal-muted">ACTIVE FOLDERS</span>
+            <div class="flex items-center gap-3 flex-wrap">
+              <label class="flex items-center gap-1.5 text-[11.5px] text-zal-muted cursor-pointer">
+                <input id="chkDocOnly" type="checkbox" checked class="accent-sky-400" />
+                <span>문서 카테고리만 표시 (.css·시스템 파일 제외)</span>
+              </label>
+              <label class="flex items-center gap-1.5 text-[11.5px] text-zal-muted cursor-pointer">
+                <input id="chkRecursive" type="checkbox" checked class="accent-sky-400" />
+                <span>하위 폴더 포함 스캔 (최대 3단계)</span>
+              </label>
+            </div>
+          </div>
+          <div id="modalFolderList" class="max-h-60 overflow-y-auto flex flex-col gap-1.5 bg-[#0B0D10] border border-zal-border rounded p-2"></div>
+        </div>
+      </div>
+
+      <div id="tabPanelCategories" class="hidden p-4 flex-col gap-4 overflow-y-auto">
+        <div class="bg-[#0B0D10] border border-zal-border rounded-md p-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-1">
+            <span class="font-mono text-[11px] text-zal-muted">NEW CATEGORY (새 문서 형식 필터 추가)</span>
+            <div class="flex items-center gap-1">
+              <span class="font-mono text-[10px] text-zal-dim">빠른 채우기:</span>
+              <button type="button" data-preset-name="JSON" data-preset-exts="json" data-preset-color="#A855F7" class="cat-preset-btn px-1.5 py-0.5 rounded bg-zal-card border border-zal-border hover:border-purple-400 text-[10px] font-mono text-purple-300">+ JSON</button>
+              <button type="button" data-preset-name="HTML" data-preset-exts="html, htm" data-preset-color="#F97316" class="cat-preset-btn px-1.5 py-0.5 rounded bg-zal-card border border-zal-border hover:border-orange-400 text-[10px] font-mono text-orange-300">+ HTML</button>
+              <button type="button" data-preset-name="HWP" data-preset-exts="hwp, hwpx" data-preset-color="#14B8A6" class="cat-preset-btn px-1.5 py-0.5 rounded bg-zal-card border border-zal-border hover:border-teal-400 text-[10px] font-mono text-teal-300">+ HWP</button>
+              <button type="button" data-preset-name="ZIP" data-preset-exts="zip, 7z, rar" data-preset-color="#EAB308" class="cat-preset-btn px-1.5 py-0.5 rounded bg-zal-card border border-zal-border hover:border-yellow-400 text-[10px] font-mono text-yellow-300">+ ZIP</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="newCatName" type="text" placeholder="카테고리명 (예: JSON)" class="sm:col-span-4 h-8 px-2.5 rounded bg-[#13171F] border border-zal-borderLight text-white font-mono text-[12px] outline-none focus:border-sky-500" />
+            <input id="newCatExts" type="text" placeholder="확장자 쉼표구분 (예: json, jsonl)" class="sm:col-span-6 h-8 px-2.5 rounded bg-[#13171F] border border-zal-borderLight text-white font-mono text-[12px] outline-none focus:border-sky-500" />
+            <button id="btnAddCategory" class="sm:col-span-2 h-8 px-3 rounded bg-white text-[#0B0D10] hover:bg-slate-200 font-bold text-[12px]">
+              + 추가
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-[10.5px] text-zal-muted">ACCENT COLOR:</span>
+            <div id="colorSwatchPicker" class="flex items-center gap-1.5"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-[11px] text-zal-muted">REGISTERED CATEGORIES (상단 필터 바 노출 순서)</span>
+            <button id="btnResetCategories" class="font-mono text-[10.5px] text-zal-muted hover:text-rose-400 underline">
+              기본값 복원
+            </button>
+          </div>
+          <div id="modalCategoryList" class="max-h-56 overflow-y-auto flex flex-col gap-1.5 bg-[#0B0D10] border border-zal-border rounded p-2"></div>
+        </div>
+      </div>
+
+      <div class="px-4 py-3 border-t border-zal-border bg-[#161B24] flex items-center justify-between shrink-0">
+        <span id="modalEnvHint" class="font-mono text-[10.5px] text-zal-muted">다중 필터 조합 지원: 여러 버튼을 동시에 켜서 교차 검색 가능</span>
+        <button id="btnDoneSettingsModal" class="h-8 px-4 rounded bg-white text-[#0B0D10] font-bold text-[12px]">
+          적용 및 닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script>

@@ -1,0 +1,63 @@
+</script>
+
+  <!--
+  =============================================================================
+  [ZALNET Tauri 런처 백엔드 & 호스트 연동 코드 안내]
+  이 HTML을 Tauri 런처(.exe)에서 실행할 때 실제 OS 휴지통 이동이 동작하도록
+  아래 두 부분만 기존 런처 프로젝트에 추가해 주세요.
+  =============================================================================
+
+  1) src-tauri/Cargo.toml 의 [dependencies] 에 휴지통 이동 크레이트 추가:
+     trash = "5"
+
+  2) src-tauri/src/main.rs (또는 lib.rs) 에 커맨드 추가 및 invoke_handler 등록:
+     #[tauri::command]
+     fn hub_delete_file(path: String) -> Result<(), String> {
+         trash::delete(&path).map_err(|e| format!("휴지통 이동 실패: {}", e))
+     }
+
+     #[tauri::command]
+     fn hub_reveal_in_folder(path: String) -> Result<(), String> {
+         #[cfg(target_os = "windows")]
+         {
+             std::process::Command::new("explorer")
+                 .args(["/select,", &path])
+                 .spawn()
+                 .map_err(|e| format!("탐색기 실행 실패: {}", e))?;
+         }
+         #[cfg(target_os = "macos")]
+         {
+             std::process::Command::new("open")
+                 .args(["-R", &path])
+                 .spawn()
+                 .map_err(|e| format!("Finder 실행 실패: {}", e))?;
+         }
+         #[cfg(target_os = "linux")]
+         {
+             let parent = std::path::Path::new(&path)
+                 .parent()
+                 .map(|p| p.to_string_lossy().to_string())
+                 .unwrap_or(path);
+             std::process::Command::new("xdg-open")
+                 .arg(&parent)
+                 .spawn()
+                 .map_err(|e| format!("파일 관리자 실행 실패: {}", e))?;
+         }
+         Ok(())
+     }
+     // .invoke_handler(tauri::generate_handler![..., hub_delete_file, hub_reveal_in_folder]) 에 추가
+
+  3) ZALNET 런처 메인 페이지(iframe 호스트)의 postMessage 수신 리스너에 분기 추가:
+     } else if (msg.type === "ZALNET_HUB_DELETE_FILE") {
+       window.__TAURI__.core.invoke("hub_delete_file", { path: msg.path })
+         .then(data => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: true, data }, "*"))
+         .catch(err => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: false, error: String(err) }, "*"));
+     } else if (msg.type === "ZALNET_HUB_REVEAL_FOLDER") {
+       window.__TAURI__.core.invoke("hub_reveal_in_folder", { path: msg.path })
+         .then(data => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: true, data }, "*"))
+         .catch(err => event.source.postMessage({ type: "ZALNET_HUB_RESPONSE", requestId: msg.requestId, ok: false, error: String(err) }, "*"));
+     }
+  =============================================================================
+  -->
+
+<script id="zalnet-unified-theme-js">

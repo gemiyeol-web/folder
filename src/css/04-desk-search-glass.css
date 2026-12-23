@@ -1,0 +1,12 @@
+
+#docTools{--find-ink:#132942;--find-hint:#405875;--find-key:#b72450;--find-bg:linear-gradient(145deg,#fffffffa,#f4faffdc);--find-edge:#ffffffed}
+html:is(.dark,.theme-dark,.zalnet-dark,[data-theme=dark]) #docTools{--find-ink:#fff;--find-hint:#d3e1f5;--find-key:#ff98b4;--find-bg:linear-gradient(145deg,#14253ae8,#172238f5);--find-edge:#c9e5ff66}
+#docTools .desk-find-title{display:block;order:-2;color:var(--find-ink);font-size:13px;font-weight:720;line-height:18px;padding-left:4px;cursor:text}
+#docTools .desk-find{position:relative;min-width:0;display:flex;align-items:center;margin-bottom:4px!important}
+#docTools .desk-find #searchInput{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:42px!important;border-radius:15px!important;padding:0 9px 0 36px!important;font-size:12.5px!important;font-weight:550!important;letter-spacing:-.025em!important;background:var(--find-bg)!important;color:var(--find-ink)!important;caret-color:var(--find-key);border:1px solid var(--find-edge)!important;box-shadow:0 0 0 1px #34588826,0 3px 8px #12386518,inset 0 1px 1px #ffffff42!important}
+#docTools .desk-find #searchInput:not(:placeholder-shown){padding-right:32px!important}
+#docTools .desk-find #searchInput::placeholder{color:var(--find-hint)!important;opacity:1!important}
+#docTools .desk-find #searchInput:hover{border-color:var(--find-key)!important}
+#docTools .desk-find #searchInput:focus{outline:2px solid var(--find-key)!important;outline-offset:1px!important}
+#docTools .desk-find .desk-find-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;color:var(--find-key)!important;z-index:1}
+#docTools .desk-find #searchClear{position:absolute!important;top:50%!important;right:6px!important;translate:none!important;transform:translateY(-50%)!important;width:23px!important;height:23px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;color:var(--find-ink)!important;background:#869db833!important;line-height:23px!important}
