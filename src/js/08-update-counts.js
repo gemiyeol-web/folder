@@ -21,13 +21,22 @@ function updateCounts() {
     }
 
     function createListRowElement(file) {
-      const isSelected = state.selectedFile && state.selectedFile.id === file.id;
+      const isSelected = pickedPaths.has(file.path) || state.selectedFile && state.selectedFile.id === file.id;
       const isPinned = state.pinned.has(file.path);
       const fileTags = getFileTags(file.path);
       const meta = getCategoryMeta(file.category);
 
       const tr = document.createElement("tr");
       tr.dataset.fileId = file.id;
+      tr.dataset.docPath = file.path;
+      tr.title = "Ctrl + 클릭으로 여러 문서 선택";
+      tr.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          pickDocument(file);
+        }
+      }, true);
       tr.style.setProperty("--cat-color", meta.color);
       tr.className = `file-item-node file-row cursor-pointer ${isSelected ? "is-selected" : ""}`;
       tr.innerHTML = `
@@ -54,14 +63,14 @@ function updateCounts() {
       tr.querySelector(".row-folder-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
       tr.querySelector(".open-native-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
       tr.onclick = () => openQuickPreview(file);
-      tr.ondblclick = () => openNativeApp(file);
+      tr.ondblclick = e => { if (!e.ctrlKey && !e.metaKey) openNativeApp(file); };
       return tr;
     }
 
     function createGridCardElement(file) {
       const isCompact5 = state.gridCols === 5;
       const isMedium4 = state.gridCols === 4;
-      const isSelected = state.selectedFile && state.selectedFile.id === file.id;
+      const isSelected = pickedPaths.has(file.path) || state.selectedFile && state.selectedFile.id === file.id;
       const isPinned = state.pinned.has(file.path);
       const isDup = isDuplicatePattern(file.name);
       const fileTags = getFileTags(file.path);
@@ -75,6 +84,15 @@ function updateCounts() {
 
       const card = document.createElement("div");
       card.dataset.fileId = file.id;
+      card.dataset.docPath = file.path;
+      card.title = "Ctrl + 클릭으로 여러 문서 선택";
+      card.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          pickDocument(file);
+        }
+      }, true);
       card.style.setProperty("--cat-color", meta.color);
       card.style.setProperty("--cat-glow", hexToRgba(meta.color, 0.24));
       card.className = `file-item-node file-card rounded-md ${cardPadClass} flex flex-col justify-between cursor-pointer ${isSelected ? "is-selected" : ""}`;
@@ -154,7 +172,7 @@ function updateCounts() {
         };
       });
       card.onclick = () => openQuickPreview(file);
-      card.ondblclick = () => openNativeApp(file);
+      card.ondblclick = e => { if (!e.ctrlKey && !e.metaKey) openNativeApp(file); };
       return card;
     }
 
@@ -187,6 +205,7 @@ function updateCounts() {
       const scopedCount = getDateAndSearchMatchedFiles().length;
       const files = getFilteredFiles();
       if (state.dateRange !== "all" && state.selectedFile && !files.some(f => f.id === state.selectedFile.id)) closeQuickPreview();
+      if (pickedPaths.size) clearPicked();
       state.currentFilteredList = files;
       state.renderedCount = 0;
 

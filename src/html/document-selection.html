@@ -1,0 +1,12 @@
+<div id="docSelection" hidden role="group" aria-label="선택 문서 관리">
+  <strong id="docPickedCount" aria-live="polite"></strong>
+  <button type="button" id="docClear">선택 해제</button>
+  <button type="button" id="docDelete">선택 삭제</button>
+</div>
+<dialog id="docDeleteDialog" aria-labelledby="docDeleteTitle">
+  <h2 id="docDeleteTitle">선택 문서 삭제</h2>
+  <p id="docDeleteNote"></p>
+  <ul id="docTargets"></ul>
+  <footer><button type="button" id="docCancel" autofocus>취소</button>
+  <button type="button" id="docConfirm">삭제</button></footer>
+</dialog>

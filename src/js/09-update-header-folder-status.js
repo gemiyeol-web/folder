@@ -370,20 +370,26 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
 
       // 전역 키보드 단축키 (Ctrl+F 검색, 좌/우 화살표 연속 탐색, Delete 2단계 휴지통 이동)
       window.addEventListener("keydown", e => {
+        if (batchDialog.open || state.isDeleting || e.isComposing || e.defaultPrevented) return;
         const tag = document.activeElement?.tagName;
-        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
 
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
           e.preventDefault();
           window.focusDocSearch();
         } else if (e.key === "Escape") {
+          if (pickedPaths.size) { clearPicked(); return; }
           if (state.deleteArmedFileId) {
             resetDeleteArmState();
           } else {
             closeSettingsModal();
           }
-        } else if (!isTyping && state.selectedFile && document.getElementById("settingsModal").classList.contains("hidden")) {
-          if (e.key === "ArrowLeft") {
+        } else if (!isTyping && (state.selectedFile || pickedPaths.size) && document.getElementById("settingsModal").classList.contains("hidden")) {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            navigatePreviewByOffset(e.key);
+          } else if (e.key === "ArrowLeft") {
             e.preventDefault();
             navigatePreviewByOffset(-1);
           } else if (e.key === "ArrowRight") {
@@ -391,6 +397,8 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
             navigatePreviewByOffset(1);
           } else if (e.key === "Delete") {
             e.preventDefault();
+            if (e.repeat) return;
+            if (pickedPaths.size) return requestBatchDelete();
             const wasArmed = state.deleteArmedFileId === state.selectedFile.id;
             handlePreviewDeleteClick();
             if (!wasArmed && !state.pinned.has(state.selectedFile.path)) {

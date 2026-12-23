@@ -1,0 +1,19 @@
+
+#docSelection:not([hidden]),#docDeleteDialog footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#docSelection,#docDeleteDialog{border:1px solid var(--rim);background:var(--face),#eef6ffed;color:var(--ink);box-shadow:0 10px 34px #15254138;backdrop-filter:blur(22px)}
+.dark :is(#docSelection,#docDeleteDialog){background:var(--face),#14213bec}
+#docSelection{position:fixed;bottom:calc(var(--bottom) + 18px);left:50%;transform:translateX(-50%);z-index:45;padding:7px 9px 7px 18px;border-radius:24px;width:max-content;max-width:94vw;font-size:13px}
+#docSelection strong{margin-right:6px}
+#docDeleteDialog{margin:auto;width:min(480px,92vw);padding:20px;border-radius:22px;max-height:calc(94dvh - var(--top) - var(--bottom));overflow:auto}
+#docDeleteDialog::backdrop{background:#0b183352;backdrop-filter:blur(5px)}
+#docDeleteDialog h2{font-size:18px;font-weight:750}
+#docDeleteNote{margin:8px 0 12px;color:var(--muted)}
+#docTargets{max-height:36dvh;overflow:auto;margin-bottom:16px;font-size:13px}
+#docTargets li{padding:8px 0;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+body :is(#docSelection,#docDeleteDialog) button{color:var(--ink);background:var(--lens);border-radius:20px;border:1px solid var(--rim);padding:7px 13px;font-size:13px;font-weight:650;cursor:pointer}
+body #docSelection #docDelete,body #docDeleteDialog #docConfirm{color:white!important;background:#c42b49!important}
+#docConfirm[hidden],#docSelection[hidden]{display:none!important}
+body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
+#filesRenderHost .file-item-node{scroll-margin-block:calc(var(--top) + 12px) calc(var(--bottom) + 14px)}
+#previewDrawer #pvSuggestedTags button{padding:3px 9px!important;font:600 11px/1.4 Pretendard,sans-serif;min-height:26px}
+#previewDrawer #pvSuggestedTags{max-height:100px;overflow:auto;padding:4px}

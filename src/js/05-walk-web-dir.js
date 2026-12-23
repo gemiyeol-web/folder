@@ -147,16 +147,16 @@ async function walkWebDir(dirHandle, relPath, rootFolder, depth, maxDepth, outLi
         });
       }
 
-      const allTags = getAllUniqueTags().filter(t => !tags.includes(t)).slice(0, 8);
+      const allTags = [...new Set(["견적서", "발주서", "계약서", "거래명세서", "세금계산서", "보고서", ...getAllUniqueTags()])].filter(t => !tags.includes(t)).slice(0, 10);
       if (allTags.length === 0) {
         suggestEl.classList.add("hidden");
         suggestEl.classList.remove("flex");
       } else {
         suggestEl.classList.remove("hidden");
         suggestEl.classList.add("flex");
-        suggestEl.innerHTML = `<span class="font-mono text-[9.5px] text-zal-dim mr-0.5">추천:</span>` + allTags.map(t => `
+        suggestEl.innerHTML = `<span class="font-mono text-[9.5px] text-zal-dim mr-0.5">빠른 태그</span>` + allTags.map(t => `
           <button data-add-suggest="${escapeHtml(t)}" class="px-1.5 py-0.5 rounded bg-[#0B0D10] border border-zal-border hover:border-sky-500/50 text-zal-muted hover:text-sky-300 font-mono text-[10px] transition">
-            +${escapeHtml(t)}
+            +#${escapeHtml(t)}
           </button>
         `).join("");
         suggestEl.querySelectorAll("button[data-add-suggest]").forEach(btn => {
@@ -298,5 +298,3 @@ async function walkWebDir(dirHandle, relPath, rootFolder, depth, maxDepth, outLi
         btnNext.disabled = idx >= list.length - 1;
       }
     }
-
-    

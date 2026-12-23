@@ -1,10 +1,43 @@
+async function removeDocument(file) {
+        let deletedLabel = "휴지통으로 이동했습니다.";
+        if (file.isDemo) {
+          deletedLabel = "샘플 목록에서 제거했습니다.";
+        } else if (hubBridge.isTauri) {
+          await hubBridge.deleteFile(file.path);
+          deletedLabel = "휴지통으로 이동했습니다.";
+        } else if (file.parentHandle && typeof file.parentHandle.removeEntry === "function") {
+          if (typeof file.parentHandle.requestPermission === "function") {
+            const perm = await file.parentHandle.requestPermission({ mode: "readwrite" });
+            if (perm !== "granted") {
+              throw new Error("브라우저 폴더 쓰기 권한이 거부되었습니다.");
+            }
+          }
+          await file.parentHandle.removeEntry(file.name);
+          deletedLabel = "로컬 폴더에서 삭제했습니다.";
+        } else {
+          throw new Error("ZALNET 런처(.exe) 환경에서만 파일 삭제가 지원됩니다.");
+        }
+
+      return deletedLabel;
+    }
+
 function navigatePreviewByOffset(offset) {
-      if (!state.selectedFile) return;
-      const list = getFilteredFiles();
-      const idx = list.findIndex(f => f.id === state.selectedFile.id);
-      if (idx === -1) return;
-      const target = list[idx + offset];
-      if (target) openQuickPreview(target);
+      const list = state.currentFilteredList;
+      const current = state.selectedFile?.path ?? batchAnchor;
+      const idx = list.findIndex(f => f.path === current);
+      if (idx < 0) return;
+      const host = document.getElementById("filesRenderHost");
+      if (!host) return;
+      const vertical = typeof offset === "string";
+      const columns = state.viewMode === "list" ? 1 : getComputedStyle(host).gridTemplateColumns.trim().split(/\s+/).length;
+      const step = vertical ? (offset === "ArrowUp" ? -columns : columns) : offset;
+      let next = idx + step;
+      if (vertical && next >= list.length && (Math.floor(idx / columns)+1)*columns < list.length) next = list.length - 1;
+      if (!list[next]) return;
+      if (next >= state.renderedCount) appendNextFileBatch(Math.max(RENDER_BATCH_SIZE, next + 1 - state.renderedCount));
+      openQuickPreview(list[next]);
+      if (getComputedStyle(document.getElementById("previewDrawer")).order !== "-1")
+        host.children[next]?.scrollIntoView({block:"nearest", inline:"nearest"});
     }
 
     // 2단계 인라인 확인 핸들러 (1회차: 확인 대기 전환 / 2회차: 실제 휴지통 이동 실행)
@@ -57,24 +90,7 @@ function navigatePreviewByOffset(offset) {
       revokeCurrentPreviewBlob();
 
       try {
-        let deletedLabel = "휴지통으로 이동했습니다.";
-        if (file.isDemo) {
-          deletedLabel = "샘플 목록에서 제거했습니다.";
-        } else if (hubBridge.isTauri) {
-          await hubBridge.deleteFile(file.path);
-          deletedLabel = "휴지통으로 이동했습니다.";
-        } else if (file.parentHandle && typeof file.parentHandle.removeEntry === "function") {
-          if (typeof file.parentHandle.requestPermission === "function") {
-            const perm = await file.parentHandle.requestPermission({ mode: "readwrite" });
-            if (perm !== "granted") {
-              throw new Error("브라우저 폴더 쓰기 권한이 거부되었습니다.");
-            }
-          }
-          await file.parentHandle.removeEntry(file.name);
-          deletedLabel = "로컬 폴더에서 삭제했습니다.";
-        } else {
-          throw new Error("ZALNET 런처(.exe) 환경에서만 파일 삭제가 지원됩니다.");
-        }
+        const deletedLabel = await removeDocument(file);
 
         // 내부 목록, 핀, 해시태그 메타데이터 동기화 제거
         state.allFiles = state.allFiles.filter(f => f.id !== file.id);
@@ -85,6 +101,7 @@ function navigatePreviewByOffset(offset) {
         state.isDeleting = false;
         updateCounts();
         renderQuickTagBar();
+        renderFiles();
         showToast(`'${file.name}' 파일을 ${deletedLabel}`, "danger");
 
         // 연속 정리를 위해 다음 파일 자동 오픈 (남은 파일 없으면 드로어 닫기)
@@ -114,6 +131,7 @@ function navigatePreviewByOffset(offset) {
     }
 
     async function openQuickPreview(file) {
+      if (pickedPaths.size) clearPicked();
       // 다른 파일로 전환되면 이전 파일의 삭제 대기 상태 초기화
       if (state.deleteArmedFileId && state.deleteArmedFileId !== file.id) {
         if (state.deleteArmTimer) {
