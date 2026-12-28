@@ -37,7 +37,7 @@ function navigatePreviewByOffset(offset) {
       if (next >= state.renderedCount) appendNextFileBatch(Math.max(RENDER_BATCH_SIZE, next + 1 - state.renderedCount));
       openQuickPreview(list[next]);
       if (getComputedStyle(document.getElementById("previewDrawer")).order !== "-1")
-        host.children[next]?.scrollIntoView({block:"nearest", inline:"nearest"});
+        (state.viewMode==="list" ? deskRows.at(host,next) : host.children[next])?.scrollIntoView({block:"nearest", inline:"nearest"});
     }
 
     // 2단계 인라인 확인 핸들러 (1회차: 확인 대기 전환 / 2회차: 실제 휴지통 이동 실행)

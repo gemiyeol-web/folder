@@ -26,3 +26,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(reveal, 160); });
   else setTimeout(reveal, 160);
 })();
+
+{{shared:windowed-rows.js}}

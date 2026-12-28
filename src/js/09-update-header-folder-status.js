@@ -315,8 +315,7 @@ envLabel.textContent="브라우저 연결";
       };
 
       // 스크롤 하단 도달 시 다음 카드 묶음 자동 로드
-      const mainScrollArea = document.getElementById("mainScrollArea");
-window.addEventListener("scroll",()=>{
+      window.addEventListener("scroll",()=>{
         if (state.renderedCount >= state.currentFilteredList.length) return;
 const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-450;
         if (nearBottom) {

@@ -169,8 +169,8 @@ function renderDemoExcelSheets(sheetsObj, container) {
         });
     }
 
-    function getFilteredFiles() {
-      return getDateAndSearchMatchedFiles()
+    function getFilteredFiles(matches=getDateAndSearchMatchedFiles()) {
+      return matches
         .filter(f => {
           if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) return false;
           if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) return false;

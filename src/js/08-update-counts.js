@@ -30,13 +30,6 @@ function updateCounts() {
       tr.dataset.fileId = file.id;
       tr.dataset.docPath = file.path;
       tr.title = "Ctrl + 클릭으로 여러 문서 선택";
-      tr.addEventListener("click", e => {
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          pickDocument(file);
-        }
-      }, true);
       tr.style.setProperty("--cat-color", meta.color);
       tr.className = `file-item-node file-row cursor-pointer ${isSelected ? "is-selected" : ""}`;
       tr.innerHTML = `
@@ -59,11 +52,6 @@ function updateCounts() {
           <button class="open-native-btn px-2.5 py-1 rounded bg-white text-[#0B0D10] font-bold text-[10.5px] hover:bg-slate-200">열기</button>
         </td>
       `;
-      tr.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
-      tr.querySelector(".row-folder-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
-      tr.querySelector(".open-native-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
-      tr.onclick = () => openQuickPreview(file);
-      tr.ondblclick = e => { if (!e.ctrlKey && !e.metaKey) openNativeApp(file); };
       return tr;
     }
 
@@ -86,13 +74,6 @@ function updateCounts() {
       card.dataset.fileId = file.id;
       card.dataset.docPath = file.path;
       card.title = "Ctrl + 클릭으로 여러 문서 선택";
-      card.addEventListener("click", e => {
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          pickDocument(file);
-        }
-      }, true);
       card.style.setProperty("--cat-color", meta.color);
       card.style.setProperty("--cat-glow", hexToRgba(meta.color, 0.24));
       card.className = `file-item-node file-card rounded-md ${cardPadClass} flex flex-col justify-between cursor-pointer ${isSelected ? "is-selected" : ""}`;
@@ -154,25 +135,6 @@ function updateCounts() {
         </div>
       `;
 
-      card.querySelector(".pin-btn").onclick = e => { e.stopPropagation(); togglePin(file); };
-      card.querySelector(".card-folder-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
-      card.querySelector(".card-folder-icon-btn").onclick = e => { e.stopPropagation(); revealFileLocation(file); };
-      card.querySelector(".card-open-btn").onclick = e => { e.stopPropagation(); openNativeApp(file); };
-      card.querySelector(".card-preview-btn").onclick = e => { e.stopPropagation(); openQuickPreview(file); };
-      card.querySelectorAll("[data-card-tag]").forEach(tagEl => {
-        tagEl.onclick = e => {
-          e.stopPropagation();
-          const searchInput = document.getElementById("searchInput");
-          const searchClear = document.getElementById("searchClear");
-          state.search = `#${tagEl.dataset.cardTag}`;
-          searchInput.value = state.search;
-          searchClear.classList.remove("hidden");
-          renderQuickTagBar();
-          renderFiles();
-        };
-      });
-      card.onclick = () => openQuickPreview(file);
-      card.ondblclick = e => { if (!e.ctrlKey && !e.metaKey) openNativeApp(file); };
       return card;
     }
 
@@ -187,30 +149,24 @@ function updateCounts() {
       const end = Math.min(state.renderedCount + batchSize, list.length);
       const frag = document.createDocumentFragment();
 
-      if (state.viewMode === "list") {
-        for (let i = state.renderedCount; i < end; i++) {
-          frag.appendChild(createListRowElement(list[i]));
-        }
-      } else {
-        for (let i = state.renderedCount; i < end; i++) {
-          frag.appendChild(createGridCardElement(list[i]));
-        }
-      }
-
+      for(let i=state.renderedCount;i<end;i++) frag.appendChild(createGridCardElement(list[i]));
       host.appendChild(frag);
       state.renderedCount = end;
     }
 
     function renderFiles() {
-      const scopedCount = getDateAndSearchMatchedFiles().length;
-      const files = getFilteredFiles();
+      const matches = getDateAndSearchMatchedFiles();
+      const scopedCount = matches.length;
+      const files = getFilteredFiles(matches);
       if (state.dateRange !== "all" && state.selectedFile && !files.some(f => f.id === state.selectedFile.id)) closeQuickPreview();
       if (pickedPaths.size) clearPicked();
       state.currentFilteredList = files;
       state.renderedCount = 0;
 
       const container = document.getElementById("filesContainer");
-      const scrollArea = document.getElementById("mainScrollArea");
+      const oldBody=container.querySelector("tbody#filesRenderHost");
+      if(oldBody) deskRows.clear(oldBody);
+      bindFileActions(container, files);
 if(window.scrollY>0)window.scrollTo(0,0);
 
       document.getElementById("fileCountSummary").textContent = `문서 ${files.length} / ${scopedCount}건`;
@@ -249,7 +205,8 @@ if(window.scrollY>0)window.scrollTo(0,0);
         `;
         container.innerHTML = "";
         container.appendChild(wrap);
-        appendNextFileBatch(RENDER_BATCH_SIZE);
+        state.renderedCount=files.length;
+        deskRows.render(wrap.querySelector("tbody"),files,createListRowElement,56);
         return;
       }
 
@@ -271,4 +228,32 @@ if(window.scrollY>0)window.scrollTo(0,0);
     // =========================================================================
     // 10. 설정 모달 & 상태 표시줄
     // =========================================================================
-    
+
+    // One handler per container instead of a separate closure per action and file.
+    function bindFileActions(host,files) {
+      const byPath = new Map(files.map(file => [String(file.path),file]));
+      const target = e => byPath.get(e.target.closest('.file-item-node')?.dataset.docPath);
+      host.onclick = e => {
+        const file=target(e);
+        if (!file) return;
+        const el=e.target;
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault(); e.stopPropagation(); pickDocument(file); return;
+        }
+        const tag=el.closest('[data-card-tag]');
+        if (tag) {
+          clearTimeout(state.searchDebounceTimer);
+          state.search='#'+tag.dataset.cardTag;
+          document.getElementById('searchInput').value=state.search;
+          document.getElementById('searchClear').classList.remove('hidden');
+          updateCounts(); renderQuickTagBar(); renderFiles();
+        } else if (el.closest('.pin-btn')) togglePin(file);
+        else if (el.closest('.row-folder-btn,.card-folder-btn,.card-folder-icon-btn')) revealFileLocation(file);
+        else if (el.closest('.open-native-btn,.card-open-btn')) openNativeApp(file);
+        else openQuickPreview(file);
+      };
+      host.ondblclick = e => {
+        const file=target(e);
+        if (file && !e.ctrlKey && !e.metaKey && !e.target.closest('button,[data-card-tag]')) openNativeApp(file);
+      };
+    }
