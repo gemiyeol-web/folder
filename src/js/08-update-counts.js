@@ -29,7 +29,7 @@ function updateCounts() {
       const tr = document.createElement("tr");
       tr.dataset.fileId = file.id;
       tr.dataset.docPath = file.path;
-      tr.title = "Ctrl + 클릭으로 여러 문서 선택";
+      tr.title = state.activeSmarts.has("dup") ? "클릭하여 복사본 비교" : "Ctrl + 클릭으로 여러 문서 선택";
       tr.style.setProperty("--cat-color", meta.color);
       tr.className = `file-item-node file-row cursor-pointer ${isSelected ? "is-selected" : ""}`;
       tr.innerHTML = `
@@ -56,85 +56,34 @@ function updateCounts() {
     }
 
     function createGridCardElement(file) {
-      const isCompact5 = state.gridCols === 5;
-      const isMedium4 = state.gridCols === 4;
       const isSelected = pickedPaths.has(file.path) || state.selectedFile && state.selectedFile.id === file.id;
       const isPinned = state.pinned.has(file.path);
-      const isDup = isDuplicatePattern(file.name);
+      const isDup = state.activeSmarts.has("dup");
       const fileTags = getFileTags(file.path);
       const meta = getCategoryMeta(file.category);
-
-      const cardPadClass = isCompact5 ? "p-3 gap-2.5" : isMedium4 ? "p-3.5 gap-3" : "p-4 gap-3.5";
-      const iconSizeClass = isCompact5 ? "w-9 h-9 text-[10px]" : isMedium4 ? "w-10 h-10 text-[10.5px]" : "w-11 h-11 text-[11px]";
-      const titleSizeClass = isCompact5 ? "text-[12.5px]" : isMedium4 ? "text-[13px]" : "text-[14px]";
-      const actionBtnClass = isCompact5 ? "h-7 text-[10.5px]" : "h-8 text-[11px]";
-      const previewBtnClass = isCompact5 ? "h-7 w-7 text-[11px]" : "h-8 w-8 text-xs";
 
       const card = document.createElement("div");
       card.dataset.fileId = file.id;
       card.dataset.docPath = file.path;
-      card.title = "Ctrl + 클릭으로 여러 문서 선택";
       card.style.setProperty("--cat-color", meta.color);
-      card.style.setProperty("--cat-glow", hexToRgba(meta.color, 0.24));
-      card.className = `file-item-node file-card rounded-md ${cardPadClass} flex flex-col justify-between cursor-pointer ${isSelected ? "is-selected" : ""}`;
-
-      const tagsHtml = fileTags.length > 0
-        ? `<div class="flex items-center gap-1 flex-wrap mt-1">
-            ${fileTags.map(t => `<span data-card-tag="${escapeHtml(t)}" class="px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/25 text-sky-300 hover:bg-sky-500/25 font-mono text-[10px]">#${escapeHtml(t)}</span>`).join("")}
-          </div>`
-        : "";
-
+      const title=file.ext && file.name.toLowerCase().endsWith('.'+file.ext.toLowerCase())
+        ? file.name.slice(0,-file.ext.length-1) : file.name;
+      card.className = 'file-item-node file-card'+(isSelected?' is-selected':'');
+      card.title = file.name + (isDup?' · 클릭하여 복사본 비교':' · Ctrl + 클릭으로 여러 문서 선택');
+      const tags = fileTags.map(t=>'<span data-card-tag="'+escapeHtml(t)+'">#'+escapeHtml(t)+'</span>').join('');
       card.innerHTML = `
-        <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-3"}">
-          <div class="flex items-center justify-between gap-1.5">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="font-mono text-[10px] font-bold text-zal-muted uppercase shrink-0">${escapeHtml(file.ext || "FILE")}</span>
-              <span class="text-zal-dim">·</span>
-              <button class="card-folder-btn font-mono text-[10px] text-zal-muted hover:text-sky-300 hover:underline truncate text-left" title="클릭하여 탐색기에서 폴더 위치 열기">📁 ${escapeHtml(file.folderName)}</button>
-            </div>
-            <div class="doc-file-tools flex items-center gap-1 shrink-0">
-              ${isDup ? `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-400">중복 의심</span>` : ""}
-              <button aria-label="문서 고정" aria-pressed="${isPinned}" class="pin-btn h-6 w-6 rounded bg-[#0E1116] border border-zal-border hover:border-amber-500/50 flex items-center justify-center text-xs ${
-                isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"
-              }" title="핀 고정">★</button>
-            </div>
-          </div>
-
-          <div class="flex items-start ${isCompact5 ? "gap-2.5" : "gap-3"}">
-            <div class="${iconSizeClass} rounded-lg flex items-center justify-center font-mono font-extrabold text-white shrink-0 shadow-md" style="background: linear-gradient(135deg, ${meta.color}, ${hexToRgba(meta.color, 0.72)})">
-              ${escapeHtml((file.ext || meta.label).toUpperCase().slice(0, 4))}
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="file-card-title font-bold text-white ${titleSizeClass} leading-snug line-clamp-2 break-all transition-colors" title="${escapeHtml(file.name)}">
-                ${escapeHtml(file.name)}
-              </h3>
-              <div class="mt-1 flex items-center gap-1.5 font-mono text-[10px] text-zal-muted flex-wrap">
-                <span class="px-1.5 py-0.2 rounded bg-[#0E1116] border border-zal-border text-[9.5px] uppercase" style="color:${meta.color}">${escapeHtml(meta.label)}</span>
-                <span>${formatBytes(file.size)}</span>
-              </div>
-              ${tagsHtml}
-            </div>
-          </div>
+        <div class="doc-source">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          <span title="${escapeHtml(file.path)}">${escapeHtml(file.folderName)}</span>
+          <div class="doc-file-tools"><button type="button" aria-label="문서 고정" aria-pressed="${isPinned}" class="pin-btn">★</button></div>
         </div>
-
-        <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-2.5"} pt-1">
-          <div class="font-mono text-[10px] text-zal-muted leading-relaxed truncate">
-            <div>수정일 ${formatDate(file.mtime)} ${pinnedLabel(isPinned)}</div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button class="card-open-btn flex-1 ${actionBtnClass} rounded bg-[#0E1116] hover:bg-white text-white hover:text-[#0B0D10] border border-zal-borderLight font-mono font-bold tracking-wider transition">
-열기
-            </button>
-            <button class="card-folder-icon-btn ${previewBtnClass} rounded bg-[#0E1116] hover:bg-zal-border text-zal-muted hover:text-sky-300 border border-zal-border flex items-center justify-center transition" title="폴더 위치 열기">
-              📂
-            </button>
-            <button class="card-preview-btn ${previewBtnClass} rounded bg-[#0E1116] hover:bg-zal-border text-zal-muted hover:text-white border border-zal-border flex items-center justify-center transition" title="우측 미리보기 열기">
-              👁
-            </button>
-          </div>
+        <div class="doc-identity">
+          <div class="doc-extension" aria-hidden="true">${escapeHtml((file.ext||'FILE').toUpperCase())}</div>
+          <h3 class="file-card-title" aria-label="${escapeHtml(file.name)}">${escapeHtml(title)}</h3>
         </div>
+        ${tags?'<div class="doc-card-tags">'+tags+'</div>':''}
+        <div class="doc-card-info"><span>수정 ${formatDate(file.mtime)}</span>${pinnedLabel(isPinned)}<b>${formatBytes(file.size)}</b></div>
       `;
-
       return card;
     }
 
@@ -248,12 +197,13 @@ if(window.scrollY>0)window.scrollTo(0,0);
           document.getElementById('searchClear').classList.remove('hidden');
           updateCounts(); renderQuickTagBar(); renderFiles();
         } else if (el.closest('.pin-btn')) togglePin(file);
-        else if (el.closest('.row-folder-btn,.card-folder-btn,.card-folder-icon-btn')) revealFileLocation(file);
-        else if (el.closest('.open-native-btn,.card-open-btn')) openNativeApp(file);
+        else if (el.closest('.row-folder-btn')) revealFileLocation(file);
+        else if (el.closest('.open-native-btn')) openNativeApp(file);
+        else if(state.activeSmarts.has('dup'))reviewDuplicates(file);
         else openQuickPreview(file);
       };
       host.ondblclick = e => {
         const file=target(e);
-        if (file && !e.ctrlKey && !e.metaKey && !e.target.closest('button,[data-card-tag]')) openNativeApp(file);
+        if (!state.activeSmarts.has("dup") && file && !e.ctrlKey && !e.metaKey && !e.target.closest('button,[data-card-tag]')) openNativeApp(file);
       };
     }

@@ -5,6 +5,7 @@
     const hubBridge = (() => {
       let directInvoke = null;
       let usePostMessage = false;
+      let supportsCompare=false;
       const pending = new Map();
       let seq = 1;
 
@@ -34,6 +35,7 @@
         if (msg.type === "ZALNET_HUB_PONG") {
           pending.delete(msg.requestId);
           clearTimeout(entry.timer);
+          supportsCompare = msg.compareDocuments===true;
           entry.resolve(true);
         } else if (msg.type === "ZALNET_HUB_RESPONSE") {
           pending.delete(msg.requestId);
@@ -85,6 +87,14 @@
           if (directInvoke) return await directInvoke("hub_scan_folder", { path, recursive, maxDepth });
           if (usePostMessage) return await sendRelay("ZALNET_HUB_SCAN_FOLDER", { path, recursive, maxDepth }, 60000);
           throw new Error("Tauri 런처 연결 없음");
+        },
+        async compareDocuments(left,right) {
+          if (directInvoke) {
+            try {return await directInvoke("hub_compare_documents",{left,right})}
+            catch(e){if(!/not found|unknown command/i.test(String(e)))throw e}
+          }
+          if (usePostMessage && supportsCompare) return await sendRelay("ZALNET_HUB_COMPARE_DOCUMENTS",{left,right},300000);
+          return null;
         },
         async readFileBase64(path) {
           if (directInvoke) return await directInvoke("hub_read_file_base64", { path });

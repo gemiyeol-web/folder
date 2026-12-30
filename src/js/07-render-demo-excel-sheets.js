@@ -170,11 +170,12 @@ function renderDemoExcelSheets(sheetsObj, container) {
     }
 
     function getFilteredFiles(matches=getDateAndSearchMatchedFiles()) {
+      const groups=state.activeSmarts.has("dup") ? duplicateGroups() : null;
       return matches
         .filter(f => {
           if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) return false;
           if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) return false;
-          if (state.activeSmarts.has("dup") && !isDuplicatePattern(f.name)) return false;
+          if (groups && !(groups.get(duplicateKey(f.name))?.size>1)) return false;
           return true;
         })
         .sort((a, b) => {
@@ -188,12 +189,13 @@ function renderDemoExcelSheets(sheetsObj, container) {
 
     function getCategoryCounts() {
       const matchedFiles = getDateAndSearchMatchedFiles();
+      const groups=duplicateGroups();
       const counts = { all: matchedFiles.length, pinned: 0, dup: 0 };
       state.categories.forEach(c => { counts[c.id] = 0; });
       matchedFiles.forEach(f => {
         if (counts[f.category] !== undefined) counts[f.category]++;
         if (state.pinned.has(f.path)) counts.pinned++;
-        if (isDuplicatePattern(f.name)) counts.dup++;
+        if (groups.get(duplicateKey(f.name))?.size>1) counts.dup++;
       });
       return counts;
     }

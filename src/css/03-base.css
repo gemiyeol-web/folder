@@ -64,7 +64,7 @@ body[data-app=doc]{--accent:#bb2851;--wall:linear-gradient(125deg,#d2edff,#a8cff
 .deskMain svg,#dataPrefs svg{width:16px;height:16px;flex:none}
 #odShell .file-card,#odShell main>section>div,.deskMain #previewDrawer{background:var(--face)!important;border:1px solid var(--rim)!important;border-radius:18px!important;box-shadow:var(--shade)!important;min-width:0}
 
-body :is(.deskMain,.fixed,dialog) :is(button,label[for]):not(.od-track button,.absolute,.pin-btn,.card-folder-btn,.row-folder-btn,[style*="background-color"],[class*="w-5"],[class*="w-6"]){
+body :is(.deskMain,.fixed,dialog) :is(button,label[for]):not(.od-track button,.absolute,.pin-btn,.row-folder-btn,[style*="background-color"],[class*="w-5"],[class*="w-6"]){
  background:var(--face)!important;color:var(--ink)!important;border-radius:24px!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;padding:6px 12px;min-height:32px;cursor:pointer;font-weight:650}
 body :is(.deskMain,.fixed,dialog) button:enabled:hover{filter:brightness(1.055);box-shadow:var(--shade)!important}
 body button:disabled{opacity:.48}
@@ -126,7 +126,7 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
  --doc-row-hover:#344b68;--doc-row-select:#502d45;
  --doc-edge:#96ccff;--doc-mark:#ff9ebc;--doc-title:#ffd4e3
 }
-#odShell .file-card{content-visibility:auto;contain-intrinsic-size:auto 188px;transition:box-shadow .15s,border-color .15s}
+#odShell .file-card{content-visibility:auto;contain-intrinsic-size:auto 142px;transition:box-shadow .15s,border-color .15s}
 #odShell .file-card:not(.is-selected):hover{
  background:var(--doc-hover)!important;border-color:var(--doc-edge)!important;
  box-shadow:inset 3px 0 var(--doc-edge),0 5px 14px #1e47732b,inset 0 1px var(--rim)!important
@@ -148,7 +148,21 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 }
 @media(prefers-reduced-motion:reduce){#odShell .file-card{transition:none}}
 @media(forced-colors:active){#odShell .file-item-node.is-selected{outline:3px solid Highlight;outline-offset:-3px}}
-#odShell .file-card-title{font-size:14px;overflow-wrap:anywhere}
+#odShell .file-card{display:flex;flex-direction:column;gap:12px;padding:13px 14px!important;cursor:pointer;container-type:inline-size}
+#odShell .file-card :is(.doc-source,.doc-file-tools,.doc-identity,.doc-card-info,.doc-card-tags){display:flex;align-items:center;gap:6px;min-width:0}
+#odShell .file-card .doc-source,#odShell .file-card .doc-card-info{color:var(--muted);font-size:11.5px;font-weight:550}
+#odShell .doc-source>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#odShell .doc-source>svg,#odShell .file-card .doc-file-tools{flex:none}
+#odShell .file-card .doc-file-tools,#odShell .doc-card-info b{margin-left:auto}
+#odShell .file-card .pin-btn{height:25px;width:25px;display:grid;place-items:center;color:var(--muted)}
+#odShell .file-card .doc-identity{gap:11px;min-height:48px}
+#odShell .file-card .doc-extension{display:grid;place-items:center;position:relative;flex:none;width:46px;height:49px;padding-top:6px!important;border-radius:9px 13px 9px 9px;background:color-mix(in srgb,var(--cat-color) 18%,var(--paper));color:color-mix(in srgb,var(--cat-color) 46%,var(--ink))!important;border:1px solid var(--rim);font:850 12px/1.2 Pretendard,sans-serif;letter-spacing:-.35px;overflow-wrap:anywhere;box-shadow:0 2px 5px #1122420a}
+#odShell .doc-extension:after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;border-bottom-left-radius:5px;background:color-mix(in srgb,var(--cat-color) 58%,var(--paper));clip-path:polygon(0 0,100% 100%,0 100%)}
+#odShell .file-card-title{font-size:15px!important;font-weight:730;line-height:1.43;letter-spacing:-.3px;overflow-wrap:anywhere;word-break:break-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--ink)!important}
+#odShell .file-card .doc-card-info{margin-top:auto;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#odShell .doc-card-tags{flex-wrap:wrap}
+#odShell .doc-card-tags span{background:var(--hover);color:var(--accent);font-size:11px;border-radius:8px;padding:2px 6px;overflow-wrap:anywhere}
+@container(max-width:205px){#odShell .file-card .doc-extension{width:38px;height:43px;font-size:11px}#odShell .file-card-title{font-size:14px!important}#odShell .file-card .doc-card-info{font-size:10.5px}}
 #odShell .file-card button{white-space:nowrap}
 #odShell #previewDrawer{position:sticky;top:calc(var(--top) + 15px);width:min(48%,480px);height:calc(100dvh - var(--top) - var(--bottom) - 30px);overflow:hidden}
 #previewDrawer>div:first-child>div{flex-wrap:wrap}
@@ -159,9 +173,7 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 #odShell .doc-pinned{display:inline-block;padding:1px 6px;border-radius:10px;background:#fff1c7;color:#734008!important;font-weight:700;font-size:10px;line-height:14px}
 #odShell .pin-btn[aria-pressed="true"]{background:#ffe7a2!important;color:#804000!important}
 #odShell .pin-btn:hover{color:var(--accent)!important}
-#odShell .file-card button:is(.card-folder-icon-btn,.card-preview-btn){padding:0;display:grid;place-items:center}
 #settingsModal button.border-sky-400{color:var(--accent)!important;background:var(--lens)!important}
-#odShell .file-card [style*="background:linear"],#odShell .file-card [style*="background: linear"]{background:color-mix(in srgb,var(--cat-color) 16%,var(--paper))!important;color:var(--ink)!important;border:1px solid var(--rim);box-shadow:none}
 
 #odRail{overflow-x:hidden}
 #odRail .od-brand{min-width:0}

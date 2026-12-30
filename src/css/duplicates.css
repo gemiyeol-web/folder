@@ -1,0 +1,22 @@
+
+body #docReview{padding:22px!important;margin:auto!important;width:min(760px,94vw);max-height:calc(94dvh - var(--top) - var(--bottom));background:var(--face),#edf5fffa;border:1px solid var(--rim);border-radius:25px;box-shadow:0 20px 64px #13274344;color:var(--ink);font-size:13px;overflow:auto}
+body #docReview[open]{display:flex;flex-direction:column;gap:14px}
+.dark body #docReview{background:var(--face),#14213bfa}
+#docReview::backdrop{background:#10234652;backdrop-filter:blur(5px)}
+#docReview .review-head,#docReview footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#docReview h2{font-size:19px;font-weight:750}
+#docReview footer{justify-content:flex-end}
+#docReviewText,#docReview :is(small,p){color:var(--muted);line-height:1.55}
+#docCandidates{display:grid;gap:8px;overflow:auto;min-height:80px}
+#docCandidates label{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:10px;padding:12px!important;border-radius:16px;border:1px solid var(--rim);background:var(--lens);overflow-wrap:anywhere}
+#docCandidates label:has(:enabled){cursor:pointer}
+#docCandidates label.kept{box-shadow:inset 0 0 0 2px #149477a8;background:#17b88616}
+#docCandidates input{height:16px;width:16px;accent-color:#09806b}
+#docCandidates :is(b,small){font-size:12px}
+#docCandidates b{max-width:115px;word-break:keep-all}
+#docCandidates .kept b{color:#088166}
+.dark #docCandidates .kept b{color:#6deecb}
+body #docReview button{padding:8px 15px!important;border-radius:20px!important;color:var(--ink);background:var(--lens);border:1px solid var(--rim);font-weight:650}
+body #docReview button:disabled{opacity:.55;cursor:default}
+body #docReview #docReviewSubmit:enabled{background:#bf2444!important;color:white!important}
+#docReview [hidden]{display:none!important}

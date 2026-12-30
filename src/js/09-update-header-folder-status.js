@@ -384,7 +384,7 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
 
       // 전역 키보드 단축키 (Ctrl+F 검색, 좌/우 화살표 연속 탐색, Delete 2단계 휴지통 이동)
       window.addEventListener("keydown", e => {
-        if (batchDialog.open || state.isDeleting || e.isComposing || e.defaultPrevented) return;
+        if (reviewDialog.open || batchDialog.open || state.isDeleting || e.isComposing || e.defaultPrevented) return;
         const tag = document.activeElement?.tagName;
         const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
 

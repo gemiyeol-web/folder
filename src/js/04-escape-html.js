@@ -93,9 +93,7 @@ function escapeHtml(str) {
       return /^[a-zA-Z]:$/.test(dir) ? dir + "\\" : dir;
     }
 
-    function isDuplicatePattern(name) {
-      return /\(\d+\)\.[^.]+$/.test(name) || /-\s*복사본/.test(name) || /copy/i.test(name);
-    }
+
 
     function isSystemOrJunkFile(filename, ext) {
       const lowerName = (filename || "").toLowerCase();
