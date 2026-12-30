@@ -284,6 +284,21 @@ envLabel.textContent="브라우저 연결";
         showToast("샘플 워크스페이스 데이터를 복원했습니다.");
       };
 
+      document.getElementById("docFilterReset").onclick = () => {
+        clearTimeout(state.searchDebounceTimer);
+        searchInput.value = state.search = "";
+        searchClear.classList.add("hidden");
+        document.getElementById("dateFilter").value = state.dateRange = "all";
+        document.getElementById("sortSelect").value = state.sortBy = "mtime-desc";
+        state.activeCategories.clear();
+        state.activeSmarts.clear();
+        state.lastSingleFilter = null;
+        scheduleTodayRefresh();
+        updateCounts();
+        renderQuickTagBar();
+        renderFilterBar();
+        renderFiles();
+      };
       document.getElementById("dateFilter").onchange = e => {
         state.dateRange = e.target.value;
         scheduleTodayRefresh();
