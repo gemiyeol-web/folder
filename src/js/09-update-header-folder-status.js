@@ -292,7 +292,6 @@ envLabel.textContent="브라우저 연결";
         document.getElementById("sortSelect").value = state.sortBy = "mtime-desc";
         state.activeCategories.clear();
         state.activeSmarts.clear();
-        state.lastSingleFilter = null;
         scheduleTodayRefresh();
         updateCounts();
         renderQuickTagBar();

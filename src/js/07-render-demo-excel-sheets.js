@@ -169,14 +169,17 @@ function renderDemoExcelSheets(sheetsObj, container) {
         });
     }
 
+    function matchesWorkspace(file, duplicate) {
+      return (!state.activeSmarts.has("pinned") || state.pinned.has(file.path)) &&
+             (!state.activeSmarts.has("dup") || duplicate);
+    }
+
     function getFilteredFiles(matches=getDateAndSearchMatchedFiles()) {
       const groups=state.activeSmarts.has("dup") ? duplicateGroups() : null;
       return matches
         .filter(f => {
           if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) return false;
-          if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) return false;
-          if (groups && !(groups.get(duplicateKey(f.name))?.size>1)) return false;
-          return true;
+          return matchesWorkspace(f, groups && groups.get(duplicateKey(f.name))?.size>1);
         })
         .sort((a, b) => {
           if (state.sortBy === "mtime-desc") return b.mtime - a.mtime;
@@ -193,9 +196,10 @@ function renderDemoExcelSheets(sheetsObj, container) {
       const counts = { all: matchedFiles.length, pinned: 0, dup: 0 };
       state.categories.forEach(c => { counts[c.id] = 0; });
       matchedFiles.forEach(f => {
-        if (counts[f.category] !== undefined) counts[f.category]++;
+        const duplicate = groups.get(duplicateKey(f.name))?.size>1;
+        if (matchesWorkspace(f, duplicate) && counts[f.category] !== undefined) counts[f.category]++;
         if (state.pinned.has(f.path)) counts.pinned++;
-        if (groups.get(duplicateKey(f.name))?.size>1) counts.dup++;
+        if (duplicate) counts.dup++;
       });
       return counts;
     }
@@ -203,34 +207,15 @@ function renderDemoExcelSheets(sheetsObj, container) {
     function renderFilterBar() {
       const group = document.getElementById("categoryFilterGroup");
       const counts = getCategoryCounts();
-      const isAllActive = state.activeCategories.size === 0 && state.activeSmarts.size === 0;
       group.innerHTML = "";
 
       function toggleFilterItem(kind, id) {
-        if (state.multiSelectFilter) {
-          const targetSet = kind === "cat" ? state.activeCategories : state.activeSmarts;
-          if (targetSet.has(id)) {
-            targetSet.delete(id);
-          } else {
-            targetSet.add(id);
-            state.lastSingleFilter = { kind, id };
-          }
-        } else {
-          const wasAlreadyOnlyActive =
-            (kind === "cat" && state.activeCategories.size === 1 && state.activeCategories.has(id) && state.activeSmarts.size === 0) ||
-            (kind === "smart" && state.activeSmarts.size === 1 && state.activeSmarts.has(id) && state.activeCategories.size === 0);
-
-          state.activeCategories.clear();
-          state.activeSmarts.clear();
-
-          if (!wasAlreadyOnlyActive) {
-            if (kind === "cat") state.activeCategories.add(id);
-            else state.activeSmarts.add(id);
-            state.lastSingleFilter = { kind, id };
-          } else {
-            state.lastSingleFilter = null;
-          }
-        }
+        // Workspace and file type are independent, even in single-select mode.
+        const filters = kind === "cat" ? state.activeCategories : state.activeSmarts;
+        const active = filters.has(id);
+        if (!state.multiSelectFilter) filters.clear();
+        if (active) filters.delete(id);
+        else filters.add(id);
         renderFilterBar();
         renderFiles();
       }
@@ -238,7 +223,7 @@ function renderDemoExcelSheets(sheetsObj, container) {
 
 const find=id=>document.getElementById(id);
 find('allDocs').onclick=()=>{
- state.activeCategories.clear();state.activeSmarts.clear();state.lastSingleFilter=null;
+ state.activeCategories.clear();state.activeSmarts.clear();
  renderFilterBar();renderFiles()
 };
 find('pinnedDocs').onclick=()=>toggleFilterItem('smart','pinned');
@@ -298,20 +283,11 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
       multiBtn.onclick = () => {
         state.multiSelectFilter = !state.multiSelectFilter;
         if (!state.multiSelectFilter) {
-          const totalSelected = state.activeCategories.size + state.activeSmarts.size;
-          if (totalSelected > 1) {
-            let keep = state.lastSingleFilter;
-            if (!keep || (keep.kind === "cat" && !state.activeCategories.has(keep.id)) || (keep.kind === "smart" && !state.activeSmarts.has(keep.id))) {
-              const firstCat = [...state.activeCategories][0];
-              const firstSmart = [...state.activeSmarts][0];
-              keep = firstCat ? { kind: "cat", id: firstCat } : firstSmart ? { kind: "smart", id: firstSmart } : null;
-            }
-            state.activeCategories.clear();
-            state.activeSmarts.clear();
-            if (keep) {
-              if (keep.kind === "cat") state.activeCategories.add(keep.id);
-              else state.activeSmarts.add(keep.id);
-            }
+          for (const filters of [state.activeSmarts, state.activeCategories]) {
+            if (filters.size <= 1) continue;
+            const latest = [...filters].pop();
+            filters.clear();
+            filters.add(latest);
           }
           showToast("단일 선택 모드로 전환되었습니다.");
         } else {

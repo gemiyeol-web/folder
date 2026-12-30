@@ -226,7 +226,6 @@
       activeCategories: new Set(),
       activeSmarts: new Set(),
       multiSelectFilter: false,
-      lastSingleFilter: null,
       dateRange: "all",
       sortBy: "mtime-desc",
       search: "",

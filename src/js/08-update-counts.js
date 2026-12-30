@@ -199,7 +199,9 @@ if(window.scrollY>0)window.scrollTo(0,0);
         } else if (el.closest('.pin-btn')) togglePin(file);
         else if (el.closest('.row-folder-btn')) revealFileLocation(file);
         else if (el.closest('.open-native-btn')) openNativeApp(file);
-        else if(state.activeSmarts.has('dup'))reviewDuplicates(file);
+        else if (state.activeSmarts.has('dup')) reviewDuplicates(file);
+        else if (pickedPaths.has(file.path)) pickDocument(file);
+        else if (state.selectedFile?.path === file.path) closeQuickPreview();
         else openQuickPreview(file);
       };
       host.ondblclick = e => {
