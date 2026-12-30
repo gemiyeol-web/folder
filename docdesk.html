@@ -220,7 +220,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DocDesk · 문서 관리 V1.10</title>
+  <title>DocDesk · 문서 관리 V1.11</title>
   <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -371,7 +371,7 @@ body[data-app=doc]{--accent:#bb2851;--wall:linear-gradient(125deg,#d2edff,#a8cff
 .deskMain svg,#dataPrefs svg{width:16px;height:16px;flex:none}
 #odShell .file-card,#odShell main>section>div,.deskMain #previewDrawer{background:var(--face)!important;border:1px solid var(--rim)!important;border-radius:18px!important;box-shadow:var(--shade)!important;min-width:0}
 
-body :is(.deskMain,.fixed,dialog) :is(button,label[for]):not(.od-track button,.absolute,.pin-btn,.card-folder-btn,.row-folder-btn,[style*="background-color"],[class*="w-5"],[class*="w-6"]){
+body :is(.deskMain,.fixed,dialog) :is(button,label[for]):not(.od-track button,.absolute,.pin-btn,.row-folder-btn,[style*="background-color"],[class*="w-5"],[class*="w-6"]){
  background:var(--face)!important;color:var(--ink)!important;border-radius:24px!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;padding:6px 12px;min-height:32px;cursor:pointer;font-weight:650}
 body :is(.deskMain,.fixed,dialog) button:enabled:hover{filter:brightness(1.055);box-shadow:var(--shade)!important}
 body button:disabled{opacity:.48}
@@ -433,7 +433,7 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
  --doc-row-hover:#344b68;--doc-row-select:#502d45;
  --doc-edge:#96ccff;--doc-mark:#ff9ebc;--doc-title:#ffd4e3
 }
-#odShell .file-card{content-visibility:auto;contain-intrinsic-size:auto 188px;transition:box-shadow .15s,border-color .15s}
+#odShell .file-card{content-visibility:auto;contain-intrinsic-size:auto 142px;transition:box-shadow .15s,border-color .15s}
 #odShell .file-card:not(.is-selected):hover{
  background:var(--doc-hover)!important;border-color:var(--doc-edge)!important;
  box-shadow:inset 3px 0 var(--doc-edge),0 5px 14px #1e47732b,inset 0 1px var(--rim)!important
@@ -455,7 +455,21 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 }
 @media(prefers-reduced-motion:reduce){#odShell .file-card{transition:none}}
 @media(forced-colors:active){#odShell .file-item-node.is-selected{outline:3px solid Highlight;outline-offset:-3px}}
-#odShell .file-card-title{font-size:14px;overflow-wrap:anywhere}
+#odShell .file-card{display:flex;flex-direction:column;gap:12px;padding:13px 14px!important;cursor:pointer;container-type:inline-size}
+#odShell .file-card :is(.doc-source,.doc-file-tools,.doc-identity,.doc-card-info,.doc-card-tags){display:flex;align-items:center;gap:6px;min-width:0}
+#odShell .file-card .doc-source,#odShell .file-card .doc-card-info{color:var(--muted);font-size:11.5px;font-weight:550}
+#odShell .doc-source>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#odShell .doc-source>svg,#odShell .file-card .doc-file-tools{flex:none}
+#odShell .file-card .doc-file-tools,#odShell .doc-card-info b{margin-left:auto}
+#odShell .file-card .pin-btn{height:25px;width:25px;display:grid;place-items:center;color:var(--muted)}
+#odShell .file-card .doc-identity{gap:11px;min-height:48px}
+#odShell .file-card .doc-extension{display:grid;place-items:center;position:relative;flex:none;width:46px;height:49px;padding-top:6px!important;border-radius:9px 13px 9px 9px;background:color-mix(in srgb,var(--cat-color) 18%,var(--paper));color:color-mix(in srgb,var(--cat-color) 46%,var(--ink))!important;border:1px solid var(--rim);font:850 12px/1.2 Pretendard,sans-serif;letter-spacing:-.35px;overflow-wrap:anywhere;box-shadow:0 2px 5px #1122420a}
+#odShell .doc-extension:after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;border-bottom-left-radius:5px;background:color-mix(in srgb,var(--cat-color) 58%,var(--paper));clip-path:polygon(0 0,100% 100%,0 100%)}
+#odShell .file-card-title{font-size:15px!important;font-weight:730;line-height:1.43;letter-spacing:-.3px;overflow-wrap:anywhere;word-break:break-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--ink)!important}
+#odShell .file-card .doc-card-info{margin-top:auto;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#odShell .doc-card-tags{flex-wrap:wrap}
+#odShell .doc-card-tags span{background:var(--hover);color:var(--accent);font-size:11px;border-radius:8px;padding:2px 6px;overflow-wrap:anywhere}
+@container(max-width:205px){#odShell .file-card .doc-extension{width:38px;height:43px;font-size:11px}#odShell .file-card-title{font-size:14px!important}#odShell .file-card .doc-card-info{font-size:10.5px}}
 #odShell .file-card button{white-space:nowrap}
 #odShell #previewDrawer{position:sticky;top:calc(var(--top) + 15px);width:min(48%,480px);height:calc(100dvh - var(--top) - var(--bottom) - 30px);overflow:hidden}
 #previewDrawer>div:first-child>div{flex-wrap:wrap}
@@ -466,9 +480,7 @@ body .font-mono{font-family:inherit;font-variant-numeric:tabular-nums}
 #odShell .doc-pinned{display:inline-block;padding:1px 6px;border-radius:10px;background:#fff1c7;color:#734008!important;font-weight:700;font-size:10px;line-height:14px}
 #odShell .pin-btn[aria-pressed="true"]{background:#ffe7a2!important;color:#804000!important}
 #odShell .pin-btn:hover{color:var(--accent)!important}
-#odShell .file-card button:is(.card-folder-icon-btn,.card-preview-btn){padding:0;display:grid;place-items:center}
 #settingsModal button.border-sky-400{color:var(--accent)!important;background:var(--lens)!important}
-#odShell .file-card [style*="background:linear"],#odShell .file-card [style*="background: linear"]{background:color-mix(in srgb,var(--cat-color) 16%,var(--paper))!important;color:var(--ink)!important;border:1px solid var(--rim);box-shadow:none}
 
 #odRail{overflow-x:hidden}
 #odRail .od-brand{min-width:0}
@@ -551,6 +563,28 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
 #filesRenderHost .file-item-node{scroll-margin-block:calc(var(--top) + 12px) calc(var(--bottom) + 14px)}
 #previewDrawer #pvSuggestedTags button{padding:3px 9px!important;font:600 11px/1.4 Pretendard,sans-serif;min-height:26px}
 #previewDrawer #pvSuggestedTags{max-height:100px;overflow:auto;padding:4px}
+
+body #docReview{padding:22px!important;margin:auto!important;width:min(760px,94vw);max-height:calc(94dvh - var(--top) - var(--bottom));background:var(--face),#edf5fffa;border:1px solid var(--rim);border-radius:25px;box-shadow:0 20px 64px #13274344;color:var(--ink);font-size:13px;overflow:auto}
+body #docReview[open]{display:flex;flex-direction:column;gap:14px}
+.dark body #docReview{background:var(--face),#14213bfa}
+#docReview::backdrop{background:#10234652;backdrop-filter:blur(5px)}
+#docReview .review-head,#docReview footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#docReview h2{font-size:19px;font-weight:750}
+#docReview footer{justify-content:flex-end}
+#docReviewText,#docReview :is(small,p){color:var(--muted);line-height:1.55}
+#docCandidates{display:grid;gap:8px;overflow:auto;min-height:80px}
+#docCandidates label{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:10px;padding:12px!important;border-radius:16px;border:1px solid var(--rim);background:var(--lens);overflow-wrap:anywhere}
+#docCandidates label:has(:enabled){cursor:pointer}
+#docCandidates label.kept{box-shadow:inset 0 0 0 2px #149477a8;background:#17b88616}
+#docCandidates input{height:16px;width:16px;accent-color:#09806b}
+#docCandidates :is(b,small){font-size:12px}
+#docCandidates b{max-width:115px;word-break:keep-all}
+#docCandidates .kept b{color:#088166}
+.dark #docCandidates .kept b{color:#6deecb}
+body #docReview button{padding:8px 15px!important;border-radius:20px!important;color:var(--ink);background:var(--lens);border:1px solid var(--rim);font-weight:650}
+body #docReview button:disabled{opacity:.55;cursor:default}
+body #docReview #docReviewSubmit:enabled{background:#bf2444!important;color:white!important}
+#docReview [hidden]{display:none!important}
 </style>
 </head>
 <body data-app="doc">
@@ -772,6 +806,13 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
   <footer><button type="button" id="docCancel" autofocus>취소</button>
   <button type="button" id="docConfirm">삭제</button></footer>
 </dialog>
+
+<dialog id="docReview" aria-labelledby="docReviewTitle">
+  <div class="review-head"><h2 id="docReviewTitle">중복 파일 비교</h2><button id="docReviewClose" type="button" autofocus>닫기</button></div>
+  <p id="docReviewText" role="status"></p>
+  <div id="docCandidates"></div>
+  <footer><button id="docReviewBack" type="button">다시 선택</button><button id="docReviewSubmit" type="button"></button></footer>
+</dialog>
   <script>
     // =========================================================================
     // 1. ZALNET Tauri 런처 브릿지 (Direct invoke + Cross-Origin iframe postMessage)
@@ -779,6 +820,7 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
     const hubBridge = (() => {
       let directInvoke = null;
       let usePostMessage = false;
+      let supportsCompare=false;
       const pending = new Map();
       let seq = 1;
 
@@ -808,6 +850,7 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
         if (msg.type === "ZALNET_HUB_PONG") {
           pending.delete(msg.requestId);
           clearTimeout(entry.timer);
+          supportsCompare = msg.compareDocuments===true;
           entry.resolve(true);
         } else if (msg.type === "ZALNET_HUB_RESPONSE") {
           pending.delete(msg.requestId);
@@ -859,6 +902,14 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
           if (directInvoke) return await directInvoke("hub_scan_folder", { path, recursive, maxDepth });
           if (usePostMessage) return await sendRelay("ZALNET_HUB_SCAN_FOLDER", { path, recursive, maxDepth }, 60000);
           throw new Error("Tauri 런처 연결 없음");
+        },
+        async compareDocuments(left,right) {
+          if (directInvoke) {
+            try {return await directInvoke("hub_compare_documents",{left,right})}
+            catch(e){if(!/not found|unknown command/i.test(String(e)))throw e}
+          }
+          if (usePostMessage && supportsCompare) return await sendRelay("ZALNET_HUB_COMPARE_DOCUMENTS",{left,right},300000);
+          return null;
         },
         async readFileBase64(path) {
           if (directInvoke) return await directInvoke("hub_read_file_base64", { path });
@@ -1232,9 +1283,7 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
       return /^[a-zA-Z]:$/.test(dir) ? dir + "\\" : dir;
     }
 
-    function isDuplicatePattern(name) {
-      return /\(\d+\)\.[^.]+$/.test(name) || /-\s*복사본/.test(name) || /copy/i.test(name);
-    }
+
 
     function isSystemOrJunkFile(filename, ext) {
       const lowerName = (filename || "").toLowerCase();
@@ -1820,6 +1869,167 @@ function requestBatchDelete() {
 };
 batchDialog.oncancel=e=>{if(state.isDeleting)e.preventDefault()};
 document.getElementById("docCancel").onclick=()=>{if(!state.isDeleting)batchDialog.close()};
+// Only group names. A matching name or size never authorizes removal.
+function duplicateKey(name) {
+  const dot=name.lastIndexOf('.');
+  if(dot<=0)return name.toLowerCase();
+  let base=name.slice(0,dot).trim().toLowerCase();
+  const ext=name.slice(dot).toLowerCase();
+  let prev;
+  do {
+    prev=base;
+    base=base.replace(/^(?:copy of|복사본\s*[-_])\s*/i,'')
+      .replace(/(?:\s*\(\d+\)|[\s_-]+(?:복사본|copy)(?:\s*\d+)?)$/i,'').trim();
+  } while(base && base!==prev);
+  return (base||name.slice(0,dot).toLowerCase())+ext;
+}
+function docPathKey(file) {
+  return hubBridge.isTauri ? file.path.replaceAll('/','\\').toLowerCase() : file.path;
+}
+function duplicateGroups() {
+  const groups=new Map();
+  for(const file of getVisibleBaseFiles()){
+    const key=duplicateKey(file.name);
+    if(!groups.has(key))groups.set(key,new Map());
+    const group=groups.get(key);
+    if(!group.has(docPathKey(file))||state.pinned.has(file.path))group.set(docPathKey(file),file);
+  }
+  return groups;
+}
+const reviewDialog=document.getElementById('docReview');
+const reviewList=document.getElementById('docCandidates');
+const reviewText=document.getElementById('docReviewText');
+const reviewSubmit=document.getElementById('docReviewSubmit');
+const reviewBack=document.getElementById('docReviewBack');
+let reviewId=0;
+function closeReview(){
+  if(!state.isDeleting){reviewId++;reviewDialog.close()}
+}
+reviewDialog.oncancel=e=>{e.preventDefault();closeReview()};
+document.getElementById('docReviewClose').onclick=closeReview;
+
+async function identicalDocuments(a,b) {
+  if(a.isDemo || b.isDemo || !a.size || a.size!==b.size || docPathKey(a)===docPathKey(b))return false;
+  if(hubBridge.isTauri){
+    const answer=await hubBridge.compareDocuments(a.path,b.path);
+    if(typeof answer==='boolean')return answer;
+    if(a.size>40*1024*1024)throw Error('런처 0.1.34 이상 필요');
+    const x=await hubBridge.readFileBase64(a.path);
+    const y=await hubBridge.readFileBase64(b.path);
+    if(typeof x!=='string'||typeof y!=='string'||!x||!y)throw Error('읽기 실패');
+    return x===y;
+  }
+  if(!a.handle||!b.handle)throw Error('읽기 실패');
+  if(await a.handle.isSameEntry(b.handle))return false;
+  const [x,y]=await Promise.all([a.handle.getFile(),b.handle.getFile()]);
+  if(x.size!==y.size||x.size!==a.size)return false;
+  const block=1024*1024;
+  for(let i=0;i<x.size;i+=block){
+    const p=new Uint8Array(await x.slice(i,i+block).arrayBuffer());
+    const q=new Uint8Array(await y.slice(i,i+block).arrayBuffer());
+    if(p.length!==q.length || !p.every((v,j)=>v===q[j]))return false;
+  }
+  return true;
+}
+
+async function reviewDuplicates(seed){
+  if(state.isDeleting||reviewDialog.open)return;
+  const id=++reviewId;
+  const files=Array.from(duplicateGroups().get(duplicateKey(seed.name))?.values()||[]);
+  const equal=new Set(),rows=new Map(),pinned=f=>state.pinned.has(f.path);
+  let keep,confirming=false;
+  const current=()=>reviewId===id && reviewDialog.open;
+  const targets=()=>files.filter(f=>f!==keep && equal.has(f) && !pinned(f));
+  const verb=hubBridge.isTauri?'휴지통으로 이동':'영구 삭제';
+  const element=(parent,tag,text)=>{
+    const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+  };
+  function paint(){
+    const n=targets().length;
+    for(const [file,row] of rows){
+      row.radio.checked=file===keep;
+      row.radio.disabled=confirming || !equal.has(file);
+      row.label.classList.toggle('kept',file===keep);
+      if(equal.has(file))row.status.textContent=file===keep?'남길 파일':pinned(file)?'고정 보호':confirming?'삭제 대상':'내용 동일';
+    }
+    reviewBack.hidden=!confirming;
+    reviewSubmit.disabled=!n;
+    reviewSubmit.textContent=confirming?n+'개 '+verb:'중복 정리 검토 ('+n+')';
+    reviewText.textContent=confirming?
+      (hubBridge.isTauri?'삭제 대상으로 표시된 파일만 휴지통으로 옮깁니다.':'영구 삭제하면 복구할 수 없습니다.')+' 남길 파일은 '+keep.name+'입니다.':
+      !equal.size?'내용이 같은 파일을 확인하지 못했습니다.':
+      '내용이 같은 파일 '+equal.size+'개 중 남길 파일을 선택하세요. 고정 문서와 내용이 다른 파일은 보호됩니다.';
+  }
+  reviewBack.hidden=true;
+  reviewBack.onclick=()=>{confirming=false;paint()};
+  reviewSubmit.disabled=true;
+  reviewSubmit.textContent='비교 중';
+  reviewText.textContent='연결된 폴더에서 같은 이름과 복사본을 찾았습니다. 선택한 파일과 내용을 비교합니다.';
+  reviewList.replaceChildren();
+  for(const f of files){
+    const label=element(reviewList,'label','');
+    const radio=element(label,'input','');
+    radio.type='radio';radio.name='keep-file';radio.disabled=true;
+    radio.onchange=()=>{keep=f;paint()};
+    const info=element(label,'div','');
+    element(info,'strong',(pinned(f)?'★ ':'')+f.name);
+    element(info,'p',f.path);
+    element(info,'small',formatBytes(f.size)+' · '+formatDate(f.mtime)+(f===seed?' · 선택한 파일':''));
+    const status=element(label,'b',f===seed?'기준 파일':'비교 중');
+    rows.set(f,{label,radio,status});
+  }
+  reviewDialog.showModal();
+  reviewList.scrollTop=0;
+  reviewSubmit.onclick=null;
+  for(const file of files){
+    if(!current())return;
+    if(file===seed)continue;
+    const row=rows.get(file);
+    if(file.size!==seed.size){row.status.textContent='크기 다름';continue}
+    if(!file.size||file.isDemo||seed.isDemo){row.status.textContent='비교 제외';continue}
+    try{
+      if(await identicalDocuments(seed,file)){
+        equal.add(seed);equal.add(file);row.status.textContent='내용 동일';
+      }else row.status.textContent='내용 다름';
+    }catch(e){row.status.textContent=e.message==='런처 0.1.34 이상 필요'?e.message:'확인 불가'}
+  }
+  if(!current())return;
+  keep=[...equal].find(pinned) || [...equal].find(f=>f.name.toLowerCase()===duplicateKey(f.name)) || seed;
+  if(!equal.size && rows.has(seed))rows.get(seed).status.textContent='보호';
+  paint();
+  reviewSubmit.onclick=async()=>{
+    if(!current()||state.isDeleting||!targets().length)return;
+    if(!confirming){confirming=true;paint();return}
+    state.isDeleting=true;
+    reviewSubmit.disabled=reviewBack.disabled=true;
+    const removed=new Set();
+    const todo=targets();
+    try{
+      let index=0;
+      for(const f of todo){
+        reviewText.textContent='내용 재확인 중 '+(++index)+' / '+todo.length;
+        const valid=()=>state.allFiles.includes(f)&&state.allFiles.includes(keep)&&!pinned(f)&&f!==keep;
+        try{
+          if(!valid()||!(await identicalDocuments(keep,f))||!valid())continue;
+          await removeDocument(f);
+          removed.add(docPathKey(f));
+          delete state.tagsMap[f.path];
+        }catch{ /* Leave unreadable or changed files untouched. */ }
+      }
+      if(removed.size){
+        if(state.selectedFile && removed.has(docPathKey(state.selectedFile)))closeQuickPreview();
+        state.allFiles=state.allFiles.filter(f=>!removed.has(docPathKey(f)));
+        saveState();updateCounts();renderQuickTagBar();renderFiles();
+      }
+      const skipped=todo.length-removed.size;
+      showToast(removed.size+'개 '+verb+' 완료'+(skipped?' · 변경 또는 확인 실패 '+skipped+'개 제외':''),skipped?'warn':'success');
+    }finally{
+      state.isDeleting=false;
+      reviewBack.disabled=false;
+      closeReview();
+    }
+  };
+}
 async function removeDocument(file) {
         let deletedLabel = "휴지통으로 이동했습니다.";
         if (file.isDemo) {
@@ -2256,11 +2466,12 @@ function navigatePreviewByOffset(offset) {
     }
 
     function getFilteredFiles(matches=getDateAndSearchMatchedFiles()) {
+      const groups=state.activeSmarts.has("dup") ? duplicateGroups() : null;
       return matches
         .filter(f => {
           if (state.activeCategories.size > 0 && !state.activeCategories.has(f.category)) return false;
           if (state.activeSmarts.has("pinned") && !state.pinned.has(f.path)) return false;
-          if (state.activeSmarts.has("dup") && !isDuplicatePattern(f.name)) return false;
+          if (groups && !(groups.get(duplicateKey(f.name))?.size>1)) return false;
           return true;
         })
         .sort((a, b) => {
@@ -2274,12 +2485,13 @@ function navigatePreviewByOffset(offset) {
 
     function getCategoryCounts() {
       const matchedFiles = getDateAndSearchMatchedFiles();
+      const groups=duplicateGroups();
       const counts = { all: matchedFiles.length, pinned: 0, dup: 0 };
       state.categories.forEach(c => { counts[c.id] = 0; });
       matchedFiles.forEach(f => {
         if (counts[f.category] !== undefined) counts[f.category]++;
         if (state.pinned.has(f.path)) counts.pinned++;
-        if (isDuplicatePattern(f.name)) counts.dup++;
+        if (groups.get(duplicateKey(f.name))?.size>1) counts.dup++;
       });
       return counts;
     }
@@ -2449,7 +2661,7 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
       const tr = document.createElement("tr");
       tr.dataset.fileId = file.id;
       tr.dataset.docPath = file.path;
-      tr.title = "Ctrl + 클릭으로 여러 문서 선택";
+      tr.title = state.activeSmarts.has("dup") ? "클릭하여 복사본 비교" : "Ctrl + 클릭으로 여러 문서 선택";
       tr.style.setProperty("--cat-color", meta.color);
       tr.className = `file-item-node file-row cursor-pointer ${isSelected ? "is-selected" : ""}`;
       tr.innerHTML = `
@@ -2476,85 +2688,34 @@ btn.setAttribute('aria-pressed',String(active));        btn.onclick = () => togg
     }
 
     function createGridCardElement(file) {
-      const isCompact5 = state.gridCols === 5;
-      const isMedium4 = state.gridCols === 4;
       const isSelected = pickedPaths.has(file.path) || state.selectedFile && state.selectedFile.id === file.id;
       const isPinned = state.pinned.has(file.path);
-      const isDup = isDuplicatePattern(file.name);
+      const isDup = state.activeSmarts.has("dup");
       const fileTags = getFileTags(file.path);
       const meta = getCategoryMeta(file.category);
-
-      const cardPadClass = isCompact5 ? "p-3 gap-2.5" : isMedium4 ? "p-3.5 gap-3" : "p-4 gap-3.5";
-      const iconSizeClass = isCompact5 ? "w-9 h-9 text-[10px]" : isMedium4 ? "w-10 h-10 text-[10.5px]" : "w-11 h-11 text-[11px]";
-      const titleSizeClass = isCompact5 ? "text-[12.5px]" : isMedium4 ? "text-[13px]" : "text-[14px]";
-      const actionBtnClass = isCompact5 ? "h-7 text-[10.5px]" : "h-8 text-[11px]";
-      const previewBtnClass = isCompact5 ? "h-7 w-7 text-[11px]" : "h-8 w-8 text-xs";
 
       const card = document.createElement("div");
       card.dataset.fileId = file.id;
       card.dataset.docPath = file.path;
-      card.title = "Ctrl + 클릭으로 여러 문서 선택";
       card.style.setProperty("--cat-color", meta.color);
-      card.style.setProperty("--cat-glow", hexToRgba(meta.color, 0.24));
-      card.className = `file-item-node file-card rounded-md ${cardPadClass} flex flex-col justify-between cursor-pointer ${isSelected ? "is-selected" : ""}`;
-
-      const tagsHtml = fileTags.length > 0
-        ? `<div class="flex items-center gap-1 flex-wrap mt-1">
-            ${fileTags.map(t => `<span data-card-tag="${escapeHtml(t)}" class="px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/25 text-sky-300 hover:bg-sky-500/25 font-mono text-[10px]">#${escapeHtml(t)}</span>`).join("")}
-          </div>`
-        : "";
-
+      const title=file.ext && file.name.toLowerCase().endsWith('.'+file.ext.toLowerCase())
+        ? file.name.slice(0,-file.ext.length-1) : file.name;
+      card.className = 'file-item-node file-card'+(isSelected?' is-selected':'');
+      card.title = file.name + (isDup?' · 클릭하여 복사본 비교':' · Ctrl + 클릭으로 여러 문서 선택');
+      const tags = fileTags.map(t=>'<span data-card-tag="'+escapeHtml(t)+'">#'+escapeHtml(t)+'</span>').join('');
       card.innerHTML = `
-        <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-3"}">
-          <div class="flex items-center justify-between gap-1.5">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="font-mono text-[10px] font-bold text-zal-muted uppercase shrink-0">${escapeHtml(file.ext || "FILE")}</span>
-              <span class="text-zal-dim">·</span>
-              <button class="card-folder-btn font-mono text-[10px] text-zal-muted hover:text-sky-300 hover:underline truncate text-left" title="클릭하여 탐색기에서 폴더 위치 열기">📁 ${escapeHtml(file.folderName)}</button>
-            </div>
-            <div class="doc-file-tools flex items-center gap-1 shrink-0">
-              ${isDup ? `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-400">중복 의심</span>` : ""}
-              <button aria-label="문서 고정" aria-pressed="${isPinned}" class="pin-btn h-6 w-6 rounded bg-[#0E1116] border border-zal-border hover:border-amber-500/50 flex items-center justify-center text-xs ${
-                isPinned ? "text-amber-400" : "text-zal-dim hover:text-amber-300"
-              }" title="핀 고정">★</button>
-            </div>
-          </div>
-
-          <div class="flex items-start ${isCompact5 ? "gap-2.5" : "gap-3"}">
-            <div class="${iconSizeClass} rounded-lg flex items-center justify-center font-mono font-extrabold text-white shrink-0 shadow-md" style="background: linear-gradient(135deg, ${meta.color}, ${hexToRgba(meta.color, 0.72)})">
-              ${escapeHtml((file.ext || meta.label).toUpperCase().slice(0, 4))}
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="file-card-title font-bold text-white ${titleSizeClass} leading-snug line-clamp-2 break-all transition-colors" title="${escapeHtml(file.name)}">
-                ${escapeHtml(file.name)}
-              </h3>
-              <div class="mt-1 flex items-center gap-1.5 font-mono text-[10px] text-zal-muted flex-wrap">
-                <span class="px-1.5 py-0.2 rounded bg-[#0E1116] border border-zal-border text-[9.5px] uppercase" style="color:${meta.color}">${escapeHtml(meta.label)}</span>
-                <span>${formatBytes(file.size)}</span>
-              </div>
-              ${tagsHtml}
-            </div>
-          </div>
+        <div class="doc-source">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          <span title="${escapeHtml(file.path)}">${escapeHtml(file.folderName)}</span>
+          <div class="doc-file-tools"><button type="button" aria-label="문서 고정" aria-pressed="${isPinned}" class="pin-btn">★</button></div>
         </div>
-
-        <div class="flex flex-col ${isCompact5 ? "gap-2" : "gap-2.5"} pt-1">
-          <div class="font-mono text-[10px] text-zal-muted leading-relaxed truncate">
-            <div>수정일 ${formatDate(file.mtime)} ${pinnedLabel(isPinned)}</div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button class="card-open-btn flex-1 ${actionBtnClass} rounded bg-[#0E1116] hover:bg-white text-white hover:text-[#0B0D10] border border-zal-borderLight font-mono font-bold tracking-wider transition">
-열기
-            </button>
-            <button class="card-folder-icon-btn ${previewBtnClass} rounded bg-[#0E1116] hover:bg-zal-border text-zal-muted hover:text-sky-300 border border-zal-border flex items-center justify-center transition" title="폴더 위치 열기">
-              📂
-            </button>
-            <button class="card-preview-btn ${previewBtnClass} rounded bg-[#0E1116] hover:bg-zal-border text-zal-muted hover:text-white border border-zal-border flex items-center justify-center transition" title="우측 미리보기 열기">
-              👁
-            </button>
-          </div>
+        <div class="doc-identity">
+          <div class="doc-extension" aria-hidden="true">${escapeHtml((file.ext||'FILE').toUpperCase())}</div>
+          <h3 class="file-card-title" aria-label="${escapeHtml(file.name)}">${escapeHtml(title)}</h3>
         </div>
+        ${tags?'<div class="doc-card-tags">'+tags+'</div>':''}
+        <div class="doc-card-info"><span>수정 ${formatDate(file.mtime)}</span>${pinnedLabel(isPinned)}<b>${formatBytes(file.size)}</b></div>
       `;
-
       return card;
     }
 
@@ -2668,13 +2829,14 @@ if(window.scrollY>0)window.scrollTo(0,0);
           document.getElementById('searchClear').classList.remove('hidden');
           updateCounts(); renderQuickTagBar(); renderFiles();
         } else if (el.closest('.pin-btn')) togglePin(file);
-        else if (el.closest('.row-folder-btn,.card-folder-btn,.card-folder-icon-btn')) revealFileLocation(file);
-        else if (el.closest('.open-native-btn,.card-open-btn')) openNativeApp(file);
+        else if (el.closest('.row-folder-btn')) revealFileLocation(file);
+        else if (el.closest('.open-native-btn')) openNativeApp(file);
+        else if(state.activeSmarts.has('dup'))reviewDuplicates(file);
         else openQuickPreview(file);
       };
       host.ondblclick = e => {
         const file=target(e);
-        if (file && !e.ctrlKey && !e.metaKey && !e.target.closest('button,[data-card-tag]')) openNativeApp(file);
+        if (!state.activeSmarts.has("dup") && file && !e.ctrlKey && !e.metaKey && !e.target.closest('button,[data-card-tag]')) openNativeApp(file);
       };
     }
 function updateHeaderFolderStatus() {
@@ -3063,7 +3225,7 @@ const nearBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeig
 
       // 전역 키보드 단축키 (Ctrl+F 검색, 좌/우 화살표 연속 탐색, Delete 2단계 휴지통 이동)
       window.addEventListener("keydown", e => {
-        if (batchDialog.open || state.isDeleting || e.isComposing || e.defaultPrevented) return;
+        if (reviewDialog.open || batchDialog.open || state.isDeleting || e.isComposing || e.defaultPrevented) return;
         const tag = document.activeElement?.tagName;
         const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
 
