@@ -1,6 +1,53 @@
 <!DOCTYPE html>
 <html lang="ko" class="dark">
 <head>
+<style id="desk-reset-controls">/* Shared reset controls. Keep hidden/disabled behavior in the owning app. */
+@layer deskReset {
+  :root {
+    --reset-glass:linear-gradient(155deg,#ffffffed,#eef6ffb8);
+    --reset-edge:#ffffffde;
+    --reset-filter:#175ab3;
+    --reset-data:#be2443;
+    --reset-form:#384f70;
+  }
+  :root:is(.dark,.theme-dark,.zalnet-dark,[data-theme="dark"],:has(>body:is(.dark,.zalnet-dark,[data-theme="dark"]))) {
+    --reset-glass:linear-gradient(155deg,#384f6ff0,#22334de8);
+    --reset-edge:#ffffff42;
+    --reset-filter:#9ecbff;
+    --reset-data:#ffacba;
+    --reset-form:#e1edff;
+  }
+  button[data-desk-reset] {
+    --reset-color:var(--reset-form);
+    box-sizing:border-box!important;
+    width:auto!important; min-width:max-content!important; max-width:none!important;
+    height:34px!important; min-height:34px!important; max-height:none!important;
+    padding:0 12px!important; gap:0!important;
+    align-items:center!important; justify-content:center!important;
+    border:1px solid var(--reset-edge)!important; border-radius:999px!important;
+    background:var(--reset-glass)!important;
+    color:var(--reset-color)!important; -webkit-text-fill-color:currentColor!important;
+    box-shadow:inset 0 1px 1px #ffffff30,0 2px 6px #14356816!important;
+    font:650 12px/1.25 Pretendard,"Malgun Gothic",sans-serif!important;
+    text-align:center!important; white-space:nowrap!important; text-decoration:none!important;letter-spacing:-.2px!important;
+    cursor:pointer!important; transform:none!important;transition:box-shadow .16s,border-color .16s!important;
+  }
+  button[data-desk-reset="filter"] {--reset-color:var(--reset-filter)}
+  button[data-desk-reset="data"] {--reset-color:var(--reset-data)}
+  button[data-desk-reset]::before {
+    content:""!important;position:static!important;display:inline-block!important;
+    width:14px!important;height:14px!important;vertical-align:-2px!important;
+    margin:0 5px 0 0!important;background:currentColor!important;opacity:1!important;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M3 11a9 9 0 1 1 2.6 7M3 4v7h7'/%3E%3C/svg%3E") center/contain no-repeat!important;
+  }
+  button[data-desk-reset]:enabled:hover {border-color:color-mix(in srgb,currentColor 40%,transparent)!important;box-shadow:inset 0 0 0 30px color-mix(in srgb,currentColor 6%,transparent),0 3px 8px #1435681a!important}
+  button[data-desk-reset]:focus-visible {outline:2px solid currentColor!important;outline-offset:2px!important}
+  button[data-desk-reset]:disabled {opacity:.54!important;cursor:default!important;box-shadow:none!important}
+  .desk-reset-row {display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;font-size:12px!important;font-weight:600!important}
+  .desk-reset-row+.desk-reset-row {border-top:1px solid #7896b52e!important;padding-top:6px!important}
+}
+</style>
+
 
 <style id="zalnet-series-v910-boot-guard-css">html.zalnet-v910-booting{background-color:#f8fafc}html.zalnet-v910-booting.zalnet-v910-boot-dark{background-color:#0b1120}html.zalnet-v910-booting body{opacity:0;pointer-events:none;animation:zalnetV910FailSafe 0.10s ease-out 0.72s forwards}html.zalnet-v910-revealing body{opacity:1;pointer-events:auto;transition:opacity 0.10s ease-out}@keyframes zalnetV910FailSafe{to{opacity:1;pointer-events:auto}}</style>
 <script id="zalnet-series-v910-boot-guard-js">
@@ -536,7 +583,7 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
             <option value="size-desc">파일 크기순</option>
             <option value="folder-asc">원본 폴더순</option>
           </select>
-</div>      <div class="toolLabel">파일 형식</div><div class="flex items-center gap-1.5 flex-wrap" id="categoryFilterGroup" aria-label="파일 형식"></div>    <div id="quickTagBar" class="hidden items-center gap-1.5 flex-wrap pt-1 border-t border-zal-border/60"></div>
+</div>      <button type="button" id="docFilterReset" data-desk-reset="filter" title="검색어, 기간, 파일 형식, 정렬 및 선택 필터 초기화">필터 초기화</button><div class="toolLabel">파일 형식</div><div class="flex items-center gap-1.5 flex-wrap" id="categoryFilterGroup" aria-label="파일 형식"></div>    <div id="quickTagBar" class="hidden items-center gap-1.5 flex-wrap pt-1 border-t border-zal-border/60"></div>
 <div class="docStatus">      <span id="envStatusLabel" class="text-sky-400 font-semibold">SOURCE: DETECTING...</span>      <span id="fileCountSummary">SHOWING 0 / 0 FILES</span>      <span id="linkedDirsSummary" class="text-zal-text truncate max-w-[260px] sm:max-w-[420px]">연동된 로컬 폴더 없음</span>      <button id="btnLoadDemo" class="hidden px-2 py-0.5 rounded bg-zal-card border border-zal-border text-zal-muted hover:text-white text-[10px] font-sans transition">
         샘플 복원
       </button>
@@ -699,9 +746,7 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-mono text-[11px] text-zal-muted">REGISTERED CATEGORIES (상단 필터 바 노출 순서)</span>
-            <button id="btnResetCategories" class="font-mono text-[10.5px] text-zal-muted hover:text-rose-400 underline">
-              기본값 복원
-            </button>
+            <button data-desk-reset="form" id="btnResetCategories" class="font-mono text-[10.5px] text-zal-muted hover:text-rose-400 underline">기본값 복원</button>
           </div>
           <div id="modalCategoryList" class="max-h-56 overflow-y-auto flex flex-col gap-1.5 bg-[#0B0D10] border border-zal-border rounded p-2"></div>
         </div>
@@ -1057,6 +1102,7 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
  }
  if(actions){
   note.classList.add('download')
+  if(options.compact)note.style.maxWidth='min(100%,390px)'
   const detail=document.createElement('small')
   detail.textContent=options.detail
   detail.title=options.key
@@ -1083,7 +1129,7 @@ body:has(#docSelection:not([hidden])) #filesContainer{padding-bottom:84px}
   timer=setTimeout(()=>{
    note.classList.add('out')
    timer=setTimeout(close,170)
- },actions?8500:Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
+ },actions?(options.durationMs??8500):Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
  note.onmouseenter=note.onfocusin=()=>{clearTimeout(timer);note.classList.remove('out')}
  note.onmouseleave=start
  note.onfocusout=()=>queueMicrotask(start)
@@ -2917,6 +2963,21 @@ envLabel.textContent="브라우저 연결";
         showToast("샘플 워크스페이스 데이터를 복원했습니다.");
       };
 
+      document.getElementById("docFilterReset").onclick = () => {
+        clearTimeout(state.searchDebounceTimer);
+        searchInput.value = state.search = "";
+        searchClear.classList.add("hidden");
+        document.getElementById("dateFilter").value = state.dateRange = "all";
+        document.getElementById("sortSelect").value = state.sortBy = "mtime-desc";
+        state.activeCategories.clear();
+        state.activeSmarts.clear();
+        state.lastSingleFilter = null;
+        scheduleTodayRefresh();
+        updateCounts();
+        renderQuickTagBar();
+        renderFilterBar();
+        renderFiles();
+      };
       document.getElementById("dateFilter").onchange = e => {
         state.dateRange = e.target.value;
         scheduleTodayRefresh();
